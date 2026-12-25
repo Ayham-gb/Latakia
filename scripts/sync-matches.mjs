@@ -27,6 +27,37 @@ function toUtcIso(ev) {
   return "";
 }
 
+async function fetchEventsForDay(day) {
+  const headers = {
+    "User-Agent": "Mozilla/5.0 (compatible; LatakiaMatchSync/1.0)",
+    "Accept": "application/json,text/plain,*/*",
+  };
+
+  const urls = [
+    `https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${day}&s=Soccer`,
+    `https://www.thesportsdb.com/api/v1/json/2/eventsday.php?d=${day}&s=Soccer`,
+  ];
+
+  let lastStatus = null;
+
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { headers });
+      lastStatus = res.status;
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data?.events)) {
+          return { events: data.events, sourceUrl: url };
+        }
+      }
+    } catch {
+      // جرّب الرابط التالي
+    }
+  }
+
+  return { events: null, lastStatus };
+}
+
 async function main() {
   const rawCreds = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (!rawCreds) {
@@ -43,14 +74,12 @@ async function main() {
   const db = admin.firestore();
   const day = getDayKey(TZ);
 
-  const url = `https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${day}&s=Soccer`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Upstream fetch failed: ${res.status}`);
-  }
+  const { events, lastStatus, sourceUrl } = await fetchEventsForDay(day);
 
-  const data = await res.json();
-  const events = Array.isArray(data?.events) ? data.events : [];
+  if (!Array.isArray(events)) {
+    console.warn(`Upstream blocked/unavailable (status: ${lastStatus}) for ${day}. Skipping overwrite.`);
+    return;
+  }
 
   const matches = events.map((ev, i) => {
     const hasScore =
@@ -82,7 +111,7 @@ async function main() {
   await db.collection("matches_schedule").doc(day).set(
     {
       day_key: day,
-      source: "thesportsdb-github-action",
+      source: sourceUrl || "thesportsdb-github-action",
       matches,
       updated_at: admin.firestore.FieldValue.serverTimestamp(),
     },
