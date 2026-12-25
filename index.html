@@ -13,7 +13,7 @@
       --surface-2: #132036;
       --ink: #f8fafc;
       --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.16);
+      --line: rgba(148, 163, 184, 0.14);
       --sky: #38bdf8;
       --amber: #f59e0b;
       --mint: #22c55e;
@@ -32,7 +32,6 @@
     }
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 35;
       backdrop-filter: blur(18px);
@@ -70,7 +69,6 @@
     }
     .btn.active { border-color: var(--sky); background: rgba(56, 189, 248, 0.15); color: #bae6fd; }
 
-    /* Mood & Vibe Bar */
     .vibe-bar {
       margin: 18px 0 14px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
     }
@@ -86,7 +84,6 @@
       border-color: var(--sky); color: #fff;
     }
 
-    /* Filter Strip */
     .toolbar {
       display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px;
       background: rgba(13, 22, 38, 0.72); backdrop-filter: blur(12px);
@@ -100,7 +97,6 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--sky); }
 
-    /* Live Strips */
     .strips { display: grid; gap: 8px; margin-bottom: 16px; }
     .strip {
       display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
@@ -115,7 +111,6 @@
     }
     .strip.gold .pill-btn { border-color: rgba(245, 158, 11, 0.32); background: rgba(245, 158, 11, 0.12); color: #fef3c7; }
 
-    /* Cards Grid - Living Covers */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
     .venue-card {
       --mx: 50%; --my: 50%;
@@ -137,9 +132,7 @@
     .venue-card:hover::before { opacity: 1; }
 
     .cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
-    @media (max-width: 600px) {
-      .cover { aspect-ratio: 4 / 5; }
-    }
+    @media (max-width: 600px) { .cover { aspect-ratio: 4 / 5; } }
     .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
     .venue-card:hover .cover img { transform: scale(1.06); }
     .cover::after {
@@ -152,7 +145,6 @@
       border: 1px solid rgba(255,255,255,0.16); color: #f8fafc;
       border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800;
     }
-    .glass-tag.live { background: rgba(239, 68, 68, 0.28); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
     .heart-btn {
       width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
       background: rgba(6, 11, 20, 0.7); color: #fff; font-size: 1rem; cursor: pointer; display: grid; place-items: center;
@@ -160,10 +152,7 @@
     }
     .heart-btn.on { color: var(--rose); border-color: rgba(251, 113, 133, 0.6); }
 
-    .cover-bottom-info {
-      position: absolute; inset: auto 14px 28px 14px; z-index: 3;
-      display: grid; gap: 4px;
-    }
+    .cover-bottom-info { position: absolute; inset: auto 14px 28px 14px; z-index: 3; display: grid; gap: 4px; }
     .cover-bottom-info .venue-name { font-size: 1.18rem; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
     .cover-bottom-info .score-line { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; color: #fde68a; }
 
@@ -172,7 +161,6 @@
     .cover-dot.on { width: 18px; background: var(--sky); }
 
     .card-content { padding: 14px 16px 16px; display: grid; gap: 9px; flex: 1; align-content: space-between; }
-
     .mini-status { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.73rem; font-weight: 800; }
     .chip-st {
       display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px;
@@ -188,154 +176,169 @@
     .tagline { color: #cbd5e1; font-size: 0.82rem; line-height: 1.5; }
     .perk-strip { display: flex; gap: 6px; flex-wrap: wrap; }
     .perk-tag { font-size: 0.71rem; font-weight: 700; color: var(--muted); background: rgba(148,163,184,0.1); padding: 2px 8px; border-radius: 8px; }
-    .perk-offer { font-size: 0.75rem; font-weight: 800; color: #fde68a; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.28); padding: 7px 11px; border-radius: 12px; }
+    .perk-offer {
+      font-size: 0.78rem; font-weight: 800; color: #fde68a;
+      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(245,158,11,0.05));
+      border: 1px solid rgba(245,158,11,0.30); padding: 9px 13px; border-radius: 14px;
+    }
 
-    /* Story Modal - Full Unified Details + Clean Vertical Mobile Flow */
     .story-backdrop {
       position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center;
-      padding: 18px; background: rgba(2, 6, 14, 0.88); backdrop-filter: blur(16px);
+      padding: 18px; background: rgba(2, 6, 14, 0.90); backdrop-filter: blur(18px);
       opacity: 0; transition: opacity .25s ease;
     }
     .story-backdrop.open { display: flex; opacity: 1; }
     .story-sheet {
-      width: 100%; max-width: 980px; height: min(88vh, 700px); overflow: hidden;
-      border-radius: 28px; background: linear-gradient(160deg, #101c30, #070d18);
-      border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 36px 90px rgba(0,0,0,0.78);
-      display: grid; grid-template-columns: 1.05fr minmax(360px, 1fr);
-      transform: scale(0.97) translateY(12px); transition: transform .3s cubic-bezier(.22,1,.36,1);
+      width: 100%; max-width: 1080px; height: min(90vh, 760px); overflow: hidden;
+      border-radius: 30px;
+      background:
+        radial-gradient(640px 260px at 88% 0%, rgba(56,189,248,0.18), transparent 62%),
+        radial-gradient(480px 220px at 10% 100%, rgba(167,139,250,0.14), transparent 60%),
+        linear-gradient(160deg, #101c30, #060b14);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.84);
+      display: grid; grid-template-columns: 1.08fr minmax(420px, 1.02fr);
+      transform: scale(0.97) translateY(14px); transition: transform .3s cubic-bezier(.22,1,.36,1);
     }
     .story-backdrop.open .story-sheet { transform: scale(1) translateY(0); }
 
-    .story-media { position: relative; height: 100%; background: #050912; overflow: hidden; }
+    .story-media { position: relative; height: 100%; background: #050912; overflow: hidden; touch-action: pan-y; }
     .story-bars {
-      position: absolute; top: 14px; inset-inline: 16px; z-index: 5;
+      position: absolute; top: 16px; inset-inline: 18px; z-index: 6;
       display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px;
     }
-    .story-bar { height: 3px; border-radius: 999px; background: rgba(255,255,255,0.3); overflow: hidden; }
-    .story-bar > i { display: block; height: 100%; width: 0%; background: #fff; transition: width .35s ease; }
-    .story-bar.done > i { width: 100%; }
-    .story-bar.active > i { width: 100%; background: var(--sky); }
+    .story-bar { height: 3.5px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden; }
+    .story-bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--sky), var(--violet)); transition: width .08s linear; }
+    .story-bar.done > i { width: 100%; background: #fff; }
 
-    .story-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; animation: bloom .45s ease; }
-    @keyframes bloom { from { opacity: 0.35; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
-    .story-grad {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(to top, rgba(6,11,20,0.95) 0%, rgba(6,11,20,0.14) 55%, rgba(6,11,20,0.45) 100%);
+    .story-top-controls {
+      position: absolute; top: 32px; inset-inline: 18px; z-index: 6;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
+    .ctrl-pill {
+      height: 36px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.20); background: rgba(6,11,20,0.72);
+      color: #fff; font-size: 0.78rem; font-weight: 800; cursor: pointer; backdrop-filter: blur(12px);
+      display: inline-flex; align-items: center; gap: 6px; transition: border-color .18s ease, background .18s ease;
+    }
+    .ctrl-pill:hover { border-color: rgba(56,189,248,0.55); background: rgba(13,22,38,0.88); }
+    .ctrl-pill.icon-only { width: 36px; padding: 0; justify-content: center; font-size: 1rem; }
+
     .story-zones { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; }
     .story-zone { background: transparent; border: none; cursor: pointer; }
-    .story-close-float {
-      position: absolute; top: 26px; left: 14px; z-index: 6;
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.22); background: rgba(6,11,20,0.72);
-      color: #fff; font-weight: 900; cursor: pointer; backdrop-filter: blur(8px);
-      display: grid; place-items: center;
+    .story-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; animation: bloom .42s ease; }
+    @keyframes bloom { from { opacity: 0.35; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
+    .story-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(6,11,20,0.97) 0%, rgba(6,11,20,0.56) 36%, rgba(6,11,20,0.08) 65%, rgba(6,11,20,0.46) 100%);
     }
-    .story-overlay-info { position: absolute; inset: auto 20px 20px 20px; z-index: 4; display: grid; gap: 7px; }
-    .story-overlay-info h2 { font-size: 1.5rem; font-weight: 900; text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
-    .story-overlay-info p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.45; }
+    .story-overlay-info { position: absolute; inset: auto 22px 20px 22px; z-index: 5; display: grid; gap: 10px; }
+    .story-overlay-info h2 { font-size: 1.62rem; font-weight: 900; text-shadow: 0 2px 18px rgba(0,0,0,0.75); }
+    .story-overlay-info p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; }
+
+    .thumb-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-top: 4px; }
+    .thumb-strip::-webkit-scrollbar { display: none; }
+    .thumb-btn {
+      flex: 0 0 62px; height: 44px; border-radius: 12px; overflow: hidden; padding: 0;
+      border: 1.5px solid rgba(255,255,255,0.20); background: var(--surface-2); cursor: pointer; opacity: 0.68;
+      transition: all .2s ease;
+    }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-btn.on { border-color: var(--sky); opacity: 1; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(56,189,248,0.26); }
 
     .story-panel {
       display: flex; flex-direction: column; height: 100%; overflow: hidden;
-      background: linear-gradient(180deg, #0f1b2f, #070d18);
+      background: linear-gradient(180deg, #0f1b2f, #060b14);
     }
     .story-scroll {
-      flex: 1; overflow-y: auto; padding: 18px 20px 14px;
-      display: grid; gap: 18px; align-content: start;
+      flex: 1; overflow-y: auto; padding: 20px 22px 18px;
+      display: grid; gap: 20px; align-content: start;
     }
+    .hero-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 13px 16px; border-radius: 18px;
+      background: rgba(19, 32, 54, 0.72); border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+    .hero-banner strong { font-size: 0.92rem; display: block; }
+    .hero-banner small { color: var(--muted); font-size: 0.77rem; }
+    .mini-act {
+      border: 1px solid var(--line); background: rgba(6, 11, 20, 0.78); color: #e2e8f0;
+      border-radius: 11px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      transition: border-color .18s ease;
+    }
+    .mini-act:hover { border-color: var(--sky); }
+
     .sec-head {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.92rem; font-weight: 900; color: #e2e8f0;
-      padding-bottom: 6px; border-bottom: 1px solid var(--line);
+      font-size: 0.95rem; font-weight: 900; color: #f1f5f9;
+      padding-bottom: 8px; border-bottom: 1px solid var(--line);
     }
-    .sec-head span { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
-    .sec-block { display: grid; gap: 10px; }
+    .sec-head span { font-size: 0.73rem; color: var(--muted); font-weight: 700; }
+    .sec-block { display: grid; gap: 11px; }
 
-    .stat-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .tile { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 11px 13px; }
+    .overview-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tile {
+      background: rgba(13, 22, 38, 0.78);
+      border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+    }
     .tile span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
-    .tile strong { font-size: 0.88rem; font-weight: 900; line-height: 1.4; display: block; margin-top: 2px; }
+    .tile strong { font-size: 0.9rem; font-weight: 900; line-height: 1.45; display: block; margin-top: 3px; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-pill {
+      font-size: 0.75rem; font-weight: 800; color: #e2e8f0;
+      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.20);
+      padding: 4px 11px; border-radius: 999px;
+    }
 
     .menu-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      background: rgba(13, 22, 38, 0.78);
+      border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px;
+      transition: border-color .18s ease, background .18s ease;
     }
+    .menu-card:hover { border-color: rgba(56, 189, 248, 0.34); background: rgba(19, 32, 54, 0.75); }
     .menu-card.popular {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), var(--bg));
+      border-color: rgba(245, 158, 11, 0.42);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), rgba(13, 22, 38, 0.85));
     }
-    .menu-card strong { display: block; font-size: 0.9rem; }
-    .menu-card small { color: var(--muted); font-size: 0.76rem; }
+    .menu-card strong { display: block; font-size: 0.92rem; }
+    .menu-card small { color: var(--muted); font-size: 0.77rem; display: block; margin-top: 3px; }
     .pop-badge {
-      display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
+      display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px;
       font-size: 0.68rem; font-weight: 900; background: rgba(245, 158, 11, 0.2); color: #fde68a;
     }
-    .price-tag { color: #bae6fd; font-weight: 900; font-size: 0.86rem; white-space: nowrap; flex-shrink: 0; }
+    .price-tag {
+      color: #e0f2fe; font-weight: 900; font-size: 0.86rem; white-space: nowrap; flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.26);
+      padding: 5px 12px; border-radius: 999px; font-variant-numeric: tabular-nums;
+    }
 
     .cta-dock {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      padding: 12px 18px 14px;
-      border-top: 1px solid var(--line);
-      background: rgba(7, 13, 24, 0.96);
-      position: sticky;
-      bottom: 0;
-      z-index: 8;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+      padding: 13px 20px 15px; border-top: 1px solid var(--line);
+      background: rgba(6, 11, 20, 0.96); position: sticky; bottom: 0; z-index: 8;
     }
-    .cta-dock a,
-    .cta-dock button {
-      min-width: 0;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      border-radius: 13px;
-      padding: 10px 8px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+    .cta-dock a, .cta-dock button {
+      min-width: 0; width: 100%; text-align: center; text-decoration: none;
+      border-radius: 14px; padding: 10px 10px; font-size: 0.84rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .cta-main { background: linear-gradient(135deg, var(--sky), #2563eb); color: #04101f; border: none; }
     .cta-wa { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.42); }
-    .cta-sub { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+    .cta-sub { background: rgba(13,22,38,0.88); color: var(--ink); border: 1px solid var(--line); }
 
-    /* Mobile: Clean Single Vertical Scroll Column */
     @media (max-width: 840px) {
       .story-backdrop { padding: 0; align-items: flex-end; }
       .story-sheet {
-        display: flex;
-        flex-direction: column;
-        height: 94vh;
-        max-height: 94vh;
-        width: 100%;
-        border-radius: 24px 24px 0 0;
-        overflow-y: auto;
+        display: flex; flex-direction: column; height: 95vh; max-height: 95vh; width: 100%;
+        border-radius: 26px 26px 0 0; overflow-y: auto;
       }
-      .story-media {
-        flex: 0 0 auto;
-        aspect-ratio: 4 / 3;
-        height: auto;
-        min-height: 230px;
-      }
-      .story-panel {
-        flex: 1 0 auto;
-        height: auto;
-        overflow: visible;
-      }
-      .story-scroll {
-        overflow: visible;
-        padding: 16px 15px 14px;
-      }
-      .cta-dock {
-        padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
-      }
+      .story-media { flex: 0 0 auto; aspect-ratio: 4 / 3; height: auto; min-height: 245px; }
+      .story-panel { flex: 1 0 auto; height: auto; overflow: visible; }
+      .story-scroll { overflow: visible; padding: 16px 15px 14px; gap: 16px; }
+      .cta-dock { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
     }
 
     .dock-nav {
@@ -365,12 +368,12 @@
         <div class="brand-mark">و</div>
         <div>
           <h1>وين نروح؟ <span style="color:var(--sky)">اللاذقية</span></h1>
-          <p>اكتشف المكان المناسب لمزاجك الآن — قصص بصرية، عروض، ومباريات</p>
+          <p>اكتشف المكان المناسب لمزاجك الآن — قصص بصرية، عروض، وبث مباريات</p>
         </div>
       </div>
       <div class="head-actions">
         <div class="live-pill"><span class="pulse-dot"></span><span id="liveOpenTxt">متاح الآن</span></div>
-        <button class="btn" id="modeBtn" type="button">مجموعة نشطة (8)</button>
+        <button class="btn" id="modeBtn" type="button">مجموعة نشطة (6)</button>
         <button class="btn primary" id="pickForMeBtn" type="button">✦ اختر لي الآن</button>
       </div>
     </div>
@@ -388,7 +391,7 @@
 
     <div class="strips">
       <div class="strip" id="matchStrip" style="display:none;">
-        <span class="strip-tag">⚽ يُعرض الآن:</span>
+        <span class="strip-tag">⚽ مباريات الليلة في المحلات:</span>
         <div id="matchStripItems" style="display:flex; gap:8px;"></div>
       </div>
       <div class="strip gold" id="offerStrip" style="display:none;">
@@ -414,9 +417,15 @@
 
   <div class="story-backdrop" id="storyModal">
     <div class="story-sheet" role="dialog" aria-modal="true">
-      <div class="story-media">
+      <div class="story-media" id="storyMedia">
         <div class="story-bars" id="storyBars"></div>
-        <button class="story-close-float" id="closeStory" type="button" aria-label="إغلاق">✕</button>
+        <div class="story-top-controls">
+          <div style="display:flex; gap:8px;">
+            <button class="ctrl-pill" id="togglePauseBtn" type="button">❚❚ إيقاف</button>
+            <button class="ctrl-pill" id="shareVenueBtn" type="button">↗ مشاركة</button>
+          </div>
+          <button class="ctrl-pill icon-only" id="closeStory" type="button" aria-label="إغلاق">✕</button>
+        </div>
         <div class="story-zones">
           <button class="story-zone" id="zoneNext" type="button" aria-label="الصورة التالية"></button>
           <button class="story-zone" id="zonePrev" type="button" aria-label="الصورة السابقة"></button>
@@ -427,29 +436,38 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap;" id="storyBadges"></div>
           <h2 id="storyTitle"></h2>
           <p id="storyTagline"></p>
+          <div class="thumb-strip" id="storyThumbs"></div>
         </div>
       </div>
 
       <div class="story-panel">
-        <div class="story-scroll">
+        <div class="story-scroll" id="storyScroll">
+          <div class="hero-banner">
+            <div>
+              <strong id="bannerStatusTitle">جاهز للزيارة</strong>
+              <small id="bannerStatusSub">اللاذقية</small>
+            </div>
+            <button class="mini-act" id="copyAreaBtn" type="button">نسخ العنوان</button>
+          </div>
+
           <div id="storyOfferBox" class="perk-offer" style="display:none;"></div>
 
-          <section class="sec-block">
+          <section class="sec-block" id="secOverviewWrap">
             <div class="sec-head">نظرة عامة <span>تفاصيل المكان</span></div>
             <div id="secOverview"></div>
           </section>
 
           <section class="sec-block" id="secMatchesWrap" style="display:none;">
-            <div class="sec-head">⚽ المباريات المنقولة <span>مباشر وقريباً</span></div>
+            <div class="sec-head">⚽ المباريات المنقولة <span>توقيت اللاذقية</span></div>
             <div id="secMatches"></div>
           </section>
 
-          <section class="sec-block">
+          <section class="sec-block" id="secMenuWrap">
             <div class="sec-head">المنيو والأسعار <span>الأصناف المميزة</span></div>
             <div id="secMenu"></div>
           </section>
 
-          <section class="sec-block">
+          <section class="sec-block" id="secReviewsWrap">
             <div class="sec-head">آراء الزوار <span>شارك تجربتك</span></div>
             <div id="secReviews"></div>
           </section>
@@ -482,6 +500,13 @@
       appId: "1:853776889594:web:30d1f986c2046410effb43",
       measurementId: "G-H4QRG9T4P3"
     };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const TZ_LATAKIA = "Asia/Damascus";
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
     const normalizeImg = (url) => {
       if (!url || typeof url !== "string") return "";
@@ -523,244 +548,305 @@
 
     const FRESH_VENUES = [
       {
-        id: "marina-ember",
-        name: "مارينا إمبر",
-        category: "مطعم",
-        area: "الكورنيش البحري",
-        price_level: "$$$",
-        rating: 4.9,
-        hours: "12:00 - 01:00",
-        crowd_level: "medium",
+        id: "marina-ember", name: "مارينا إمبر", category: "مطعم", area: "الكورنيش البحري",
+        price_level: "$$$", rating: 4.9, hours: "12:00 - 01:00", crowd_level: "medium", image_limit: 3,
         tagline: "مشاوي على الفحم بإطلالة بحرية مباشرة وجلسات مضاءة بدفء.",
         offer_text: "خصم 20% على صينية البحريات والمشاوي قبل 18:00",
         features: "فحم طبيعي، إطلالة بحر، خدمة سريعة، طاقة 24/7",
         perks: ["إطلالة بحر", "عائلات", "حجز مسبق", "طاقة 24/7"],
-        whatsapp_number: "963944112233",
-        maps_url: "https://maps.google.com/?q=Latakia+Corniche",
+        whatsapp_number: "963944112233", maps_url: "https://maps.google.com/?q=Latakia+Corniche",
+        prices: "صينية مارينا ميكس 240k | لقز مشوي بالليمون 195k",
         menu: [
           { item: "صينية مارينا ميكس", note: "لحم، شيش، كفتة، خبز تنور", price: "240k" },
           { item: "لقز مشوي بالليمون", note: "طازج يومياً مع صوص الثوم", price: "195k" },
           { item: "متبل رمان وبندورة", note: "مقبلات ساخنة وباردة", price: "55k" }
         ],
-        matches: [],
-        images: [PHOTO_POOLS["مطعم"][0], PHOTO_POOLS["مطعم"][1]]
+        matches: [], images: [PHOTO_POOLS["مطعم"][0], PHOTO_POOLS["مطعم"][1]]
       },
       {
-        id: "koko-smash",
-        name: "كوكو سماش لاب",
-        category: "مطعم",
-        area: "المشروع السابع",
-        price_level: "$$",
-        rating: 4.8,
-        hours: "11:30 - 01:30",
-        crowd_level: "empty",
+        id: "koko-smash", name: "كوكو سماش لاب", category: "مطعم", area: "المشروع السابع",
+        price_level: "$$", rating: 4.8, hours: "11:30 - 01:30", crowd_level: "empty", image_limit: 3,
         tagline: "سماش برغر مقرمش على الصاج مع بطاطا ترافل وصلصات منزلية.",
         offer_text: "دبل سماش + بطاطا + مشروب بسعر كومبو خاص",
         features: "صاج مباشر، توصيل سريع، خبز بطاطا طازج",
         perks: ["توصيل", "سريع", "واي فاي"],
-        whatsapp_number: "963944223344",
-        maps_url: "https://maps.google.com/?q=Latakia+7th+Project",
+        whatsapp_number: "963944223344", maps_url: "https://maps.google.com/?q=Latakia+7th+Project",
+        prices: "دبل كوكو سماش 95k | بطاطا بارميزان 42k",
         menu: [
           { item: "دبل كوكو سماش", note: "شيدر معتق، بصل مكرمل، صوص كوكو", price: "95k" },
           { item: "كريسبي هوت تشكن", note: "تتبيلة حارة متوازنة", price: "88k" },
           { item: "بطاطا بارميزان", note: "مقرمشة مع أعشاب", price: "42k" }
         ],
-        matches: [],
-        images: [PHOTO_POOLS["مطعم"][2], PHOTO_POOLS["مطعم"][3]]
+        matches: [], images: [PHOTO_POOLS["مطعم"][2], PHOTO_POOLS["مطعم"][3]]
       },
       {
-        id: "noor-roastery",
-        name: "نور كافيه وروستري",
-        category: "كافيه",
-        area: "الزراعة",
-        price_level: "$$",
-        rating: 4.9,
-        hours: "08:00 - 00:30",
-        crowd_level: "empty",
+        id: "noor-roastery", name: "نور كافيه وروستري", category: "كافيه", area: "الزراعة",
+        price_level: "$$", rating: 4.9, hours: "08:00 - 00:30", crowd_level: "empty", image_limit: 3,
         tagline: "تحميص أسبوعي، V60 بارد، وزاوية هادئة للعمل أو القراءة.",
         offer_text: "قهوة مختصة + قطعة كيك صباحاً بخصم 15%",
         features: "تحميص محلي، مقاعد مريحة، إنترنت مستقر",
         perks: ["هادئ", "واي فاي", "طاقة 24/7"],
-        whatsapp_number: "963944334455",
-        maps_url: "https://maps.google.com/?q=Al+Ziraa+Latakia",
+        whatsapp_number: "963944334455", maps_url: "https://maps.google.com/?q=Al+Ziraa+Latakia",
+        prices: "إثيوبيا V60 48k | سان سيباستيان 60k",
         menu: [
           { item: "إثيوبيا V60", note: "إيحاءات ياسمين وحمضيات", price: "48k" },
           { item: "سبانش لاتيه مثلج", note: "حليب بارد وكراميل خفيف", price: "52k" },
           { item: "سان سيباستيان", note: "قوام كريمي دافئ", price: "60k" }
         ],
-        matches: [],
-        images: [PHOTO_POOLS["كافيه"][0], PHOTO_POOLS["كافيه"][1]]
+        matches: [], images: [PHOTO_POOLS["كافيه"][0], PHOTO_POOLS["كافيه"][1]]
       },
       {
-        id: "velvet-deck",
-        name: "فيلفيت ديك لاونج",
-        category: "كافيه",
-        area: "الشاطئ الأزرق",
-        price_level: "$$$",
-        rating: 4.7,
-        hours: "10:00 - 02:00",
-        crowd_level: "crowded",
+        id: "velvet-deck", name: "فيلفيت ديك لاونج", category: "كافيه", area: "الشاطئ الأزرق",
+        price_level: "$$$", rating: 4.7, hours: "10:00 - 02:00", crowd_level: "crowded", image_limit: 3,
         tagline: "جلسات مسائية على التراس، موكتيلات طازجة، وأراكيل مختارة.",
         offer_text: "جلسة أصدقاء (4 أشخاص) مع ضيافة حلوى",
         features: "تراس مفتوح، موسيقى هادئة، أراكيل",
         perks: ["أراكيل", "جلسات خارجية", "حجز مسبق"],
-        whatsapp_number: "963944445566",
-        maps_url: "https://maps.google.com/?q=Blue+Beach+Latakia",
+        whatsapp_number: "963944445566", maps_url: "https://maps.google.com/?q=Blue+Beach+Latakia",
+        prices: "موهيتو ليمون ونعنع 40k | وافل بلجيكي 68k",
         menu: [
           { item: "موهيتو ليمون ونعنع", note: "ثلج مجروش ونعنع طازج", price: "40k" },
           { item: "وافل بلجيكي بالشوكولا", note: "مع آيس كريم فانيلا", price: "68k" },
           { item: "أرجيلة تفاحتين فاخرة", note: "تبديل رأس مستمر", price: "90k" }
         ],
-        matches: [],
-        images: [PHOTO_POOLS["كافيه"][2], PHOTO_POOLS["كافيه"][3]]
+        matches: [], images: [PHOTO_POOLS["كافيه"][2], PHOTO_POOLS["كافيه"][3]]
       },
       {
-        id: "pixel-vault",
-        name: "بكسل فولت PS5",
-        category: "بلايستيشن",
-        area: "المشروع السابع",
-        price_level: "$$",
-        rating: 4.9,
-        hours: "11:00 - 03:00",
-        crowd_level: "medium",
-        tagline: "غرف VIP بشاشات 120Hz، بطولات فيفا، ونقل مباشر لأهم الدوريات.",
-        offer_text: "ساعة ثالثة مجانية عند حجز غرفة 4 لاعبين",
-        features: "PS5 DualSense، شاشات 4K، بروجكتور مباريات",
-        perks: ["مباريات", "غرف VIP", "واي فاي"],
-        whatsapp_number: "963944556677",
-        maps_url: "https://maps.google.com/?q=Latakia",
-        menu: [
-          { item: "غرفة VIP (ساعة)", note: "حتى 4 لاعبين + شاشة 75 بوصة", price: "65k" },
-          { item: "مقعد مباراة", note: "مشاهدة مباشرة + مشروب بارد", price: "35k" }
-        ],
-        matches: [
-          { team_a: "ليفربول", team_b: "مانشستر سيتي", time: "21:30", league: "الدوري الإنجليزي", status: "live", score: "1 - 1" }
-        ],
-        images: [PHOTO_POOLS["بلايستيشن"][0], PHOTO_POOLS["بلايستيشن"][1]]
+        id: "pixel-vault", name: "بكسل فولت PS5", category: "بلايستيشن", area: "المشروع السابع",
+        price_level: "$$", rating: 4.9, hours: "11:00 - 03:00", crowd_level: "medium", image_limit: 3,
+        tagline: "غرف VIP بشاشات 4K وبث مباشر لأقوى مباريات الليلة.",
+        offer_text: "ساعتان PS5 + مشروبان بسعر مخفض",
+        features: "شاشات 4K، غرف VIP، بث مباريات",
+        perks: ["غرف VIP", "مباريات", "طاقة 24/7"],
+        whatsapp_number: "963944556677", maps_url: "https://maps.google.com/?q=7th+Project+Latakia",
+        prices: "ساعة PS5 45k | غرفة VIP 80k",
+        menu: [{ item: "ساعة PS5 عادية", note: "يدان أصليتان", price: "45k" }],
+        matches: [], images: [PHOTO_POOLS["بلايستيشن"][0], PHOTO_POOLS["بلايستيشن"][1]]
       },
       {
-        id: "derby-stadium",
-        name: "ديربي أرينا لاونج",
-        category: "بلايستيشن",
-        area: "الأميركان",
-        price_level: "$$",
-        rating: 4.8,
-        hours: "12:00 - 02:30",
-        crowd_level: "crowded",
-        tagline: "أجواء مدرّج حقيقية مع صوت محيطي ووجبات خفيفة للمشجعين.",
-        offer_text: "احجز مقعدك قبل الصافرة واحصل على فشار مجاني",
-        features: "صوت محيطي، شاشات عملاقة، حجز مقاعد",
-        perks: ["مباريات", "حجز مسبق", "طاقة 24/7"],
-        whatsapp_number: "963944667788",
-        maps_url: "https://maps.google.com/?q=Amerkan+Latakia",
-        menu: [
-          { item: "تذكرة ديربي", note: "مقعد أمامي + سناك", price: "45k" },
-          { item: "بوكس ناتشوز للمجموعة", note: "جبنة ذائبة وهالبينو", price: "75k" }
-        ],
-        matches: [
-          { team_a: "ريال مدريد", team_b: "برشلونة", time: "22:00", league: "الدوري الإسباني", status: "upcoming", score: "" }
-        ],
-        images: [PHOTO_POOLS["بلايستيشن"][2], PHOTO_POOLS["بلايستيشن"][3]]
-      },
-      {
-        id: "clue-room-lat",
-        name: "كلو روم للألغاز",
-        category: "تسلية",
-        area: "الأوقاف",
-        price_level: "$$",
-        rating: 4.9,
-        hours: "13:00 - 00:00",
-        crowd_level: "empty",
-        tagline: "60 دقيقة من التشويق والعمل الجماعي داخل غرف هروب مصممة يدوياً.",
-        offer_text: "خصم 25% لفرق الطلاب أيام الثلاثاء والأربعاء",
-        features: "سيناريوهات متعددة، مناسب للأصدقاء",
-        perks: ["مجموعات", "حجز مسبق", "مكيف"],
-        whatsapp_number: "963944778899",
-        maps_url: "https://maps.google.com/?q=Latakia",
-        menu: [
-          { item: "مهمة الفانوس المفقود", note: "2 إلى 6 لاعبين • 60 دقيقة", price: "160k" },
-          { item: "شفرة الميناء", note: "مستوى متوسط • 60 دقيقة", price: "160k" }
-        ],
-        matches: [],
-        images: [PHOTO_POOLS["تسلية"][0], PHOTO_POOLS["تسلية"][1]]
-      },
-      {
-        id: "cue-club-saliba",
-        name: "كيو كلوب بلياردو",
-        category: "تسلية",
-        area: "الصليبة",
-        price_level: "$",
-        rating: 4.7,
-        hours: "13:00 - 02:00",
-        crowd_level: "empty",
-        tagline: "طاولات بلياردو احترافية، دارتس، وألعاب طاولة سريعة.",
-        offer_text: "ساعة بلياردو + مشروبان بسعر اقتصادي",
-        features: "طاولات احترافية، إضاءة ممتازة",
-        perks: ["اقتصادي", "أصدقاء", "ساهر"],
-        whatsapp_number: "963944889900",
-        maps_url: "https://maps.google.com/?q=Saliba+Latakia",
-        menu: [
-          { item: "طاولة بلياردو (ساعة)", note: "أقماش جديد وعصي متوازنة", price: "40k" },
-          { item: "جولة دارتس", note: "لوحة إلكترونية", price: "25k" }
-        ],
-        matches: [],
-        images: [PHOTO_POOLS["تسلية"][2], PHOTO_POOLS["تسلية"][3]]
+        id: "board-hub", name: "بورد هب للتسلية", category: "تسلية", area: "الجمهورية",
+        price_level: "$", rating: 4.7, hours: "13:00 - 00:30", crowd_level: "empty", image_limit: 3,
+        tagline: "ألعاب طاولة جماعية، تحديات سريعة، وأجواء مناسبة للأصدقاء.",
+        offer_text: "جلسة ألعاب جماعية مجانية مع طلب مشروبين",
+        features: "ألعاب جماعية، طاولات واسعة، أسعار مناسبة",
+        perks: ["اقتصادي", "واي فاي"],
+        whatsapp_number: "963944667788", maps_url: "https://maps.google.com/?q=Al+Jumhuriyah+Latakia",
+        prices: "جلسة ألعاب 35k",
+        menu: [{ item: "جلسة ألعاب طاولة", note: "مفتوحة للمجموعة", price: "35k" }],
+        matches: [], images: [PHOTO_POOLS["تسلية"][0], PHOTO_POOLS["تسلية"][1]]
       }
     ];
 
-    const FAV_KEY = "latakia_fresh_favs_v1";
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
     let allVenues = [...FRESH_VENUES];
-    let activeCat = "all";
-    let dockMode = "all";
-    let openOnly = false;
-    let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
     const cardSlide = new Map();
+    let favorites = new Set(JSON.parse(localStorage.getItem("wn_favs_v1") || "[]"));
+    const saveFavs = () => localStorage.setItem("wn_favs_v1", JSON.stringify([...favorites]));
 
-    let storyVenue = null;
-    let storyIdx = 0;
-    let storyTimer = null;
-    let unsubReviews = null;
+    let activeCat = "all", dockMode = "all", openOnly = false;
+    let storyVenue = null, storyIdx = 0, storyProgress = 0, storyPaused = false, storyRaf = null, storyLastTick = 0, touchStartX = 0, unsubReviews = null;
 
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    const saveFavs = () => localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+    function resolveImageLimit(d) {
+      const raw = d?.image_limit ?? d?.photos_limit ?? d?.max_images ?? 4;
+      return Math.max(1, Math.min(8, Number(raw) || 4));
+    }
+
+    function buildImagesWithLimit(d, cat, idx = 0) {
+      const limit = resolveImageLimit(d);
+      const pool = PHOTO_POOLS[cat] || PHOTO_POOLS["مطعم"];
+      const rawList = Array.isArray(d?.images) && d.images.length ? d.images : (d?.image_url ? [d.image_url] : []);
+      const imgs = rawList.map(normalizeImg).filter(Boolean).slice(0, limit);
+      let i = idx;
+      while (imgs.length < Math.min(2, limit)) {
+        const candidate = pool[i % pool.length];
+        if (!imgs.includes(candidate)) imgs.push(candidate);
+        i++;
+        if (i > 12) break;
+      }
+      return imgs.length ? imgs : [pool[0]];
+    }
+
+    function formatMatchTime(m) {
+      if (m?.time && String(m.time).trim()) return String(m.time).trim();
+      if (!m?.kickoff_utc) return "";
+      const dt = new Date(m.kickoff_utc);
+      if (Number.isNaN(dt.getTime())) return "";
+      return dt.toLocaleTimeString("ar-SY", { timeZone: TZ_LATAKIA, hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getIsolatedPlaceMatches(rawId, d) {
+      const rawMatches = Array.isArray(d?.broadcast_matches) && d.broadcast_matches.length
+        ? d.broadcast_matches
+        : (Array.isArray(d?.matches) ? d.matches : []);
+
+      return rawMatches
+        .filter((m) => m && (!m.place_id || m.place_id === rawId))
+        .filter((m) => (m?.team_a || m?.team_b || m?.league || "").trim())
+        .map((m) => ({
+          place_id: rawId,
+          team_a: String(m?.team_a || "").trim(),
+          team_b: String(m?.team_b || "").trim(),
+          league: String(m?.league || "").trim(),
+          note: String(m?.note || "").trim(),
+          kickoff_utc: m?.kickoff_utc,
+          time: formatMatchTime(m)
+        }));
+    }
+
+    function splitListItems(val) {
+      if (Array.isArray(val)) return val.map((x) => String(x || "").trim()).filter(Boolean);
+      return String(val || "").split(/[،,|•\n]+/).map((s) => s.trim()).filter(Boolean);
+    }
 
     function normalizeVenue(rawId, d, idx = 0) {
       const cat = d.category || "مطعم";
-      const pool = PHOTO_POOLS[cat] || PHOTO_POOLS["مطعم"];
-      const fallbackPhoto = pool[idx % pool.length];
-      const rawImgs = Array.isArray(d.images) && d.images.length
-        ? d.images
-        : (d.image_url ? [d.image_url] : [fallbackPhoto]);
-      const imgs = rawImgs.map(normalizeImg).filter(Boolean);
-      if (!imgs.length) imgs.push(fallbackPhoto);
+      const imageLimit = resolveImageLimit(d);
+      const imgs = buildImagesWithLimit(d, cat, idx);
+      const rawPerks = Array.isArray(d.perks) ? d.perks.map((x) => String(x || "").trim()).filter(Boolean) : [];
+      const featureItems = splitListItems(d.features);
+      const perks = rawPerks.length ? rawPerks : featureItems.slice(0, 4);
 
-      const perks = Array.isArray(d.perks) && d.perks.length
-        ? d.perks
-        : String(d.features || "").split(/[،,]/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+      const seen = new Set(perks.map((x) => x.toLowerCase()));
+      const mergedHighlights = [...perks];
+      for (const f of featureItems) {
+        if (!seen.has(f.toLowerCase()) && mergedHighlights.length < 6) {
+          seen.add(f.toLowerCase());
+          mergedHighlights.push(f);
+        }
+      }
+
+      const normalizedMatches = getIsolatedPlaceMatches(rawId, d);
+      const customFields = Array.isArray(d.custom_fields)
+        ? d.custom_fields.filter((f) => (f?.key || "").trim() && (f?.value || "").trim())
+        : [];
 
       return {
-        id: rawId,
-        name: d.name || "مكان بدون اسم",
-        category: cat,
-        area: d.area || "اللاذقية",
-        price_level: d.price_level || "$$",
-        rating: Number(d.rating) || 4.8,
-        hours: d.hours || "10:00 - 00:00",
-        crowd_level: d.crowd_level || "medium",
-        tagline: d.tagline || d.features || "مكان مميز في اللاذقية.",
-        offer_text: d.offer_text || "",
-        features: d.features || "خدمة سريعة، جلسات مريحة",
+        id: rawId, name: (d.name || "").trim() || "مكان بدون اسم", category: cat, area: (d.area || "").trim() || "اللاذقية",
+        price_level: (d.price_level || "").trim() || "", rating: Number(d.rating) || 4.8, hours: (d.hours || "").trim(),
+        crowd_level: d.crowd_level || "medium", image_limit: imageLimit,
+        tagline: (d.tagline || "").trim() || (featureItems.length ? featureItems.slice(0, 3).join(" • ") : ""),
+        offer_text: (d.offer_text || "").trim(),
+        features: String(d.features || "").trim(),
+        highlights: mergedHighlights,
         perks,
-        whatsapp_number: d.whatsapp_number || d.phone || "",
-        maps_url: d.maps_url || `https://maps.google.com/?q=${encodeURIComponent((d.name || "") + " Latakia")}`,
+        is_verified: Boolean(d.is_verified),
+        has_hookah: Boolean(d.has_hookah),
+        shows_matches_badge: Boolean(d.shows_matches) || normalizedMatches.length > 0,
+        custom_fields: customFields,
+        whatsapp_number: (d.whatsapp_number || d.phone || "").trim(),
+        maps_url: (d.maps_url || "").trim() || `https://maps.google.com/?q=${encodeURIComponent((d.name || "") + " Latakia")}`,
+        prices: typeof d.prices === "string" ? d.prices.trim() : "",
         menu: Array.isArray(d.menu) ? d.menu : [],
-        matches: Array.isArray(d.matches) ? d.matches : (Array.isArray(d.broadcast_matches) ? d.broadcast_matches : []),
+        matches: normalizedMatches,
         images: imgs
       };
+    }
+
+    function parsePriceSummary(pricesText) {
+      return String(pricesText || "")
+        .split(/[|\n،]+/)
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map((part) => {
+          const colonIdx = part.search(/[:：]/);
+          if (colonIdx !== -1) {
+            return { item: part.slice(0, colonIdx).trim(), price: part.slice(colonIdx + 1).trim(), note: "" };
+          }
+          return { item: part, price: "", note: "" };
+        });
+    }
+
+    function renderOverviewSection(v) {
+      const topTiles = [];
+      if (v.hours) topTiles.push(`<div class="tile"><span>ساعات العمل</span><strong>${esc(v.hours)}</strong></div>`);
+      if (v.price_level) topTiles.push(`<div class="tile"><span>الميزانية</span><strong>${esc(v.price_level)}</strong></div>`);
+
+      const parts = [];
+      if (topTiles.length) parts.push(`<div class="overview-top">${topTiles.join("")}</div>`);
+      if (v.highlights.length) {
+        parts.push(`
+          <div class="tile">
+            <span>الخدمات والمزايا</span>
+            <div class="tag-list" style="margin-top:8px;">${v.highlights.map((p) => `<span class="tag-pill">${esc(p)}</span>`).join("")}</div>
+          </div>
+        `);
+      }
+      if (v.custom_fields?.length) {
+        parts.push(`
+          <div class="overview-top">
+            ${v.custom_fields.map((f) => `<div class="tile"><span>${esc(f.key)}</span><strong>${esc(f.value)}</strong></div>`).join("")}
+          </div>
+        `);
+      }
+
+      if (!parts.length) {
+        $("secOverviewWrap").style.display = "none";
+        $("secOverview").innerHTML = "";
+        return;
+      }
+
+      $("secOverviewWrap").style.display = "grid";
+      $("secOverview").innerHTML = parts.join("");
+    }
+
+    function renderMatchesSection(v) {
+      const matches = (v.matches || []).filter((m) => !m.place_id || m.place_id === v.id);
+      if (!matches.length) {
+        $("secMatchesWrap").style.display = "none";
+        $("secMatches").innerHTML = "";
+        return;
+      }
+
+      $("secMatchesWrap").style.display = "grid";
+      $("secMatches").innerHTML = matches.map((m) => {
+        const title = [m.team_a, m.team_b].filter(Boolean).join(" × ");
+        const localTime = formatMatchTime(m);
+        const sub = [m.league, m.note].filter(Boolean).join(" • ");
+        const timeLabel = localTime || "الليلة";
+        return `
+          <div class="menu-card">
+            <div>
+              ${title ? `<strong>${esc(title)}</strong>` : ""}
+              ${sub ? `<small>${esc(sub)}</small>` : ""}
+            </div>
+            <span class="price-tag">${esc(timeLabel)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMenuSection(v) {
+      const validMenu = (v.menu || []).filter((m) => (m?.item || m?.note || m?.price || "").trim());
+      if (validMenu.length) {
+        $("secMenuWrap").style.display = "grid";
+        $("secMenu").innerHTML = validMenu.map((m, idx) => `
+          <div class="menu-card ${idx === 0 ? "popular" : ""}">
+            <div>
+              <strong>${esc(m.item || "صنف")} ${idx === 0 ? `<span class="pop-badge">الأكثر طلباً</span>` : ""}</strong>
+              ${(m.note || "").trim() ? `<small>${esc(m.note)}</small>` : ""}
+            </div>
+            ${(m.price || "").trim() ? `<span class="price-tag">${esc(m.price)}</span>` : ""}
+          </div>
+        `).join("");
+        return;
+      }
+
+      const parsedPrices = parsePriceSummary(v.prices);
+      if (parsedPrices.length) {
+        $("secMenuWrap").style.display = "grid";
+        $("secMenu").innerHTML = parsedPrices.map((m) => `
+          <div class="menu-card">
+            <div>
+              <strong>${esc(m.item)}</strong>
+              ${m.note ? `<small>${esc(m.note)}</small>` : ""}
+            </div>
+            ${m.price ? `<span class="price-tag">${esc(m.price)}</span>` : ""}
+          </div>
+        `).join("");
+        return;
+      }
+
+      $("secMenuWrap").style.display = "grid";
+      $("secMenu").innerHTML = `<div class="tile"><span>المنيو</span><strong>قائمة الأسعار قيد التحديث</strong></div>`;
     }
 
     function connectPlacesFromFirestore() {
@@ -774,11 +860,20 @@
           )
           .map(({ doc, raw, idx }) => normalizeVenue(doc.id, raw, idx));
 
-        if (live.length > 0) allVenues = live;
+        if (live.length > 0) {
+          allVenues = live;
+          if (storyVenue) {
+            const updated = allVenues.find((x) => x.id === storyVenue.id);
+            if (updated) {
+              storyVenue = updated;
+              renderOverviewSection(updated);
+              renderMatchesSection(updated);
+              renderMenuSection(updated);
+            }
+          }
+        }
         $("modeBtn").textContent = `مجموعة نشطة (${allVenues.length})`;
-        syncAreas();
-        renderStrips();
-        renderGrid();
+        syncAreas(); renderStrips(); renderGrid();
       }, (err) => {
         console.error("Firestore places listener error:", err);
         $("modeBtn").textContent = `مجموعة نشطة (${allVenues.length})`;
@@ -826,26 +921,27 @@
     function renderStrips() {
       const matches = [];
       for (const v of allVenues) {
-        for (const m of v.matches || []) {
-          matches.push({ id: v.id, txt: `${v.name}: ${m.team_a} × ${m.team_b}${m.score ? ` [${m.score}]` : ""}` });
+        for (const m of (v.matches || []).filter((x) => !x.place_id || x.place_id === v.id)) {
+          const localTime = formatMatchTime(m);
+          const meta = localTime ? `(${localTime})` : "";
+          matches.push({
+            id: v.id,
+            txt: `${v.name}: ${m.team_a} × ${m.team_b} ${meta}`.trim()
+          });
         }
       }
       if (matches.length) {
         $("matchStrip").style.display = "flex";
         $("matchStripItems").innerHTML = matches.map((x) => `<button class="pill-btn" data-v="${esc(x.id)}">${esc(x.txt)}</button>`).join("");
         $("matchStripItems").querySelectorAll("[data-v]").forEach((b) => b.addEventListener("click", () => openStory(allVenues.find((v) => v.id === b.dataset.v))));
-      } else {
-        $("matchStrip").style.display = "none";
-      }
+      } else $("matchStrip").style.display = "none";
 
       const offers = allVenues.filter((v) => v.offer_text);
       if (offers.length) {
         $("offerStrip").style.display = "flex";
         $("offerStripItems").innerHTML = offers.slice(0, 8).map((v) => `<button class="pill-btn" data-v="${esc(v.id)}">${esc(v.name)} • ${esc(v.offer_text)}</button>`).join("");
         $("offerStripItems").querySelectorAll("[data-v]").forEach((b) => b.addEventListener("click", () => openStory(allVenues.find((v) => v.id === b.dataset.v))));
-      } else {
-        $("offerStrip").style.display = "none";
-      }
+      } else $("offerStrip").style.display = "none";
     }
 
     function getList() {
@@ -858,12 +954,12 @@
         if (activeCat === "saved" && !favorites.has(v.id)) return false;
         if (activeCat !== "all" && activeCat !== "saved" && v.category !== activeCat) return false;
         if (dockMode === "quiet" && v.crowd_level !== "empty") return false;
-        if (dockMode === "matches" && !(v.matches && v.matches.length)) return false;
+        if (dockMode === "matches" && !((v.matches && v.matches.length) || v.shows_matches_badge)) return false;
         if (dockMode === "saved" && !favorites.has(v.id)) return false;
         if (area !== "all" && v.area !== area) return false;
         if (openOnly && !isOpen(v.hours)) return false;
         if (q) {
-          const hay = `${v.name} ${v.area} ${v.tagline} ${v.features} ${(v.matches || []).map((m) => m.team_a + m.team_b).join(" ")}`.toLowerCase();
+          const hay = `${v.name} ${v.area} ${v.tagline} ${v.features} ${v.prices} ${(v.matches || []).map((m) => m.team_a + m.team_b).join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -890,7 +986,7 @@
         const open = isOpen(v.hours);
         const cr = crowdLabel(v.crowd_level);
         const fav = favorites.has(v.id);
-        const hasLive = (v.matches || []).some((m) => m.status === "live");
+        const matchCount = (v.matches || []).length;
 
         return `
           <article class="venue-card" data-id="${esc(v.id)}">
@@ -899,13 +995,15 @@
               <div class="cover-top">
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <span class="glass-tag">${esc(v.category)} • ${esc(v.area)}</span>
-                  ${hasLive ? `<span class="glass-tag live">● مباشر</span>` : ""}
+                  ${v.is_verified ? `<span class="glass-tag">✓ موثّق</span>` : ""}
+                  ${matchCount ? `<span class="glass-tag">⚽ ${matchCount === 1 ? "يبث مباراة" : `يبث ${matchCount} مباريات`}</span>` : (v.shows_matches_badge ? `<span class="glass-tag">⚽ مباريات</span>` : "")}
+                  ${v.has_hookah ? `<span class="glass-tag">🪔 أراكيل</span>` : ""}
                 </div>
                 <button class="heart-btn ${fav ? "on" : ""}" data-fav="${esc(v.id)}" type="button">${fav ? "♥" : "♡"}</button>
               </div>
               <div class="cover-bottom-info">
                 <div class="venue-name">${esc(v.name)}</div>
-                <div class="score-line">★ ${v.rating} <span style="color:#e2e8f0; font-weight:700;">• ${esc(v.price_level)}</span></div>
+                <div class="score-line">★ ${v.rating}${v.price_level ? ` <span style="color:#e2e8f0; font-weight:700;">• ${esc(v.price_level)}</span>` : ""}</div>
               </div>
               ${v.images.length > 1 ? `
                 <div class="cover-dots">
@@ -917,10 +1015,10 @@
               <div class="mini-status">
                 <span class="chip-st ${open ? "open" : "closed"}"><i></i>${open ? "مفتوح" : "مغلق"}</span>
                 <span class="chip-st ${v.crowd_level}">${esc(cr.t)}</span>
-                <span class="chip-st">${esc(v.hours)}</span>
+                ${v.hours ? `<span class="chip-st">${esc(v.hours)}</span>` : ""}
               </div>
-              <p class="tagline">${esc(v.tagline)}</p>
-              <div class="perk-strip">${v.perks.map((p) => `<span class="perk-tag">${esc(p)}</span>`).join("")}</div>
+              ${v.tagline ? `<p class="tagline">${esc(v.tagline)}</p>` : ""}
+              ${v.perks.length ? `<div class="perk-strip">${v.perks.map((p) => `<span class="perk-tag">${esc(p)}</span>`).join("")}</div>` : ""}
               ${v.offer_text ? `<div class="perk-offer">✦ ${esc(v.offer_text)}</div>` : ""}
             </div>
           </article>
@@ -956,18 +1054,52 @@
           e.stopPropagation();
           if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
           else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); }
-          saveFavs();
-          renderGrid();
+          saveFavs(); renderGrid();
         });
 
         card.addEventListener("click", () => openStory(v, cardSlide.get(v.id) || 0));
       });
     }
 
-    function setStorySlide(idx) {
+    function updateBarsVisual() {
+      const bars = $("storyBars").querySelectorAll(".story-bar > i");
+      bars.forEach((bar, i) => {
+        if (i < storyIdx) bar.style.width = "100%";
+        else if (i === storyIdx) bar.style.width = `${Math.min(100, storyProgress * 100)}%`;
+        else bar.style.width = "0%";
+      });
+    }
+
+    function stopStoryLoop() {
+      cancelAnimationFrame(storyRaf);
+      storyRaf = null;
+    }
+
+    function startStoryLoop() {
+      stopStoryLoop();
+      $("togglePauseBtn").textContent = storyPaused ? "▶ تشغيل" : "❚❚ إيقاف";
+      if (!storyVenue || storyVenue.images.length <= 1 || storyPaused) return;
+      storyLastTick = performance.now();
+      const DURATION = 5000;
+      const tick = (now) => {
+        if (!storyVenue || storyPaused) return;
+        storyProgress += (now - storyLastTick) / DURATION;
+        storyLastTick = now;
+        if (storyProgress >= 1) {
+          setStorySlide(storyIdx + 1, false);
+          return;
+        }
+        updateBarsVisual();
+        storyRaf = requestAnimationFrame(tick);
+      };
+      storyRaf = requestAnimationFrame(tick);
+    }
+
+    function setStorySlide(idx, resetPause = false) {
       if (!storyVenue) return;
       const imgs = storyVenue.images;
       storyIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
+      storyProgress = 0;
       cardSlide.set(storyVenue.id, storyIdx);
 
       const poolFallback = (PHOTO_POOLS[storyVenue.category] || PHOTO_POOLS["مطعم"])[0];
@@ -979,24 +1111,27 @@
       void img.offsetWidth;
       img.style.animation = "";
 
-      $("storyBars").querySelectorAll(".story-bar").forEach((bar, i) => {
-        bar.classList.toggle("done", i < storyIdx);
-        bar.classList.toggle("active", i === storyIdx);
-      });
+      $("storyThumbs").querySelectorAll(".thumb-btn").forEach((btn, i) => btn.classList.toggle("on", i === storyIdx));
+      updateBarsVisual();
+      if (resetPause) { storyPaused = false; }
+      startStoryLoop();
     }
 
     function subscribeReviews(venueId) {
       if (unsubReviews) { unsubReviews(); unsubReviews = null; }
       const qRef = query(collection(db, "places", venueId, "reviews"), orderBy("created_at", "desc"), limit(10));
       unsubReviews = onSnapshot(qRef, (snap) => {
-        const rows = snap.docs.map((d) => d.data());
+        const rows = snap.docs.map((d) => d.data()).filter((r) => (r?.comment || r?.author || "").trim());
         $("secReviews").innerHTML = `
-          <div style="display:grid; gap:8px;">
-            ${rows.length ? rows.map((r) => `
+          <div style="display:grid; gap:9px;">
+            ${rows.map((r) => `
               <div class="menu-card">
-                <div><strong>${esc(r.author || "زائر")} • ${"★".repeat(Number(r.rating) || 5)}</strong><small>${esc(r.comment || "")}</small></div>
+                <div>
+                  <strong>${esc(r.author || "زائر")} • ${"★".repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}</strong>
+                  ${(r.comment || "").trim() ? `<small>${esc(r.comment)}</small>` : ""}
+                </div>
               </div>
-            `).join("") : `<div class="tile"><span>لا توجد تقييمات بعد</span><strong>شارك تجربتك الأولى بالأسفل</strong></div>`}
+            `).join("")}
             <form id="storyRevForm" style="display:grid; gap:8px;">
               <div style="display:grid; grid-template-columns:1fr 110px; gap:8px;">
                 <input id="srAuthor" placeholder="اسمك (اختياري)" />
@@ -1024,9 +1159,7 @@
             });
             $("srComment").value = "";
             showToast("تم نشر تقييمك");
-          } catch (_) {
-            showToast("تعذر النشر حالياً");
-          }
+          } catch (_) { showToast("تعذر النشر حالياً"); }
         });
       }, () => {
         $("secReviews").innerHTML = `<div class="tile"><span>وضع المعاينة</span><strong>التقييمات تعمل عند اتصال Firestore</strong></div>`;
@@ -1036,126 +1169,153 @@
     function openStory(v, start = 0) {
       if (!v) return;
       storyVenue = v;
-      clearInterval(storyTimer);
+      storyPaused = false;
+      storyProgress = 0;
 
       $("storyTitle").textContent = v.name;
       $("storyTagline").textContent = v.tagline;
+      $("storyTagline").style.display = v.tagline ? "block" : "none";
       const open = isOpen(v.hours);
       const cr = crowdLabel(v.crowd_level);
+
+      $("bannerStatusTitle").textContent = `${open ? "مفتوح الآن" : "مغلق حالياً"} • ${cr.t}`;
+      $("bannerStatusSub").textContent = v.area;
+
       $("storyBadges").innerHTML = `
         <span class="glass-tag">${esc(v.category)} • ${esc(v.area)}</span>
         <span class="glass-tag">${open ? "مفتوح" : "مغلق"} • ${esc(cr.t)}</span>
         <span class="glass-tag">★ ${v.rating}</span>
+        ${v.is_verified ? `<span class="glass-tag">✓ موثّق</span>` : ""}
       `;
 
       $("storyBars").innerHTML = v.images.map(() => `<div class="story-bar"><i></i></div>`).join("");
-      setStorySlide(start);
-
-      $("storyOfferBox").style.display = v.offer_text ? "block" : "none";
-      $("storyOfferBox").textContent = v.offer_text ? `✦ عرض اليوم: ${v.offer_text}` : "";
-
-      $("secOverview").innerHTML = `
-        <div class="stat-tiles">
-          <div class="tile"><span>ساعات العمل</span><strong>${esc(v.hours)}</strong></div>
-          <div class="tile"><span>الميزانية</span><strong>${esc(v.price_level)}</strong></div>
-          <div class="tile"><span>الخدمات</span><strong>${esc(v.perks.join(" • ") || "متاحة")}</strong></div>
-          <div class="tile"><span>أبرز الميزات</span><strong>${esc(v.features)}</strong></div>
-        </div>
-      `;
-
-      const matches = v.matches || [];
-      if (matches.length) {
-        $("secMatchesWrap").style.display = "grid";
-        $("secMatches").innerHTML = matches.map((m) => `
-          <div class="menu-card popular">
-            <div><strong>${esc(m.team_a)} × ${esc(m.team_b)}</strong><small>${esc(m.league || "")} • ${esc(m.time || "")}</small></div>
-            <span class="price-tag">${m.status === "live" ? `مباشر ${m.score || ""}` : "قريباً"}</span>
-          </div>
-        `).join("");
-      } else {
-        $("secMatchesWrap").style.display = "none";
-      }
-
-      $("secMenu").innerHTML = (v.menu || []).map((m, idx) => `
-        <div class="menu-card ${idx === 0 ? "popular" : ""}">
-          <div>
-            <strong>${esc(m.item)} ${idx === 0 ? `<span class="pop-badge">الأكثر طلباً</span>` : ""}</strong>
-            <small>${esc(m.note || "")}</small>
-          </div>
-          <span class="price-tag">${esc(m.price)}</span>
-        </div>
-      `).join("") || `<div class="tile"><span>المنيو</span><strong>قائمة الأسعار قيد التحديث</strong></div>`;
-
-      const wa = (v.whatsapp_number || "").replace(/[^\d]/g, "");
-      $("storyCta").innerHTML = `
-        <a class="cta-main" href="${esc(v.maps_url)}" target="_blank" rel="noopener">📍 الخريطة</a>
-        ${wa
-          ? `<a class="cta-wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 واتساب</a>`
-          : `<button class="cta-wa" id="storyNoWaBtn" type="button">💬 واتساب</button>`
-        }
-        <button class="cta-sub" id="storyFavBtn" type="button">${favorites.has(v.id) ? "♥ محفوظ" : "♡ حفظ"}</button>
-      `;
-
-      $("storyNoWaBtn")?.addEventListener("click", () => showToast("رقم واتساب غير متوفر لهذا المحل حالياً"));
-      $("storyFavBtn").addEventListener("click", () => {
-        if (favorites.has(v.id)) favorites.delete(v.id); else favorites.add(v.id);
-        saveFavs();
-        $("storyFavBtn").textContent = favorites.has(v.id) ? "♥ محفوظ" : "♡ حفظ";
-        renderGrid();
+      const poolFallback = (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0];
+      $("storyThumbs").innerHTML = v.images.map((src, i) => `
+        <button class="thumb-btn ${i === start ? "on" : ""}" data-thumb="${i}" type="button">
+          <img src="${esc(src)}" alt="${esc(v.name)} ${i + 1}" />
+        </button>
+      `).join("");
+      $("storyThumbs").querySelectorAll("img").forEach((im) => attachFallback(im, poolFallback));
+      $("storyThumbs").querySelectorAll("[data-thumb]").forEach((btn) => {
+        btn.addEventListener("click", () => setStorySlide(Number(btn.dataset.thumb), true));
       });
 
+      if (v.offer_text) {
+        $("storyOfferBox").style.display = "block";
+        $("storyOfferBox").textContent = `✦ ${v.offer_text}`;
+      } else {
+        $("storyOfferBox").style.display = "none";
+      }
+
+      renderOverviewSection(v);
+      renderMatchesSection(v);
+      renderMenuSection(v);
       subscribeReviews(v.id);
+
+      const waClean = String(v.whatsapp_number || "").replace(/[^\d]/g, "");
+      $("storyCta").innerHTML = `
+        <a class="cta-main" href="${esc(v.maps_url)}" target="_blank" rel="noopener">الخريطة</a>
+        ${waClean ? `<a class="cta-wa" href="https://wa.me/${esc(waClean)}" target="_blank" rel="noopener">واتساب</a>` : `<button class="cta-sub" id="ctaFavBtn" type="button">${favorites.has(v.id) ? "في المفضلة" : "حفظ"}</button>`}
+        <button class="cta-sub" id="ctaCloseBtn" type="button">إغلاق</button>
+      `;
+      $("ctaFavBtn")?.addEventListener("click", () => {
+        if (favorites.has(v.id)) favorites.delete(v.id); else favorites.add(v.id);
+        saveFavs(); renderGrid();
+      });
+      $("ctaCloseBtn")?.addEventListener("click", closeStory);
+
       $("storyModal").classList.add("open");
-      storyTimer = setInterval(() => setStorySlide(storyIdx + 1), 5000);
+      setStorySlide(start, false);
     }
 
     function closeStory() {
-      clearInterval(storyTimer);
+      stopStoryLoop();
+      if (unsubReviews) { unsubReviews(); unsubReviews = null; }
       $("storyModal").classList.remove("open");
       storyVenue = null;
-      if (unsubReviews) { unsubReviews(); unsubReviews = null; }
     }
 
-    $("zoneNext").addEventListener("click", () => setStorySlide(storyIdx + 1));
-    $("zonePrev").addEventListener("click", () => setStorySlide(storyIdx - 1));
     $("closeStory").addEventListener("click", closeStory);
     $("storyModal").addEventListener("click", (e) => { if (e.target === $("storyModal")) closeStory(); });
-
-    $("vibeBar").addEventListener("click", (e) => {
-      const ch = e.target.closest(".vibe-chip");
-      if (!ch) return;
-      activeCat = ch.dataset.cat;
-      dockMode = "all";
-      document.querySelectorAll(".vibe-chip").forEach((x) => x.classList.toggle("active", x === ch));
-      document.querySelectorAll(".dock-btn").forEach((x) => x.classList.toggle("on", x.dataset.dock === "all"));
-      renderGrid();
+    $("zoneNext").addEventListener("click", () => setStorySlide(storyIdx + 1, true));
+    $("zonePrev").addEventListener("click", () => setStorySlide(storyIdx - 1, true));
+    $("togglePauseBtn").addEventListener("click", () => { storyPaused = !storyPaused; startStoryLoop(); });
+    $("shareVenueBtn").addEventListener("click", () => {
+      if (!storyVenue) return;
+      navigator.clipboard?.writeText(location.href).catch(() => {});
+      showToast(`تم نسخ رابط ${storyVenue.name}`);
+    });
+    $("copyAreaBtn").addEventListener("click", () => {
+      if (!storyVenue) return;
+      navigator.clipboard?.writeText(`${storyVenue.name} - ${storyVenue.area}`).catch(() => {});
+      showToast("تم نسخ العنوان");
     });
 
-    document.querySelectorAll(".dock-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        dockMode = b.dataset.dock;
-        document.querySelectorAll(".dock-btn").forEach((x) => x.classList.toggle("on", x === b));
+    $("storyMedia").addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    $("storyMedia").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) setStorySlide(storyIdx + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+
+    $("vibeBar").querySelectorAll(".vibe-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        if (activeCat === "saved") dockMode = "saved";
+        else if (dockMode === "saved") dockMode = "all";
+        document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === dockMode));
         renderGrid();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
+    document.querySelectorAll(".dock-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dockMode = btn.dataset.dock;
+        document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b === btn));
+        if (dockMode === "saved") {
+          activeCat = "saved";
+          $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "saved"));
+        } else if (activeCat === "saved") {
+          activeCat = "all";
+          $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
+        }
+        renderGrid();
+      });
+    });
+
+    $("qInput").addEventListener("input", renderGrid);
+    $("areaSel").addEventListener("change", renderGrid);
+    $("sortSel").addEventListener("change", renderGrid);
     $("openToggle").addEventListener("click", () => {
       openOnly = !openOnly;
       $("openToggle").classList.toggle("active", openOnly);
       renderGrid();
     });
 
-    $("pickForMeBtn").addEventListener("click", () => {
-      const list = getList();
-      if (!list.length) return showToast("جرّب توسيع الفلاتر أولاً");
-      openStory(list[Math.floor(Math.random() * list.length)]);
+    $("brandHome").addEventListener("click", () => {
+      activeCat = "all"; dockMode = "all"; openOnly = false;
+      $("qInput").value = ""; $("areaSel").value = "all"; $("sortSel").value = "featured";
+      $("openToggle").classList.remove("active");
+      $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
+      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === "all"));
+      renderGrid();
     });
 
-    $("modeBtn").addEventListener("click", () => showToast(`المجموعة النشطة: ${allVenues.length} محلات متزامنة مع Firestore`));
-    $("qInput").addEventListener("input", renderGrid);
-    $("areaSel").addEventListener("change", renderGrid);
-    $("sortSel").addEventListener("change", renderGrid);
+    $("pickForMeBtn").addEventListener("click", () => {
+      const pool = getList();
+      if (!pool.length) return showToast("لا توجد أماكن متاحة للاختيار");
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      openStory(pick, 0);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!storyVenue) return;
+      if (e.key === "Escape") closeStory();
+      else if (e.key === "ArrowLeft") setStorySlide(storyIdx + 1, true);
+      else if (e.key === "ArrowRight") setStorySlide(storyIdx - 1, true);
+      else if (e.key === " ") { e.preventDefault(); storyPaused = !storyPaused; startStoryLoop(); }
+    });
 
     syncAreas();
     renderStrips();
