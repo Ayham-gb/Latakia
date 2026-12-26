@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الأماكن | وين نروح؟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050b16; --card: #111d35; --card-2: #0b1426; --primary: #38bdf8;
+      --accent: #f59e0b; --ok: #22c55e; --danger: #ef4444; --text: #f8fafc;
+      --muted: #94a3b8; --border: rgba(148, 163, 184, 0.2); --verified: #1d9bf0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background:
+        radial-gradient(880px 420px at 88% -8%, rgba(56,189,248,0.14), transparent 60%),
+        var(--bg);
+      color: var(--text); min-height: 100vh; padding: 20px 14px 138px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top h1 { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+    .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 11px; font-weight: 800; font-size: 0.84rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform .14s ease, border-color .14s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary { background: linear-gradient(135deg, var(--primary), #2563eb); color: #050b16; border-color: transparent; }
+    .btn.ok { background: rgba(34,197,94,0.18); color: #86efac; border-color: rgba(34,197,94,0.45); }
+    .btn.warn { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.45); }
+    .btn.danger { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+    .btn.sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 9px; }
+    .btn.active-filter { background: rgba(56,189,248,0.2); color: #bae6fd; border-color: var(--primary); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+    .stat-card .num { font-size: 1.45rem; font-weight: 900; color: var(--primary); }
+    .stat-card .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--muted);
+      border-radius: 999px; padding: 9px 16px; font-size: 0.84rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(37,99,235,0.2));
+      border-color: var(--primary); color: #fff;
+    }
+    .tab.tab-dirty {
+      border-color: rgba(245, 158, 11, 0.85);
+      color: #fde68a;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: grid; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: grid; gap: 6px; font-size: 0.84rem; color: #cbd5e1; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 0.9rem; outline: none;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+    .svc-check {
+      display: flex; align-items: center; gap: 6px; cursor: pointer; flex-direction: row;
+      padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2);
+    }
+    .svc-check input[type="checkbox"] { width: auto; accent-color: var(--primary); }
+
+    .field-dirty {
+      border-color: rgba(245, 158, 11, 0.9) !important;
+      background: rgba(245, 158, 11, 0.12) !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18);
+    }
+    .thumbs.field-dirty,
+    .custom-fields-wrap.field-dirty {
+      border-radius: 12px; padding: 8px; border: 1px solid rgba(245, 158, 11, 0.85) !important;
+    }
+
+    .dirty-pill { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .dirty-pill.clean { background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .dirty-pill.dirty { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.45); }
+    .dirty-list { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .dirty-tag {
+      font-size: 0.73rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(245,158,11,0.15); color: #fde68a; border: 1px solid rgba(245,158,11,0.35);
+    }
+
+    .meta-banner {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.32);
+      border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: #e0f2fe;
+    }
+    .custom-field-row {
+      display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 8px; align-items: center;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+    }
+    @media (max-width: 680px) { .custom-field-row { grid-template-columns: 1fr; } }
+
+    .quota-bar {
+      background: var(--card-2); border: 1px dashed rgba(56,189,248,0.45);
+      border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; color: #bae6fd;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .auth-link-box {
+      background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 14px; padding: 12px; display: grid; gap: 10px;
+    }
+    .hint-box {
+      background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; color: #fde68a; line-height: 1.6;
+    }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .thumb { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card-2); aspect-ratio: 16 / 10; }
+    .thumb.cover { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-actions { position: absolute; inset: auto 6px 6px 6px; display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .list-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .places-list { display: grid; gap: 10px; }
+    .place-row {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .place-row.is-hidden-row { opacity: 0.82; border-style: dashed; border-color: rgba(245,158,11,0.45); }
+    .place-row.is-vip-row { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.05); }
+    .place-row-info { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .row-thumb { width: 84px; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #0f1b33; border: 1px solid var(--border); flex-shrink: 0; }
+    .row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .name-with-check { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin-right: 6px; }
+    .pill.ok { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .pill.off { background: rgba(245,158,11,0.16); color: #fde68a; border: 1px solid rgba(245,158,11,0.45); }
+    .pill.match { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.4); }
+    .pill.hookah { background: rgba(15,23,42,0.88); color: #fde68a; border: 1px solid rgba(251,191,36,0.55); }
+    .pill.order { background: rgba(148,163,184,0.16); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.35); }
+    .pill.vip { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.65); }
+    .pill.lock { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.45); }
+    .hookah-svg { width: 14px; height: 14px; display: inline-block; flex-shrink: 0; color: #fbbf24; }
+    .verified-svg { width: 17px; height: 17px; display: inline-block; flex-shrink: 0; filter: drop-shadow(0 2px 5px rgba(29,155,240,0.45)); }
+
+    /* لوحة VIP والسحب والإفلات المعزول */
+    .vip-panel {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(11,20,38,0.92));
+      border: 1px solid rgba(245,158,11,0.42); border-radius: 16px; padding: 14px; display: grid; gap: 12px;
+    }
+    .vip-slots-grid { display: grid; gap: 8px; }
+    .vip-slot-row {
+      background: rgba(6,11,20,0.82); border: 1px solid rgba(245,158,11,0.36);
+      border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .vip-slot-row.locked { border-color: rgba(56,189,248,0.58); background: rgba(56,189,248,0.08); }
+    .drag-handle {
+      cursor: grab; color: var(--muted); font-size: 1.05rem; padding: 4px 8px;
+      border-radius: 8px; user-select: none; border: 1px dashed var(--border);
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .dragging { opacity: 0.45; border-color: var(--primary) !important; }
+    .drag-over { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
+
+    .vip-modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2,6,14,0.84); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .vip-modal-backdrop.open { display: flex; }
+    .vip-modal {
+      width: 100%; max-width: 490px; background: var(--card); border: 1px solid rgba(245,158,11,0.55);
+      border-radius: 20px; padding: 18px; display: grid; gap: 12px;
+    }
+
+    .review-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: grid; gap: 4px;
+    }
+
+    .sticky-save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(11, 20, 38, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: none; justify-content: center;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .sticky-save-bar.show { display: flex; }
+    .sticky-save-inner { width: 100%; max-width: 1180px; display: grid; gap: 8px; }
+    .sticky-save-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sticky-msg { font-size: 0.86rem; font-weight: 800; color: #fde68a; display: flex; align-items: center; gap: 8px; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .status { font-size: 0.88rem; font-weight: 700; min-height: 22px; }
+    .table-wrap { overflow-x: auto; max-height: 420px; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: var(--card-2); }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { background: #0f1b33; color: #bae6fd; position: sticky; top: 0; z-index: 1; }
+    code { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>لوحة الإدارة العامة — الأماكن وربط أصحاب المحلات</h1>
+        <div class="muted">إدارة المطاعم والكافيهات والألعاب، الترتيب، إعلانات VIP، التوثيق، التعليقات، وحسابات أصحابها</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="index.html">← الدليل</a>
+        <a class="btn" href="owner.html">لوحة صاحب المحل</a>
+        <button class="btn danger" id="logoutBtn" type="button" style="display:none;">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <section class="panel" id="authBox">
+      <strong>دخول حساب المدير</strong>
+      <div class="grid-2">
+        <label>البريد الإلكتروني <input type="email" id="adminEmail" required /></label>
+        <label>كلمة المرور <input type="password" id="adminPass" required /></label>
+      </div>
+      <button class="btn primary" id="loginBtn" type="button">تسجيل الدخول</button>
+      <div class="status" id="authStatus"></div>
+    </section>
+
+    <div id="adminWorkspace" style="display:none; gap:16px;">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">إجمالي المحلات</div></div>
+        <div class="stat-card"><div class="num" id="statVisible" style="color:var(--ok);">0</div><div class="lbl">ظاهر للجمهور</div></div>
+        <div class="stat-card"><div class="num" id="statHidden" style="color:var(--accent);">0</div><div class="lbl">مخفي / موقوف</div></div>
+        <div class="stat-card"><div class="num" id="statVip" style="color:#fbbf24;">0</div><div class="lbl">نشط VIP</div></div>
+        <div class="stat-card"><div class="num" id="statLinked" style="color:#a78bfa;">0</div><div class="lbl">مربوط بحساب مالك</div></div>
+      </div>
+
+      <div class="tabs" id="adminTabs">
+        <button class="tab active" type="button" data-tab="listTab">قائمة المحلات</button>
+        <button class="tab" type="button" data-tab="editorTab">إضافة / تعديل محل</button>
+        <button class="tab" type="button" data-tab="csvTab">بوابة الربط وCSV (عند الطلب)</button>
+        <button class="tab" type="button" data-tab="seedTab">إعداد سريع (30 محلاً)</button>
+      </div>
+
+      <section class="panel" id="listTab">
+        <div class="vip-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong style="color:#fde68a; font-size:0.95rem;">★ إدارة إعلانات VIP / المميز (نطاق معزول عن الترتيب العام)</strong>
+              <div class="muted" id="vipQuotaText">المقاعد المستخدمة: 0 / 3</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="display:flex; align-items:center; gap:6px; flex-direction:row; white-space:nowrap;">
+                الحد الأقصى:
+                <input type="number" id="vipMaxSlotsInput" min="1" max="20" value="3" style="width:74px; padding:6px 8px;" />
+              </label>
+              <button class="btn warn sm" type="button" id="saveVipMaxBtn">حفظ الحد</button>
+            </div>
+          </div>
+          <div class="vip-slots-grid" id="vipSlotsList"></div>
+        </div>
+
+        <div class="list-head">
+          <strong id="placesCountTitle">المحلات في Firestore</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="search" id="adminSearch" placeholder="بحث سريع..." style="width:210px;" />
+            <div class="filter-group" id="listFilters">
+              <button class="btn active-filter" type="button" data-filter="all">الكل</button>
+              <button class="btn" type="button" data-filter="visible">الظاهر</button>
+              <button class="btn" type="button" data-filter="hidden">الموقوف/المخفي</button>
+            </div>
+          </div>
+        </div>
+        <div class="places-list" id="placesList"></div>
+      </section>
+
+      <section class="panel" id="editorTab" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="formTitle">إضافة محل جديد</strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="dirty-pill clean" id="editorDirtyPill">محفوظ</span>
+            <button class="btn" id="resetFormBtn" type="button">محل جديد</button>
+          </div>
+        </div>
+
+        <div class="meta-banner" id="metaBanner" style="display:none;">
+          <div><strong>تاريخ الإضافة لأول مرة:</strong> <span id="metaCreatedAt">—</span></div>
+          <div><strong>آخر تحديث:</strong> <span id="metaUpdatedAt">—</span></div>
+          <div><strong>المعرّف:</strong> <code id="metaDocId">—</code></div>
+        </div>
+
+        <div class="grid-2">
+          <label>معرّف المحل (ID بالإنجليزية) <input type="text" id="placeId" placeholder="مثال: coast-terrace" /></label>
+          <label>اسم المحل <input type="text" id="placeName" placeholder="مثال: تراس الساحل" required /></label>
+          <label>القسم
+            <select id="placeCategory">
+              <option value="مطعم">مطعم</option>
+              <option value="كافيه">كافيه</option>
+              <option value="بلايستيشن">بلايستيشن</option>
+              <option value="تسلية">تسلية</option>
+            </select>
+          </label>
+          <label>المنطقة <input type="text" id="placeArea" placeholder="الكورنيش" /></label>
+          <label>حالة الازدحام الآن
+            <select id="placeCrowd">
+              <option value="empty">هادئ</option>
+              <option value="medium">متوسط</option>
+              <option value="crowded">مزدحم</option>
+            </select>
+          </label>
+          <label>الميزانية
+            <select id="placePrice">
+              <option value="$">$</option>
+              <option value="$$">$$</option>
+              <option value="$$$">$$$</option>
+            </select>
+          </label>
+          <label>ترتيب الظهور العام (الأقل يظهر أولاً) <input type="number" id="placeSortOrder" min="1" max="9999" value="100" /></label>
+          <label>الحد الأقصى للصور <input type="number" id="imageLimit" min="1" max="15" value="4" /></label>
+          <label>ساعات العمل <input type="text" id="placeHours" placeholder="09:00 - 01:00" /></label>
+          <label>العرض الحالي <input type="text" id="placeOffer" placeholder="خصم 15% على الطلب الأول" /></label>
+          <label>رقم الهاتف <input type="text" id="placePhone" placeholder="0990000000" /></label>
+          <label>المميزات <input type="text" id="placeFeatures" placeholder="عائلات, واي فاي, كهرباء 24/7" /></label>
+          <label>رابط الخريطة <input type="url" id="placeMapsUrl" placeholder="https://maps.google.com/?q=..." /></label>
+        </div>
+
+        <div class="auth-link-box">
+          <strong style="color:#bae6fd; font-size:0.9rem;">إنشاء وربط حساب صاحب المحل (بدون خروج المدير)</strong>
+          <div class="grid-2">
+            <label>البريد الإلكتروني للدخول (owner_email)
+              <input type="email" id="placeOwnerEmail" placeholder="مثال: coast-terrace@latakia-guide.local" />
+            </label>
+            <label>كلمة المرور (لإنشاء حساب جديد فقط - 6 أحرف على الأقل)
+              <div style="display:flex; gap:6px;">
+                <input type="password" id="placeOwnerPassword" placeholder="اتركها فارغة عند تعديل محل موجود" />
+                <button class="btn" type="button" id="toggleOwnerPassBtn" style="white-space:nowrap;">إظهار</button>
+              </div>
+            </label>
+            <label>معرّف حساب صاحب المحل (owner_uid - يُملأ تلقائياً)
+              <input type="text" id="placeOwnerUid" placeholder="يُملأ تلقائياً بعد الإنشاء أو الصقه يدوياً" />
+            </label>
+          </div>
+          <div class="muted">شارتا «يعرض المباريات» و«تتوفر أراكيل» يُدارَان من لوحة صاحب المحل (`owner.html`).</div>
+        </div>
+
+        <label>أبرز الخيارات والأسعار <input type="text" id="placePrices" placeholder="قهوة مختصة | أراكيل | حلويات" /></label>
+
+        <div class="auth-link-box">
+          <strong style="color:#bae6fd; font-size:0.9rem;">بيانات إضافية وخدمات (اختياري)</strong>
+          <div class="grid-2">
+            <label>واتساب (whatsapp_number) <input type="text" id="placeWhatsapp" placeholder="مثال: 963990000000" /></label>
+            <label>رابط إنستغرام أو المنيو (menu_url) <input type="url" id="placeMenuUrl" placeholder="https://..." /></label>
+            <label>حالة التوثيق
+              <select id="placeVerified">
+                <option value="false">غير موثّق</option>
+                <option value="true">موثّق (شارة زرقاء)</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+            <label class="svc-check"><input type="checkbox" id="svcDelivery" /><span>توصيل</span></label>
+            <label class="svc-check"><input type="checkbox" id="svcReservation" /><span>حجز طاولات</span></label>
+            <label class="svc-check"><input type="checkbox" id="svcOutdoor" /><span>جلسات خارجية</span></label>
+            <label class="svc-check"><input type="checkbox" id="svcFamily" /><span>عائلات</span></label>
+            <label class="svc-check"><input type="checkbox" id="svcWifi" /><span>واي فاي</span></label>
+            <label class="svc-check"><input type="checkbox" id="svcPower" /><span>طاقة بديلة</span></label>
+          </div>
+        </div>
+
+        <div class="auth-link-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="color:#bae6fd; font-size:0.9rem;">الخانات المخصصة (إضافة / حذف)</strong>
+              <div class="muted">أضف أي بيانات خاصة لهذا المحل أو احذف الخانات غير المطلوبة</div>
+            </div>
+            <button class="btn ok sm" type="button" id="addCustomFieldBtn">+ إضافة خانة</button>
+          </div>
+          <div id="customFieldsWrap" class="custom-fields-wrap" style="display:grid; gap:8px;"></div>
+        </div>
+
+        <div class="quota-bar">
+          <span id="quotaText">الصور المحددة: 0 / 4</span>
+          <span class="muted">يتم توحيد مقاس العرض والروابط إلى 16:10 تلقائياً</span>
+        </div>
+
+        <div class="grid-2">
+          <label>رفع صور من الجهاز <input type="file" id="fileInput" accept="image/*" multiple /></label>
+          <label>إضافة روابط صور (مفصولة بفاصلة أو سطر) <textarea id="urlInput" rows="2" placeholder="https://.../1.jpg"></textarea></label>
+        </div>
+        <div><button class="btn ok" id="addUrlsBtn" type="button">+ إضافة الروابط للقائمة</button></div>
+
+        <div class="auth-link-box" id="presetPhotosBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="color:#bae6fd; font-size:0.9rem;">مكتبة صور افتراضية للانتقاء</strong>
+              <div class="muted" id="presetPhotosCount">جاهزة</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="presetPhotoFilters">
+              <button class="btn sm active-filter" type="button" data-pcat="current">القسم الحالي</button>
+              <button class="btn sm" type="button" data-pcat="all">الكل</button>
+              <button class="btn sm" type="button" data-pcat="مطعم">مطعم</button>
+              <button class="btn sm" type="button" data-pcat="كافيه">كافيه</button>
+              <button class="btn sm" type="button" data-pcat="بلايستيشن">بلايستيشن</button>
+              <button class="btn sm" type="button" data-pcat="تسلية">تسلية</button>
+              <button class="btn ok sm" type="button" id="applyCategoryPhotosBtn">تعبئة القسم تلقائياً</button>
+            </div>
+          </div>
+          <div class="thumbs" id="presetPhotosGrid"></div>
+        </div>
+
+        <div class="thumbs" id="thumbsGrid"></div>
+
+        <div class="auth-link-box" id="adminReviewsSection" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:#bae6fd; font-size:0.9rem;">آراء الزوار والتعليقات (إدارة وحذف)</strong>
+            <button class="btn sm" type="button" id="refreshAdminReviewsBtn">↻ تحديث التعليقات</button>
+          </div>
+          <div id="adminReviewsBox" style="display:grid; gap:8px;"></div>
+        </div>
+
+        <div><button class="btn primary" id="savePlaceBtn" type="button">حفظ المحل وبيانات الربط</button></div>
+        <div class="status" id="editorStatus"></div>
+      </section>
+
+      <section class="panel" id="csvTab" style="display:none;">
+        <div class="list-head">
+          <div>
+            <strong>🔗 بوابة ربط حسابات المحلات وملف CSV</strong>
+            <div class="muted">تُحمّل فقط عند فتح هذا التبويب لتبقى اللوحة سريعة وخفيفة</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="search" id="portalSearch" placeholder="بحث في الحسابات..." style="width:180px;" />
+            <button class="btn ok" id="copyPortalBtn" type="button">نسخ الجدول</button>
+            <button class="btn primary" id="downloadPortalCsvBtn" type="button">تنزيل CSV</button>
+          </div>
+        </div>
+        <div class="hint-box">
+          <strong>إدارة حسابات المالكين:</strong>
+          يمكنك إنشاء حساب جديد لأي محل مباشرة من تبويب <strong>إضافة / تعديل محل</strong>.
+          لتعديل كلمة مرور حساب موجود أو حذفه، نفّذ ذلك من <code>Firebase Console → Authentication → Users</code>.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>اسم المحل</th><th>ID</th><th>البريد المرجعي</th><th>Owner UID</th><th>حالة الربط</th><th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="portalTbody"></tbody>
+          </table>
+        </div>
+        <div class="status" id="portalStatus"></div>
+      </section>
+
+      <section class="panel" id="seedTab" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong>إعداد سريع — محلات افتراضية</strong>
+            <div class="muted">يرفع بيانات تجريبية بصور موحدة المقاس دون المساس بـ owner_uid الحالي</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn warn" id="seed30Btn" type="button">⚡ رفع المحلات الافتراضية</button>
+            <button class="btn danger" id="deleteAllBtn" type="button">🗑 حذف جميع المحلات</button>
+          </div>
+        </div>
+        <div class="status" id="seedStatus"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="vip-modal-backdrop" id="vipModal">
+    <div class="vip-modal">
+      <strong style="color:#fde68a;" id="vipModalTitle">إدارة مقعد VIP</strong>
+      <div class="muted" id="vipModalDesc"></div>
+      <div id="vipModalActions" style="display:grid; gap:8px;"></div>
+      <button class="btn" type="button" id="vipModalCloseBtn">إلغاء</button>
+    </div>
+  </div>
+
+  <div class="sticky-save-bar" id="stickySaveBar">
+    <div class="sticky-save-inner">
+      <div class="sticky-save-top">
+        <div class="sticky-msg" id="stickyMsg">● لديك تعديلات غير محفوظة (مميّزة باللون الأصفر)</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn sm" id="stickyDiscardBtn" type="button">تراجع / محل جديد</button>
+          <button class="btn primary sm" id="stickySaveBtn" type="button">حفظ المحل الآن</button>
+        </div>
+      </div>
+      <div class="dirty-list" id="stickyDirtyList" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+      createUserWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot, query, orderBy, limit, serverTimestamp, writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const ADMIN_UID = "jb53Wbg3MkUJTngGqG8tGme8mAL2";
+    const HOOKAH_SVG = `<svg class="hookah-svg" viewBox="0 0 260 320" fill="currentColor" aria-hidden="true"><path d="M98 22h64c6 0 9 7 5 12l-13 18c-2 3-2 7 0 10l29 12c6 2 5 12-2 13l-26 3v24c12 5 17 17 14 29-2 9-9 15-18 18v11c0 5 3 8 8 10 20 8 43 22 50 46 6 20-3 43-22 56-4 3-9 4-14 4H84c-5 0-10-1-14-4-19-13-28-36-22-56 7-24 30-38 50-46 5-2 8-5 8-10v-11c-9-3-16-9-18-18-3-12 2-24 14-29V86l-26-3c-7-1-8-11-2-13l29-12c2-3 2-7 0-10L93 34c-4-5-1-12 5-12Z"/><path d="M148 122c38-6 73 16 78 56 4 33-13 64-41 79-6 3-13-3-10-9 19-20 27-46 23-71-4-27-26-44-53-42-5 0-8-11 3-13Z"/><path d="M72 204c-25 14-40 41-37 71 2 16 10 28 22 35l11 6c5 3 11-2 9-8l-4-12 19-7c5-2 6-9 2-13l-15-14c-4-4-11-2-12 4l-2 9c-10-8-16-21-17-37-2-21 9-40 27-50 5-3 11-11 6-16Z"/></svg>`;
+    const VERIFIED_SVG = `<svg class="verified-svg" viewBox="0 0 24 24" aria-label="موثق" title="محل موثّق"><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M9.6 12.6l1.7 1.7 3.4-3.7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHYi7yWT2PXNGvoPFwE1R94-0cH4gAX2U",
+      authDomain: "latakia-guide.firebaseapp.com",
+      projectId: "latakia-guide",
+      storageBucket: "latakia-guide.firebasestorage.app",
+      messagingSenderId: "853776889594",
+      appId: "1:853776889594:web:30d1f986c2046410effb43",
+      measurementId: "G-H4QRG9T4P3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    const secondaryApp = initializeApp(firebaseConfig, "Secondary");
+    const secondaryAuth = getAuth(secondaryApp);
+
+    let currentImages = [];
+    let customFields = [];
+    let editingDocId = null;
+    let unsubPlaces = null;
+    let unsubVipCfg = null;
+    let allPlaces = [];
+    let vipMaxSlots = 3;
+    let dragSourceId = null;
+    let dragScope = null;
+    let activeListFilter = "all";
+    let presetFilter = "current";
+    let csvTabLoaded = false;
+    let isEditorDirty = false;
+    let editorBaseline = null;
+
+    const $ = (id) => document.getElementById(id);
+    const getLimit = () => Math.max(1, Math.min(15, Number($("imageLimit").value) || 4));
+    const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const setStatus = (el, msg, err = false) => { el.textContent = msg; el.style.color = err ? "#fca5a5" : "#86efac"; };
+    const isPlaceHidden = (p) => p.is_hidden === true || ["hidden", "suspended", "paused", "closed_temp"].includes(p.status) || p.approval_status === "hidden";
+
+    const normalizeImg = (url) => {
+      if (!url) return "";
+      if (url.includes("images.unsplash.com")) return `${url.split("?")[0]}?w=1000&h=625&fit=crop&q=80`;
+      return url;
+    };
+
+    const PHOTO_BANK = {
+      "مطعم": [
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1",
+        "https://images.unsplash.com/photo-1544025162-d76694265947",
+        "https://images.unsplash.com/photo-1513104890138-7c749659a591",
+        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
+      ].map(normalizeImg),
+      "كافيه": [
+        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+        "https://images.unsplash.com/photo-1554118811-1e0d58224f24",
+        "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+        "https://images.unsplash.com/photo-1447933601403-0c6688de566e"
+      ].map(normalizeImg),
+      "بلايستيشن": [
+        "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3",
+        "https://images.unsplash.com/photo-1542751371-adc38448a05e"
+      ].map(normalizeImg),
+      "تسلية": [
+        "https://images.unsplash.com/photo-1529156069898-49953e39b3ac",
+        "https://images.unsplash.com/photo-1543269865-cbf427effbad"
+      ].map(normalizeImg)
+    };
+
+    const SEED_PLACES = [
+      { id: "marina-ember", name: "مارينا إمبر", category: "مطعم", area: "الكورنيش البحري", crowd: "medium", price: "$$$", hours: "12:00 - 01:00", prices: "مشاوي | بحريات", features: "إطلالة بحر, عائلات", images: PHOTO_BANK["مطعم"] },
+      { id: "noor-roastery", name: "نور كافيه وروستري", category: "كافيه", area: "الزراعة", crowd: "empty", price: "$$", hours: "08:00 - 00:30", prices: "قهوة مختصة | حلويات", features: "هادئ, واي فاي", images: PHOTO_BANK["كافيه"] }
+    ];
+
+    const trackedTextFields = [
+      "placeId", "placeName", "placeCategory", "placeArea", "placeCrowd", "placePrice",
+      "placeSortOrder", "imageLimit", "placeHours", "placeOffer", "placePhone", "placeFeatures",
+      "placeMapsUrl", "placeOwnerEmail", "placeOwnerPassword", "placeOwnerUid",
+      "placePrices", "placeWhatsapp", "placeMenuUrl", "placeVerified"
+    ];
+    const trackedChecks = ["svcDelivery", "svcReservation", "svcOutdoor", "svcFamily", "svcWifi", "svcPower"];
+
+    const FIELD_LABELS = {
+      placeId: "معرّف المحل", placeName: "الاسم", placeCategory: "القسم", placeArea: "المنطقة",
+      placeCrowd: "الازدحام", placePrice: "الميزانية", placeSortOrder: "الترتيب", imageLimit: "حد الصور",
+      placeHours: "ساعات العمل", placeOffer: "العرض الحالي", placePhone: "الهاتف", placeFeatures: "المميزات",
+      placeMapsUrl: "رابط الخريطة", placeOwnerEmail: "بريد المالك", placeOwnerPassword: "كلمة مرور المالك",
+      placeOwnerUid: "Owner UID", placePrices: "الأسعار", placeWhatsapp: "واتساب", placeMenuUrl: "رابط المنيو",
+      placeVerified: "التوثيق"
+    };
+
+    const getVipPlaces = () => allPlaces
+      .filter((p) => p.is_featured === true)
+      .sort((a, b) => (Number(a.featured_rank) || 999) - (Number(b.featured_rank) || 999));
+
+    const getNormalPlaces = () => allPlaces
+      .filter((p) => p.is_featured !== true)
+      .sort((a, b) => (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999));
+
+    function closeVipModal() { $("vipModal").classList.remove("open"); }
+    $("vipModalCloseBtn").onclick = closeVipModal;
+
+    $("saveVipMaxBtn").onclick = async () => {
+      const n = Math.max(1, Math.min(20, Number($("vipMaxSlotsInput").value) || 3));
+      await setDoc(doc(db, "settings", "vip_config"), { max_featured_slots: n, updated_at: serverTimestamp() }, { merge: true });
+      vipMaxSlots = n;
+      renderVipPanel();
+      renderPlacesList();
+    };
+
+    async function commitVipOrder(orderedVipIds) {
+      const batch = writeBatch(db);
+      orderedVipIds.forEach((id, i) => {
+        batch.set(doc(db, "places", id), {
+          is_featured: true,
+          featured_rank: i + 1,
+          updated_at: serverTimestamp()
+        }, { merge: true });
+      });
+      await batch.commit();
+    }
+
+    async function commitNormalOrder(orderedNormalIds) {
+      const startOrder = vipMaxSlots + 1;
+      const batch = writeBatch(db);
+      orderedNormalIds.forEach((id, i) => {
+        batch.set(doc(db, "places", id), {
+          sort_order: startOrder + i,
+          updated_at: serverTimestamp()
+        }, { merge: true });
+      });
+      await batch.commit();
+    }
+
+    function openVipPromoteModal(place) {
+      const vips = getVipPlaces();
+      const remaining = Math.max(0, vipMaxSlots - vips.length);
+      const actions = $("vipModalActions");
+      actions.innerHTML = "";
+      $("vipModalTitle").textContent = `تمييز VIP: ${place.name || place.id}`;
+
+      if (vips.length < vipMaxSlots) {
+        $("vipModalDesc").textContent = `متبقي ${remaining} مقعد مميز من أصل ${vipMaxSlots}. اختر أين تريد وضعه:`;
+        const btnFirst = document.createElement("button");
+        btnFirst.className = "btn warn";
+        btnFirst.textContent = "وضعه في المرتبة #1 (وإزاحة البقية تلقائياً)";
+        btnFirst.onclick = async () => {
+          await commitVipOrder([place.id, ...vips.map((x) => x.id)]);
+          closeVipModal();
+        };
+        const btnLast = document.createElement("button");
+        btnLast.className = "btn primary";
+        btnLast.textContent = `وضعه في المرتبة #${vips.length + 1} (دون تحريك البقية)`;
+        btnLast.onclick = async () => {
+          await commitVipOrder([...vips.map((x) => x.id), place.id]);
+          closeVipModal();
+        };
+        actions.append(btnFirst, btnLast);
+      } else {
+        $("vipModalDesc").textContent = `تنبيه: المقاعد المميزة ممتلئة (${vips.length} / ${vipMaxSlots}). اختر المحل الذي تريد استبداله (أو ارفع الحد الأقصى من الأعلى):`;
+        vips.forEach((vp, idx) => {
+          const b = document.createElement("button");
+          b.className = "btn danger";
+          b.disabled = Boolean(vp.featured_locked);
+          b.textContent = vp.featured_locked
+            ? `🔒 #${idx + 1} ${vp.name || vp.id} (مقفل — فُكّ القفل أولاً)`
+            : `استبدال #${idx + 1} ${vp.name || vp.id} بهذا المحل`;
+          b.onclick = async () => {
+            const batch = writeBatch(db);
+            batch.set(doc(db, "places", vp.id), { is_featured: false, featured_rank: null, featured_locked: false, updated_at: serverTimestamp() }, { merge: true });
+            batch.set(doc(db, "places", place.id), { is_featured: true, featured_rank: idx + 1, featured_locked: false, updated_at: serverTimestamp() }, { merge: true });
+            await batch.commit();
+            closeVipModal();
+          };
+          actions.appendChild(b);
+        });
+      }
+      $("vipModal").classList.add("open");
+    }
+
+    function renderVipPanel() {
+      const vips = getVipPlaces();
+      $("vipMaxSlotsInput").value = vipMaxSlots;
+      const rem = Math.max(0, vipMaxSlots - vips.length);
+      $("vipQuotaText").textContent = `المقاعد المستخدمة: ${vips.length} / ${vipMaxSlots} • المتبقي: ${rem}`;
+
+      if (!vips.length) {
+        $("vipSlotsList").innerHTML = `<div class="muted">لا توجد محلات مميزة حالياً. اضغط «★ VIP» على أي محل من القائمة بالأسفل.</div>`;
+        return;
+      }
+
+      $("vipSlotsList").innerHTML = vips.map((p, idx) => `
+        <div class="vip-slot-row ${p.featured_locked ? "locked" : ""}" draggable="${!p.featured_locked}" data-vip-id="${escapeHtml(p.id)}">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="drag-handle" title="${p.featured_locked ? "مقعد مقفل" : "اسحب لإعادة الترتيب ضمن VIP"}">${p.featured_locked ? "🔒" : "⋮⋮"}</span>
+            <span class="pill vip">#${idx + 1}</span>
+            <strong>${escapeHtml(p.name || p.id)}</strong>
+            ${p.featured_locked ? `<span class="pill lock">مقفل</span>` : ""}
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn sm" type="button" data-vip-lock="${escapeHtml(p.id)}">${p.featured_locked ? "فك القفل" : "قفل"}</button>
+            <button class="btn danger sm" type="button" data-vip-remove="${escapeHtml(p.id)}" ${p.featured_locked ? "disabled" : ""}>إزالة VIP</button>
+          </div>
+        </div>
+      `).join("");
+
+      $("vipSlotsList").querySelectorAll("[data-vip-lock]").forEach((btn) => btn.onclick = async () => {
+        const target = allPlaces.find((x) => x.id === btn.dataset.vipLock);
+        if (!target) return;
+        await setDoc(doc(db, "places", target.id), { featured_locked: !target.featured_locked, updated_at: serverTimestamp() }, { merge: true });
+      });
+
+      $("vipSlotsList").querySelectorAll("[data-vip-remove]").forEach((btn) => btn.onclick = async () => {
+        const id = btn.dataset.vipRemove;
+        const remainingIds = vips.filter((x) => x.id !== id).map((x) => x.id);
+        const batch = writeBatch(db);
+        batch.set(doc(db, "places", id), { is_featured: false, featured_rank: null, featured_locked: false, updated_at: serverTimestamp() }, { merge: true });
+        remainingIds.forEach((rid, i) => batch.set(doc(db, "places", rid), { featured_rank: i + 1 }, { merge: true }));
+        await batch.commit();
+      });
+
+      $("vipSlotsList").querySelectorAll(".vip-slot-row").forEach((row) => {
+        row.addEventListener("dragstart", () => {
+          dragSourceId = row.dataset.vipId;
+          dragScope = "vip";
+          row.classList.add("dragging");
+        });
+        row.addEventListener("dragend", () => {
+          row.classList.remove("dragging");
+          $("vipSlotsList").querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
+        });
+        row.addEventListener("dragover", (e) => {
+          if (dragScope !== "vip") return;
+          e.preventDefault();
+          row.classList.add("drag-over");
+        });
+        row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
+        row.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          row.classList.remove("drag-over");
+          if (dragScope !== "vip" || !dragSourceId || dragSourceId === row.dataset.vipId) return;
+          const ids = vips.map((x) => x.id);
+          const from = ids.indexOf(dragSourceId);
+          const to = ids.indexOf(row.dataset.vipId);
+          if (from === -1 || to === -1) return;
+          const [moved] = ids.splice(from, 1);
+          ids.splice(to, 0, moved);
+          await commitVipOrder(ids);
+        });
+      });
+    }
+
+    function captureBaseline() {
+      const snap = {};
+      trackedTextFields.forEach((id) => { snap[id] = $(id)?.value ?? ""; });
+      trackedChecks.forEach((id) => { snap[id] = Boolean($(id)?.checked); });
+      snap._images = JSON.stringify(currentImages);
+      snap._custom = JSON.stringify(customFields);
+      editorBaseline = snap;
+    }
+
+    function getChangedLabels() {
+      if (!editorBaseline) return [];
+      const labels = [];
+      trackedTextFields.forEach((id) => {
+        if (($(id)?.value ?? "") !== editorBaseline[id]) labels.push(FIELD_LABELS[id] || id);
+      });
+      if (trackedChecks.some((id) => Boolean($(id)?.checked) !== editorBaseline[id])) labels.push("الخدمات");
+      if (JSON.stringify(currentImages) !== editorBaseline._images) labels.push("الصور");
+      if (JSON.stringify(customFields) !== editorBaseline._custom) labels.push("الخانات المخصصة");
+      return labels;
+    }
+
+    function paintDirtyFields() {
+      trackedTextFields.forEach((id) => $(id)?.classList.remove("field-dirty"));
+      trackedChecks.forEach((id) => $(id)?.closest(".svc-check")?.classList.remove("field-dirty"));
+      $("thumbsGrid")?.classList.remove("field-dirty");
+      $("customFieldsWrap")?.classList.remove("field-dirty");
+      document.querySelector('#adminTabs .tab[data-tab="editorTab"]')?.classList.remove("tab-dirty");
+
+      if (!editorBaseline || !isEditorDirty) return;
+
+      trackedTextFields.forEach((id) => {
+        if (($(id)?.value ?? "") !== editorBaseline[id]) $(id)?.classList.add("field-dirty");
+      });
+      trackedChecks.forEach((id) => {
+        if (Boolean($(id)?.checked) !== editorBaseline[id]) $(id)?.closest(".svc-check")?.classList.add("field-dirty");
+      });
+      if (JSON.stringify(currentImages) !== editorBaseline._images) $("thumbsGrid")?.classList.add("field-dirty");
+      if (JSON.stringify(customFields) !== editorBaseline._custom) $("customFieldsWrap")?.classList.add("field-dirty");
+      document.querySelector('#adminTabs .tab[data-tab="editorTab"]')?.classList.add("tab-dirty");
+    }
+
+    function markEditorDirty(val = true) {
+      const changed = val ? getChangedLabels() : [];
+      const dirty = changed.length > 0;
+      isEditorDirty = dirty;
+      const pill = $("editorDirtyPill");
+      if (pill) {
+        pill.className = `dirty-pill ${dirty ? "dirty" : "clean"}`;
+        pill.textContent = dirty ? `غير محفوظ (${changed.length})` : "محفوظ";
+      }
+      const listEl = $("stickyDirtyList");
+      if (listEl) {
+        if (dirty) {
+          listEl.style.display = "flex";
+          listEl.innerHTML = `<span class="muted" style="font-size:0.75rem;">العناصر المعدّلة:</span>` +
+            changed.map((lbl) => `<span class="dirty-tag">${escapeHtml(lbl)}</span>`).join("");
+        } else {
+          listEl.style.display = "none";
+          listEl.innerHTML = "";
+        }
+      }
+      const bar = $("stickySaveBar");
+      if (bar) bar.classList.toggle("show", dirty && $("editorTab").style.display !== "none");
+      paintDirtyFields();
+    }
+
+    function confirmDiscardEditorChanges() {
+      if (!isEditorDirty) return true;
+      return confirm("لديك تعديلات غير محفوظة في هذا المحل. هل تريد المغادرة وتجاهلها؟");
+    }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (!isEditorDirty) return;
+      e.preventDefault(); e.returnValue = "";
+    });
+
+    function normalizeOwnerEmail(rawVal, fallbackId = "") {
+      const base = (rawVal || fallbackId || "").trim().toLowerCase().replace(/\s+/g, "-");
+      if (!base) return "";
+      if (base.includes("@")) return base.replace(/[^a-z0-9@._-]/g, "");
+      const slug = base.replace(/[^a-z0-9-]/g, "");
+      return slug ? `${slug}@latakia-guide.local` : "";
+    }
+
+    function formatTs(ts) {
+      if (!ts) return "غير مسجّل";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(d.getTime())) return "غير مسجّل";
+      return d.toLocaleString("ar-SY", { dateStyle: "medium", timeStyle: "short" });
+    }
+
+    function renderCustomFields() {
+      $("customFieldsWrap").innerHTML = customFields.map((f, i) => `
+        <div class="custom-field-row">
+          <input type="text" data-cf-key="${i}" placeholder="اسم الخانة" value="${escapeHtml(f.key)}" />
+          <input type="text" data-cf-val="${i}" placeholder="القيمة" value="${escapeHtml(f.value)}" />
+          <button class="btn danger sm" type="button" data-cf-del="${i}">حذف</button>
+        </div>
+      `).join("");
+      $("customFieldsWrap").querySelectorAll("[data-cf-key]").forEach((el) => el.oninput = () => { customFields[Number(el.dataset.cfKey)].key = el.value; markEditorDirty(true); });
+      $("customFieldsWrap").querySelectorAll("[data-cf-val]").forEach((el) => el.oninput = () => { customFields[Number(el.dataset.cfVal)].value = el.value; markEditorDirty(true); });
+      $("customFieldsWrap").querySelectorAll("[data-cf-del]").forEach((el) => el.onclick = () => { customFields.splice(Number(el.dataset.cfDel), 1); renderCustomFields(); markEditorDirty(true); });
+    }
+
+    $("addCustomFieldBtn").addEventListener("click", () => { customFields.push({ key: "", value: "" }); renderCustomFields(); markEditorDirty(true); });
+
+    function renderThumbs() {
+      const limit = getLimit();
+      $("quotaText").textContent = `الصور المحددة: ${currentImages.length} / ${limit}`;
+      $("thumbsGrid").innerHTML = currentImages.map((src, i) => `
+        <div class="thumb ${i === 0 ? "cover" : ""}">
+          <img src="${escapeHtml(src)}" alt="" />
+          <div class="thumb-actions">
+            ${i > 0 ? `<button class="btn sm" type="button" data-tc="${i}">غلاف</button>` : `<span class="pill ok" style="margin:0;">غلاف</span>`}
+            <button class="btn danger sm" type="button" data-td="${i}">✕</button>
+          </div>
+        </div>
+      `).join("");
+      $("thumbsGrid").querySelectorAll("[data-tc]").forEach((b) => b.onclick = () => { const [x] = currentImages.splice(Number(b.dataset.tc), 1); currentImages.unshift(x); renderThumbs(); markEditorDirty(true); });
+      $("thumbsGrid").querySelectorAll("[data-td]").forEach((b) => b.onclick = () => { currentImages.splice(Number(b.dataset.td), 1); renderThumbs(); markEditorDirty(true); });
+    }
+
+    function renderPresetPhotos() {
+      const cat = presetFilter === "current" ? $("placeCategory").value : presetFilter;
+      const list = cat === "all" ? Object.values(PHOTO_BANK).flat() : (PHOTO_BANK[cat] || []);
+      $("presetPhotosCount").textContent = `المعروض: ${list.length} صورة`;
+      $("presetPhotosGrid").innerHTML = list.map((src) => `
+        <div class="thumb" style="cursor:pointer;" data-pick-img="${escapeHtml(src)}">
+          <img src="${escapeHtml(src)}" alt="" loading="lazy" />
+        </div>
+      `).join("");
+      $("presetPhotosGrid").querySelectorAll("[data-pick-img]").forEach((el) => el.onclick = () => {
+        const u = el.dataset.pickImg;
+        if (currentImages.length >= getLimit()) return;
+        if (!currentImages.includes(u)) { currentImages.push(u); renderThumbs(); markEditorDirty(true); }
+      });
+    }
+
+    $("presetPhotoFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pcat]");
+      if (!b) return;
+      presetFilter = b.dataset.pcat;
+      $("presetPhotoFilters").querySelectorAll("[data-pcat]").forEach((x) => x.classList.toggle("active-filter", x === b));
+      renderPresetPhotos();
+    });
+
+    $("applyCategoryPhotosBtn").addEventListener("click", () => {
+      const pool = PHOTO_BANK[$("placeCategory").value] || [];
+      for (const u of pool) { if (currentImages.length >= getLimit()) break; if (!currentImages.includes(u)) currentImages.push(u); }
+      renderThumbs(); markEditorDirty(true);
+    });
+
+    async function loadAdminReviews(placeId) {
+      if (!placeId) { $("adminReviewsSection").style.display = "none"; return; }
+      $("adminReviewsSection").style.display = "grid";
+      $("adminReviewsBox").innerHTML = `<div class="muted">جاري تحميل التعليقات...</div>`;
+      try {
+        const snap = await getDocs(query(collection(db, "places", placeId, "reviews"), orderBy("created_at", "desc"), limit(30)));
+        const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((r) => !r.deleted && !r.is_deleted);
+        $("adminReviewsBox").innerHTML = rows.length ? rows.map((r) => `
+          <div class="review-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>${escapeHtml(r.author || "زائر")} • ${"★".repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}</strong>
+              <button class="btn danger sm" type="button" data-admin-del-rev="${escapeHtml(r.id)}">حذف التعليق</button>
+            </div>
+            <div class="muted">${escapeHtml(r.comment || "")}</div>
+          </div>
+        `).join("") : `<div class="muted">لا توجد تعليقات لهذا المحل.</div>`;
+
+        $("adminReviewsBox").querySelectorAll("[data-admin-del-rev]").forEach((btn) => {
+          btn.onclick = async () => {
+            if (!confirm("هل تريد حذف هذا التعليق نهائياً؟")) return;
+            btn.disabled = true;
+            try {
+              await deleteDoc(doc(db, "places", placeId, "reviews", btn.dataset.adminDelRev));
+              await loadAdminReviews(placeId);
+            } catch (err) {
+              alert(`تعذر حذف التعليق: ${err.message}`);
+              btn.disabled = false;
+            }
+          };
+        });
+      } catch (err) {
+        $("adminReviewsBox").innerHTML = `<div class="muted">تعذر تحميل التعليقات.</div>`;
+      }
+    }
+
+    $("refreshAdminReviewsBtn").addEventListener("click", () => editingDocId && loadAdminReviews(editingDocId));
+
+    function openAdminTab(tabId) {
+      const leavingEditor = $("editorTab").style.display !== "none" && tabId !== "editorTab";
+      if (leavingEditor && !confirmDiscardEditorChanges()) return;
+      for (const id of ["listTab", "editorTab", "csvTab", "seedTab"]) $(id).style.display = id === tabId ? "grid" : "none";
+      document.querySelectorAll("#adminTabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      $("stickySaveBar").classList.toggle("show", isEditorDirty && tabId === "editorTab");
+      if (tabId === "csvTab") { csvTabLoaded = true; renderPortalTable(); }
+    }
+
+    document.querySelectorAll("#adminTabs .tab").forEach((b) => b.addEventListener("click", () => openAdminTab(b.dataset.tab)));
+
+    function renderStats() {
+      const total = allPlaces.length;
+      const hidden = allPlaces.filter(isPlaceHidden).length;
+      const vip = getVipPlaces().length;
+      const linked = allPlaces.filter((p) => Boolean(p.owner_uid && p.owner_uid.trim())).length;
+      $("statTotal").textContent = total;
+      $("statVisible").textContent = total - hidden;
+      $("statHidden").textContent = hidden;
+      $("statVip").textContent = vip;
+      $("statLinked").textContent = linked;
+    }
+
+    $("toggleOwnerPassBtn").addEventListener("click", () => {
+      const inp = $("placeOwnerPassword");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("toggleOwnerPassBtn").textContent = show ? "إخفاء" : "إظهار";
+    });
+
+    function resetForm() {
+      editingDocId = null;
+      $("formTitle").textContent = "إضافة محل جديد";
+      $("metaBanner").style.display = "none";
+      $("adminReviewsSection").style.display = "none";
+      $("placeId").disabled = false;
+      [
+        "placeId", "placeName", "placeArea", "placeHours", "placeOffer", "placePhone",
+        "placeFeatures", "placeMapsUrl", "placeOwnerEmail", "placeOwnerPassword",
+        "placeOwnerUid", "placePrices", "placeWhatsapp", "placeMenuUrl", "urlInput", "fileInput"
+      ].forEach((id) => { $(id).value = ""; });
+      $("placeCategory").value = "مطعم";
+      $("placeCrowd").value = "empty";
+      $("placePrice").value = "$$";
+      $("placeSortOrder").value = 100;
+      $("imageLimit").value = 4;
+      $("placeVerified").value = "false";
+      trackedChecks.forEach((id) => { $(id).checked = false; });
+      currentImages = [];
+      customFields = [];
+      renderCustomFields(); renderThumbs(); renderPresetPhotos();
+      setStatus($("editorStatus"), "");
+      captureBaseline();
+      markEditorDirty(false);
+    }
+
+    function fillForm(p, focusAuth = false) {
+      editingDocId = p.id;
+      $("formTitle").textContent = `تعديل: ${p.name || p.id}`;
+      $("metaBanner").style.display = "flex";
+      $("metaCreatedAt").textContent = formatTs(p.created_at);
+      $("metaUpdatedAt").textContent = formatTs(p.updated_at);
+      $("metaDocId").textContent = p.id;
+      $("placeId").value = p.id;
+      $("placeId").disabled = true;
+      $("placeName").value = p.name || "";
+      $("placeCategory").value = p.category || "مطعم";
+      $("placeArea").value = p.area || "";
+      $("placeCrowd").value = p.crowd_level || "empty";
+      $("placePrice").value = p.price_level || "$$";
+      $("placeSortOrder").value = Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : 100;
+      $("imageLimit").value = Number(p.image_limit) || Math.max(4, (p.images || []).length);
+      $("placeHours").value = p.hours || "";
+      $("placeOffer").value = p.offer_text || "";
+      $("placePhone").value = p.phone || "";
+      $("placeFeatures").value = p.features || "";
+      $("placeMapsUrl").value = p.maps_url || "";
+      $("placeOwnerEmail").value = p.owner_email || "";
+      $("placeOwnerPassword").value = "";
+      $("placeOwnerUid").value = p.owner_uid || "";
+      $("placePrices").value = p.prices || "";
+      $("placeWhatsapp").value = p.whatsapp_number || "";
+      $("placeMenuUrl").value = p.menu_url || "";
+      $("placeVerified").value = p.is_verified ? "true" : "false";
+      $("svcDelivery").checked = Boolean(p.supports_delivery);
+      $("svcReservation").checked = Boolean(p.supports_reservation);
+      $("svcOutdoor").checked = Boolean(p.seating_outdoor);
+      $("svcFamily").checked = Boolean(p.family_friendly);
+      $("svcWifi").checked = Boolean(p.wifi_available);
+      $("svcPower").checked = Boolean(p.power_backup);
+      currentImages = (Array.isArray(p.images) ? p.images : (p.image_url ? [p.image_url] : [])).map(normalizeImg).filter(Boolean);
+      customFields = Array.isArray(p.custom_fields) ? p.custom_fields.map((x) => ({ key: x.key || "", value: x.value || "" })) : [];
+      renderCustomFields(); renderThumbs(); renderPresetPhotos();
+      setStatus($("editorStatus"), "");
+      captureBaseline();
+      markEditorDirty(false);
+      openAdminTab("editorTab");
+      loadAdminReviews(p.id);
+      if (focusAuth) $("placeOwnerEmail").focus();
+    }
+
+    function getPortalRows() {
+      const q = $("portalSearch").value.trim().toLowerCase();
+      return allPlaces
+        .map((p) => ({
+          id: p.id, name: p.name || p.id,
+          email: p.owner_email || normalizeOwnerEmail("", p.id),
+          uid: (p.owner_uid || "").trim(),
+          linked: Boolean(p.owner_uid && p.owner_uid.trim())
+        }))
+        .filter((r) => !q || `${r.name} ${r.id} ${r.email} ${r.uid}`.toLowerCase().includes(q));
+    }
+
+    function renderPortalTable() {
+      if (!csvTabLoaded) return;
+      const rows = getPortalRows();
+      $("portalTbody").innerHTML = rows.length ? rows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td><code>${escapeHtml(r.id)}</code></td>
+          <td><code>${escapeHtml(r.email)}</code></td>
+          <td><code>${escapeHtml(r.uid)}</code></td>
+          <td><span class="pill ${r.linked ? "ok" : "off"}">${r.linked ? "مربوط" : "غير مربوط"}</span></td>
+          <td><button class="btn sm" type="button" data-portal-edit="${escapeHtml(r.id)}">ربط / تحديث</button></td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" class="muted" style="text-align:center;">لا توجد محلات مطابقة.</td></tr>`;
+
+      $("portalTbody").querySelectorAll("[data-portal-edit]").forEach((btn) => btn.addEventListener("click", () => {
+        if (!confirmDiscardEditorChanges()) return;
+        const target = allPlaces.find((x) => x.id === btn.dataset.portalEdit);
+        if (target) fillForm(target, true);
+      }));
+    }
+
+    function renderPlacesList() {
+      const q = $("adminSearch").value.trim().toLowerCase();
+      const filtered = allPlaces
+        .filter((p) => {
+          const hidden = isPlaceHidden(p);
+          if (activeListFilter === "visible" && hidden) return false;
+          if (activeListFilter === "hidden" && !hidden) return false;
+          if (q && !`${p.name || ""} ${p.id} ${p.area || ""} ${p.category || ""}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          const aVip = a.is_featured === true;
+          const bVip = b.is_featured === true;
+          if (aVip !== bVip) return aVip ? -1 : 1;
+          if (aVip && bVip) return (Number(a.featured_rank) || 999) - (Number(b.featured_rank) || 999);
+          return (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999);
+        });
+
+      $("placesCountTitle").textContent = `المحلات في Firestore (${filtered.length} / ${allPlaces.length})`;
+      if (!filtered.length) {
+        $("placesList").innerHTML = `<div class="muted" style="text-align:center; padding:18px;">لا توجد محلات مطابقة.</div>`;
+        return;
+      }
+
+      $("placesList").innerHTML = filtered.map((p) => {
+        const hidden = isPlaceHidden(p);
+        const isVip = p.is_featured === true;
+        const firstImg = normalizeImg((Array.isArray(p.images) && p.images[0]) || p.image_url || "");
+        const hasMatchesBadge = Boolean(p.shows_matches) || (Array.isArray(p.broadcast_matches) && p.broadcast_matches.length > 0);
+        const hasHookahBadge = Boolean(p.has_hookah) || (Array.isArray(p.perks) && p.perks.includes("أراكيل"));
+        const orderVal = Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : "—";
+        return `
+          <div class="place-row ${hidden ? "is-hidden-row" : ""} ${isVip ? "is-vip-row" : ""}" draggable="${!isVip}" data-row-id="${escapeHtml(p.id)}">
+            <div class="place-row-info">
+              <span class="drag-handle" title="${isVip ? "مرتبط بنطاق VIP بالأعلى" : "اسحب لترتيب المحلات العادية"}">${isVip ? "★" : "⋮⋮"}</span>
+              <div class="row-thumb">${firstImg ? `<img src="${escapeHtml(firstImg)}" alt="" />` : ""}</div>
+              <div>
+                <div class="name-with-check">
+                  <strong>${escapeHtml(p.name || p.id)}</strong>
+                  ${p.is_verified ? VERIFIED_SVG : ""}
+                  ${isVip ? `<span class="pill vip">VIP #${escapeHtml(p.featured_rank || "?")}</span>` : `<span class="pill order">#${escapeHtml(orderVal)}</span>`}
+                  <span class="pill ${hidden ? "off" : "ok"}">${hidden ? "مخفي" : "ظاهر"}</span>
+                  ${hasMatchesBadge ? `<span class="pill match">⚽ مباريات</span>` : ""}
+                  ${hasHookahBadge ? `<span class="pill hookah">${HOOKAH_SVG} أراكيل</span>` : ""}
+                </div>
+                <div class="muted">${escapeHtml(p.category || "")} • ${escapeHtml(p.area || "")} • ${escapeHtml(p.hours || "")}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${!isVip ? `<button class="btn warn sm" type="button" data-make-vip="${escapeHtml(p.id)}">★ VIP</button>` : ""}
+              <button class="btn sm" type="button" data-edit="${escapeHtml(p.id)}">تعديل</button>
+              <button class="btn warn sm" type="button" data-toggle="${escapeHtml(p.id)}">${hidden ? "إظهار" : "إخفاء"}</button>
+              <button class="btn danger sm" type="button" data-delete="${escapeHtml(p.id)}">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      $("placesList").querySelectorAll("[data-make-vip]").forEach((btn) => btn.onclick = () => {
+        const target = allPlaces.find((x) => x.id === btn.dataset.makeVip);
+        if (target) openVipPromoteModal(target);
+      });
+      $("placesList").querySelectorAll("[data-edit]").forEach((btn) => btn.onclick = () => {
+        if (!confirmDiscardEditorChanges()) return;
+        const target = allPlaces.find((x) => x.id === btn.dataset.edit);
+        if (target) fillForm(target);
+      });
+      $("placesList").querySelectorAll("[data-toggle]").forEach((btn) => btn.onclick = async () => {
+        const id = btn.dataset.toggle, target = allPlaces.find((x) => x.id === id);
+        if (!target) return;
+        const nextHidden = !isPlaceHidden(target);
+        await setDoc(doc(db, "places", id), { is_hidden: nextHidden, status: nextHidden ? "hidden" : "active", approval_status: nextHidden ? "hidden" : "approved", updated_at: serverTimestamp() }, { merge: true });
+      });
+      $("placesList").querySelectorAll("[data-delete]").forEach((btn) => btn.onclick = async () => {
+        const id = btn.dataset.delete, target = allPlaces.find((x) => x.id === id);
+        if (!confirm(`تحذير: سيتم حذف "${target?.name || id}" نهائياً من Firestore. هل أنت متأكد؟`)) return;
+        btn.disabled = true;
+        try { await deleteDoc(doc(db, "places", id)); if (editingDocId === id) resetForm(); }
+        catch (err) { alert(err.message || "تعذر الحذف."); btn.disabled = false; }
+      });
+
+      const normalIds = getNormalPlaces().map((x) => x.id);
+      $("placesList").querySelectorAll(".place-row").forEach((row) => {
+        const rid = row.dataset.rowId;
+        const isVipRow = allPlaces.find((x) => x.id === rid)?.is_featured === true;
+        if (isVipRow) return;
+        row.addEventListener("dragstart", () => { dragSourceId = rid; dragScope = "normal"; row.classList.add("dragging"); });
+        row.addEventListener("dragend", () => { row.classList.remove("dragging"); $("placesList").querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over")); });
+        row.addEventListener("dragover", (e) => { if (dragScope !== "normal") return; e.preventDefault(); row.classList.add("drag-over"); });
+        row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
+        row.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          row.classList.remove("drag-over");
+          if (dragScope !== "normal" || !dragSourceId || dragSourceId === rid) return;
+          const ids = [...normalIds];
+          const from = ids.indexOf(dragSourceId);
+          const to = ids.indexOf(rid);
+          if (from === -1 || to === -1) return;
+          const [moved] = ids.splice(from, 1);
+          ids.splice(to, 0, moved);
+          await commitNormalOrder(ids);
+        });
+      });
+    }
+
+    $("seed30Btn").addEventListener("click", async () => {
+      if (!confirm("سيتم رفع المحلات الافتراضية دون المساس بـ owner_uid الحالي. متابعة؟")) return;
+      const btn = $("seed30Btn"); btn.disabled = true;
+      for (let i = 0; i < SEED_PLACES.length; i++) {
+        const p = SEED_PLACES[i];
+        await setDoc(doc(db, "places", p.id), {
+          name: p.name, category: p.category, area: p.area, crowd_level: p.crowd,
+          price_level: p.price, hours: p.hours, prices: p.prices, features: p.features,
+          sort_order: vipMaxSlots + i + 1, is_featured: false, featured_rank: null, featured_locked: false,
+          status: "active", is_hidden: false, approval_status: "approved",
+          is_verified: false, image_limit: 4, images: p.images, image_url: p.images[0] || "",
+          updated_at: serverTimestamp()
+        }, { merge: true });
+      }
+      setStatus($("seedStatus"), `تم رفع ${SEED_PLACES.length} محلاً.`);
+      btn.disabled = false;
+    });
+
+    $("deleteAllBtn").addEventListener("click", async () => {
+      if (!confirm("تحذير نهائي: سيتم حذف جميع المحلات! هل أنت متأكد؟")) return;
+      const snap = await getDocs(collection(db, "places"));
+      for (const d of snap.docs) await deleteDoc(doc(db, "places", d.id));
+      setStatus($("seedStatus"), `تم حذف ${snap.size} محلاً.`);
+    });
+
+    $("copyPortalBtn").addEventListener("click", async () => {
+      const rows = getPortalRows();
+      await navigator.clipboard.writeText(`الاسم\tID\tالبريد\tUID\tالحالة\n` + rows.map((r) => `${r.name}\t${r.id}\t${r.email}\t${r.uid}\t${r.linked ? "مربوط" : "غير مربوط"}`).join("\n"));
+      setStatus($("portalStatus"), "تم النسخ.");
+    });
+
+    $("downloadPortalCsvBtn").addEventListener("click", () => {
+      const rows = getPortalRows();
+      const csv = "name,id,owner_email,owner_uid,linked\n" + rows.map((r) => `"${r.name}","${r.id}","${r.email}","${r.uid}","${r.linked ? "yes" : "no"}"`).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "latakia-places-links.csv"; a.click();
+    });
+
+    $("portalSearch").addEventListener("input", renderPortalTable);
+    $("adminSearch").addEventListener("input", renderPlacesList);
+    $("listFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      activeListFilter = btn.dataset.filter;
+      $("listFilters").querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active-filter", b === btn));
+      renderPlacesList();
+    });
+
+    $("imageLimit").addEventListener("change", () => { renderThumbs(); renderPresetPhotos(); markEditorDirty(true); });
+    $("resetFormBtn").addEventListener("click", () => { if (confirmDiscardEditorChanges()) resetForm(); });
+    $("stickyDiscardBtn").addEventListener("click", () => { if (confirmDiscardEditorChanges()) resetForm(); });
+    $("stickySaveBtn").addEventListener("click", () => $("savePlaceBtn").click());
+    $("addUrlsBtn").addEventListener("click", () => {
+      const limit = getLimit();
+      $("urlInput").value.split(/[\n,]+/).map((s) => normalizeImg(s.trim())).filter(Boolean).forEach((u) => {
+        if (currentImages.length < limit && !currentImages.includes(u)) currentImages.push(u);
+      });
+      $("urlInput").value = ""; renderThumbs(); markEditorDirty(true);
+    });
+
+    [...trackedTextFields, ...trackedChecks].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener("input", () => markEditorDirty(true));
+      el.addEventListener("change", () => markEditorDirty(true));
+    });
+
+    async function uploadSelectedFiles(docId) {
+      const limit = getLimit(), files = Array.from($("fileInput").files || []);
+      for (const file of files.slice(0, Math.max(0, limit - currentImages.length))) {
+        if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) continue;
+        const storageRef = ref(storage, `places/${docId}/${Date.now()}_${file.name.replace(/[^\w.-]+/g, "_")}`);
+        await uploadBytes(storageRef, file, { contentType: file.type });
+        currentImages.push(await getDownloadURL(storageRef));
+      }
+    }
+
+    $("savePlaceBtn").addEventListener("click", async () => {
+      const name = $("placeName").value.trim();
+      if (!name) return setStatus($("editorStatus"), "أدخل اسم المحل أولاً.", true);
+      const isNew = !editingDocId;
+      const docId = (editingDocId || $("placeId").value.trim() || name.toLowerCase().replace(/\s+/g, "-")).replace(/[^\w-]/g, "");
+      if (!docId) return setStatus($("editorStatus"), "أدخل معرّف محل (ID) باللغة الإنجليزية.", true);
+
+      const ownerEmail = normalizeOwnerEmail($("placeOwnerEmail").value, docId);
+      const ownerPassword = $("placeOwnerPassword").value.trim();
+      let ownerUid = $("placeOwnerUid").value.trim();
+      let authConflict = false;
+      const limit = getLimit(), btn = $("savePlaceBtn");
+      btn.disabled = true; $("stickySaveBtn").disabled = true;
+      setStatus($("editorStatus"), "جاري الحفظ...");
+      try {
+        if (!ownerUid && ownerEmail && ownerPassword) {
+          if (ownerPassword.length < 6) throw new Error("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+          try {
+            const cred = await createUserWithEmailAndPassword(secondaryAuth, ownerEmail, ownerPassword);
+            ownerUid = cred.user.uid; $("placeOwnerUid").value = ownerUid;
+            await signOut(secondaryAuth);
+          } catch (authErr) {
+            if (authErr?.code === "auth/email-already-in-use") authConflict = true;
+            else throw authErr;
+          }
+        }
+        await uploadSelectedFiles(docId);
+        const finalImages = currentImages.slice(0, limit).map(normalizeImg);
+        const cleanCustomFields = customFields.filter((f) => f.key.trim() || f.value.trim()).map((f) => ({ key: f.key.trim(), value: f.value.trim() }));
+        const payload = {
+          name, owner_uid: ownerUid, owner_email: ownerEmail,
+          category: $("placeCategory").value, area: $("placeArea").value.trim(),
+          crowd_level: $("placeCrowd").value, price_level: $("placePrice").value,
+          sort_order: Number($("placeSortOrder").value) || 100,
+          hours: $("placeHours").value.trim(), offer_text: $("placeOffer").value.trim(),
+          phone: $("placePhone").value.trim(), features: $("placeFeatures").value.trim(),
+          maps_url: $("placeMapsUrl").value.trim(), prices: $("placePrices").value.trim(),
+          whatsapp_number: $("placeWhatsapp").value.trim(), menu_url: $("placeMenuUrl").value.trim(),
+          is_verified: $("placeVerified").value === "true",
+          supports_delivery: $("svcDelivery").checked, supports_reservation: $("svcReservation").checked,
+          seating_outdoor: $("svcOutdoor").checked, family_friendly: $("svcFamily").checked,
+          wifi_available: $("svcWifi").checked, power_backup: $("svcPower").checked,
+          custom_fields: cleanCustomFields,
+          status: "active", is_hidden: false, approval_status: "approved",
+          image_limit: limit, images: finalImages, image_url: finalImages[0] || "",
+          updated_at: serverTimestamp()
+        };
+        if (isNew) {
+          payload.created_at = serverTimestamp();
+          payload.is_featured = false;
+          payload.featured_rank = null;
+          payload.featured_locked = false;
+        }
+
+        await setDoc(doc(db, "places", docId), payload, { merge: true });
+        editingDocId = docId; $("placeId").disabled = true; $("fileInput").value = "";
+        $("placeOwnerEmail").value = ownerEmail; $("placeOwnerPassword").value = "";
+        currentImages = finalImages; customFields = cleanCustomFields;
+        renderCustomFields(); renderThumbs(); renderPortalTable();
+        captureBaseline(); markEditorDirty(false);
+        setStatus($("editorStatus"), authConflict ? "تم الحفظ، لكن البريد مستخدم مسبقاً في Auth." : "تم حفظ المحل وبيانات الربط بنجاح.", authConflict);
+      } catch (err) {
+        setStatus($("editorStatus"), err.message || "فشل الحفظ.", true);
+      } finally { btn.disabled = false; $("stickySaveBtn").disabled = false; }
+    });
+
+    $("loginBtn").addEventListener("click", async () => {
+      try { await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPass").value); }
+      catch (_) { setStatus($("authStatus"), "فشل تسجيل الدخول.", true); }
+    });
+    $("logoutBtn").addEventListener("click", () => { if (confirmDiscardEditorChanges()) signOut(auth); });
+
+    onAuthStateChanged(auth, (user) => {
+      const isAdmin = Boolean(user && user.uid === ADMIN_UID);
+      $("authBox").style.display = isAdmin ? "none" : "grid";
+      $("adminWorkspace").style.display = isAdmin ? "grid" : "none";
+      $("logoutBtn").style.display = isAdmin ? "inline-flex" : "none";
+      if (user && !isAdmin) setStatus($("authStatus"), "هذا الحساب لا يملك صلاحية المدير.", true);
+      if (unsubPlaces) { unsubPlaces(); unsubPlaces = null; }
+      if (unsubVipCfg) { unsubVipCfg(); unsubVipCfg = null; }
+      if (isAdmin) {
+        unsubVipCfg = onSnapshot(doc(db, "settings", "vip_config"), (snap) => {
+          if (snap.exists()) {
+            const n = Number(snap.data()?.max_featured_slots);
+            if (Number.isFinite(n) && n >= 1) vipMaxSlots = Math.floor(n);
+          }
+          renderVipPanel();
+          renderPlacesList();
+        });
+        unsubPlaces = onSnapshot(collection(db, "places"), (snap) => {
+          allPlaces = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderStats(); renderVipPanel(); renderPlacesList();
+          if (csvTabLoaded) renderPortalTable();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
