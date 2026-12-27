@@ -168,15 +168,26 @@
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
       display: flex; flex-direction: column;
       animation: cardEnter .42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --mx: 50%; --my: 30%;
     }
     @keyframes cardEnter {
       from { opacity: 0; transform: translateY(10px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .venue-card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5); }
+    .venue-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; opacity: 0;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 62%);
+      transition: opacity .22s ease;
+    }
+    .venue-card:hover::after, .venue-card:active::after { opacity: 1; }
 
-    .cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
-    .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .cover {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2);
+      touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+    }
+    .cover:active { cursor: grabbing; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none; }
     .cover::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(to top, rgba(6,11,20,0.92) 0%, rgba(13,22,38,0.18) 50%, rgba(6,11,20,0.22) 100%);
@@ -231,6 +242,8 @@
     }
     .chip-st i { width: 6px; height: 6px; border-radius: 50%; }
     .chip-st.open i { background: var(--mint); }
+    .chip-st.closing { color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .chip-st.closing i { background: var(--amber); }
     .chip-st.closed i { background: var(--muted); }
     .chip-st.empty { color: #86efac; border-color: rgba(34,197,94,0.35); }
     .chip-st.medium { color: #bae6fd; border-color: rgba(56,189,248,0.35); }
@@ -243,7 +256,7 @@
       border: 1px solid rgba(245,158,11,0.30); padding: 8px 11px; border-radius: 12px;
     }
 
-    /* حركة فتح وإغلاق بأسلوب iPhone (Zoom In / Zoom Out) */
+    /* حركة فتح وإغلاق + تنفّس ضوئي دلالي داخل صفحة المحل */
     .story-backdrop {
       position: fixed; inset: 0; z-index: 70;
       display: flex; visibility: hidden; pointer-events: none;
@@ -253,6 +266,7 @@
     }
     .story-backdrop.open { visibility: visible; pointer-events: auto; opacity: 1; }
     .story-sheet {
+      position: relative;
       width: 100%; max-width: 1080px; height: min(90vh, 760px); overflow: hidden;
       border-radius: 28px;
       background: linear-gradient(160deg, #101c30, #060b14);
@@ -262,6 +276,25 @@
       transform: scale(0.84); opacity: 0;
       transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1), opacity .24s ease;
       will-change: transform, opacity;
+      --glow-rgb: 56, 189, 248;
+      --sx: 50%;
+      --sy: 25%;
+    }
+    .story-sheet.glow-open { --glow-rgb: 34, 197, 94; }
+    .story-sheet.glow-offer { --glow-rgb: 245, 158, 11; }
+    .story-sheet.glow-match { --glow-rgb: 56, 189, 248; }
+    .story-sheet::before {
+      content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; z-index: 0;
+      box-shadow: 0 0 38px rgba(var(--glow-rgb), 0.22), inset 0 0 28px rgba(var(--glow-rgb), 0.08);
+      animation: storyBreathe 6.5s ease-in-out infinite;
+    }
+    .story-sheet::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
+      background: radial-gradient(380px circle at var(--sx) var(--sy), rgba(var(--glow-rgb), 0.11), transparent 65%);
+    }
+    @keyframes storyBreathe {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
     }
     .story-backdrop.open .story-sheet { transform: scale(1); opacity: 1; }
     .story-backdrop.closing .story-sheet {
@@ -269,7 +302,12 @@
       transition: transform .24s cubic-bezier(0.4, 0, 0.2, 1), opacity .2s ease;
     }
 
-    .story-media { position: relative; height: 100%; background: #050912; overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .story-sheet::before { animation: none; opacity: 0.5; }
+      .venue-card::after, .story-sheet::after { display: none; }
+    }
+
+    .story-media { position: relative; height: 100%; background: #050912; overflow: hidden; touch-action: pan-y; }
     .story-bars {
       position: absolute; top: 12px; inset-inline: 14px; z-index: 6;
       display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px;
@@ -364,14 +402,16 @@
     }
 
     .cta-dock {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      display: flex; flex-wrap: wrap; gap: 8px;
       padding: 12px 16px; border-top: 1px solid var(--line); background: rgba(6, 11, 20, 0.96);
     }
     .cta-dock a, .cta-dock button {
+      flex: 1 1 calc(33.333% - 8px); min-width: 84px;
       text-align: center; text-decoration: none; border-radius: 12px; padding: 9px 8px;
-      font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .cta-main { background: linear-gradient(135deg, var(--sky), #2563eb); color: #04101f; border: none; }
+    .cta-call { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.42); }
     .cta-wa { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.42); }
     .cta-sub { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
 
@@ -591,155 +631,156 @@
     };
 
     const PHOTO_POOLS = {
-      "مطعم": [normalizeImg("https://images.unsplash.com/photo-1555939594-58d7cb561ad1"), normalizeImg("https://images.unsplash.com/photo-1544025162-d76694265947")],
-      "كافيه": [normalizeImg("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"), normalizeImg("https://images.unsplash.com/photo-1447933601403-0c6688de566e")],
-      "بلايستيشن": [normalizeImg("https://images.unsplash.com/photo-1606144042614-b2417e99c4e3"), normalizeImg("https://images.unsplash.com/photo-1542751371-adc38448a05e")],
-      "تسلية": [normalizeImg("https://images.unsplash.com/photo-1529156069898-49953e39b3ac"), normalizeImg("https://images.unsplash.com/photo-1543269865-cbf427effbad")]
+      "مطعم": [
+        normalizeImg("https://images.unsplash.com/photo-1555939594-58d7cb561ad1"),
+        normalizeImg("https://images.unsplash.com/photo-1544025162-d76694265947"),
+        normalizeImg("https://images.unsplash.com/photo-1568901346375-23c9450c58cd"),
+        normalizeImg("https://images.unsplash.com/photo-1550547660-d9450f859349")
+      ],
+      "كافيه": [
+        normalizeImg("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"),
+        normalizeImg("https://images.unsplash.com/photo-1447933601403-0c6688de566e"),
+        normalizeImg("https://images.unsplash.com/photo-1554118811-1e0d58224f24"),
+        normalizeImg("https://images.unsplash.com/photo-1511920170033-f8396924c348")
+      ],
+      "بلايستيشن": [
+        normalizeImg("https://images.unsplash.com/photo-1606144042614-b2417e99c4e3"),
+        normalizeImg("https://images.unsplash.com/photo-1542751371-adc38448a05e"),
+        normalizeImg("https://images.unsplash.com/photo-1511512578047-dfb367046420"),
+        normalizeImg("https://images.unsplash.com/photo-1593305841991-05c297ba4575")
+      ],
+      "تسلية": [
+        normalizeImg("https://images.unsplash.com/photo-1529156069898-49953e39b3ac"),
+        normalizeImg("https://images.unsplash.com/photo-1543269865-cbf427effbad"),
+        normalizeImg("https://images.unsplash.com/photo-1574894709920-11b28e7367e3"),
+        normalizeImg("https://images.unsplash.com/photo-1518609878373-06d740f60d8b")
+      ]
     };
 
-    const FRESH_VENUES = [
-      { id: "marina-ember", name: "مارينا إمبر", category: "مطعم", area: "الكورنيش البحري", price_level: "$$$", rating: 4.9, sort_order: 1, featured_tier: 1, is_featured: true, featured_rank: 1, featured_locked: true, is_verified: true, hours: "12:00 - 01:00", crowd_level: "medium", tagline: "مشاوي على الفحم بإطلالة بحرية مباشرة.", offer_text: "خصم 20% قبل 18:00", perks: ["إطلالة بحر", "عائلات"], whatsapp_number: "963944112233", maps_url: "https://maps.google.com/?q=Latakia+Corniche", menu: [{ item: "صينية مارينا ميكس", note: "لحم وشيش وكفتة", price: "240k" }], matches: [], images: PHOTO_POOLS["مطعم"] },
-      { id: "noor-roastery", name: "نور كافيه وروستري", category: "كافيه", area: "الزراعة", price_level: "$$", rating: 4.9, sort_order: 2, featured_tier: 2, is_featured: true, featured_rank: 2, featured_locked: false, is_verified: true, hours: "08:00 - 00:30", crowd_level: "empty", tagline: "قهوة مختصة وزاوية هادئة للعمل.", offer_text: "خصم 15% صباحاً", perks: ["هادئ", "واي فاي"], whatsapp_number: "963944334455", maps_url: "https://maps.google.com/?q=Al+Ziraa+Latakia", menu: [{ item: "إثيوبيا V60", note: "تحميص أسبوعي", price: "48k" }], matches: [], images: PHOTO_POOLS["كافيه"] }
-    ];
+    const FAV_KEY = "wn_favorites_v1";
+    const FILTER_KEY = "wn_filters_v1";
+    let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+    const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (_) {} };
 
-    /* إعدادات نظام VIP من Firestore (settings/vip_config) */
-    let vipConfig = {
-      enabled: true,
-      show_badges: true,
-      max_featured_slots: 3
+    let allVenues = [];
+    let vipConfig = { enabled: true, show_badges: true, max_featured_slots: 3 };
+    const cardSlide = new Map();
+    let activeCat = "all", activePerk = "all", dockMode = "all", openOnly = false;
+    let pendingSavedArea = "all";
+    let storyVenue = null, storyIdx = 0, storyPaused = false, storyProgress = 0, storyLastTick = 0, storyRaf = null, storyCloseTimer = null;
+    let unsubReviews = null, touchStartX = 0;
+
+    let toastTimer = null;
+    const showToast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     };
 
-    function getLatakiaNowParts(refDate = new Date()) {
+    const crowdLabel = (lvl) => ({
+      empty: { t: "هادئ", r: 1 },
+      medium: { t: "متوسط", r: 2 },
+      crowded: { t: "مزدحم", r: 3 }
+    }[lvl] || { t: "متوسط", r: 2 });
+
+    function getLatakiaMinutesNow() {
       const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: TZ_LATAKIA,
-        year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", hour12: false
-      }).formatToParts(refDate);
-      const get = (t) => Number(parts.find((p) => p.type === t)?.value || 0);
-      return { year: get("year"), month: get("month"), day: get("day"), hour: get("hour"), minute: get("minute") };
+        timeZone: TZ_LATAKIA, hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(new Date());
+      const h = Number(parts.find((p) => p.type === "hour")?.value || 0);
+      const m = Number(parts.find((p) => p.type === "minute")?.value || 0);
+      return h * 60 + m;
     }
 
-    function parseMatchStartMs(m) {
-      if (!m) return null;
-      const rawDt = m.starts_at || m.start_at || m.datetime || m.kickoff_at || m.date_time;
-      if (rawDt) {
-        if (typeof rawDt?.toMillis === "function") return rawDt.toMillis();
-        if (typeof rawDt?.seconds === "number") return rawDt.seconds * 1000;
-        const parsed = Date.parse(String(rawDt));
-        if (!Number.isNaN(parsed)) return parsed;
+    function getOpenStatus(hoursStr) {
+      if (!hoursStr || typeof hoursStr !== "string") return { open: true, closingSoon: false };
+      if (/24\s*\/\s*7|24 ساعة/i.test(hoursStr)) return { open: true, closingSoon: false };
+      const matches = [...hoursStr.matchAll(/(\d{1,2})[:.](\d{2})\s*(ص|م|am|pm)?/gi)];
+      if (matches.length < 2) return { open: true, closingSoon: false };
+
+      const toMin = (m) => {
+        let h = Number(m[1]);
+        const min = Number(m[2]);
+        const mer = (m[3] || "").toLowerCase();
+        if ((mer === "م" || mer === "pm") && h < 12) h += 12;
+        if ((mer === "ص" || mer === "am") && h === 12) h = 0;
+        return (h % 24) * 60 + min;
+      };
+
+      const start = toMin(matches[0]);
+      let end = toMin(matches[1]);
+      let now = getLatakiaMinutesNow();
+      if (end <= start) {
+        end += 1440;
+        if (now < start) now += 1440;
       }
-      const tm = String(m.time || "").match(/(\d{1,2}):(\d{2})/);
-      if (!tm) return null;
-      const h = Number(tm[1]), min = Number(tm[2]);
-      const now = getLatakiaNowParts();
-      const rawDate = String(m.date || m.match_date || "").trim();
-      let y = now.year, mo = now.month, d = now.day;
-      const dm = rawDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-      if (dm) { y = Number(dm[1]); mo = Number(dm[2]); d = Number(dm[3]); }
-      const iso = `${String(y).padStart(4,"0")}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}T${String(h).padStart(2,"0")}:${String(min).padStart(2,"0")}:00`;
-      const probe = new Date(`${iso}Z`);
-      const tzParts = new Intl.DateTimeFormat("en-US", { timeZone: TZ_LATAKIA, timeZoneName: "shortOffset" }).formatToParts(probe);
-      const offStr = tzParts.find((p) => p.type === "timeZoneName")?.value || "GMT+3";
-      const offMatch = offStr.match(/([+-])(\d{1,2})(?::(\d{2}))?/);
-      const sign = offMatch?.[1] === "-" ? -1 : 1;
-      const offMin = sign * ((Number(offMatch?.[2] || 3) * 60) + Number(offMatch?.[3] || 0));
-      return Date.UTC(y, mo - 1, d, h, min, 0) - offMin * 60000;
+      const open = now >= start && now <= end;
+      const closingSoon = open && (end - now) <= 45;
+      return { open, closingSoon };
     }
+    const isOpen = (hoursStr) => getOpenStatus(hoursStr).open;
 
     function isMatchActive(m) {
-      const startMs = parseMatchStartMs(m);
-      if (startMs === null) return true;
-      const hasExplicitDate = Boolean(m?.starts_at || m?.start_at || m?.datetime || m?.kickoff_at || m?.date_time || m?.date || m?.match_date);
-      const nowMs = Date.now();
-      if (!hasExplicitDate) {
-        const nowP = getLatakiaNowParts();
-        const nowMin = nowP.hour * 60 + nowP.minute;
-        const tm = String(m?.time || "").match(/(\d{1,2}):(\d{2})/);
-        if (tm) {
-          const sMin = Number(tm[1]) * 60 + Number(tm[2]);
-          if (nowMin > sMin + 90) return false;
-        }
-        return true;
+      if (!m) return false;
+      const raw = m.starts_at || m.start_at || m.datetime || m.kickoff_at;
+      if (raw) {
+        const ms = typeof raw?.toMillis === "function" ? raw.toMillis() : Date.parse(String(raw));
+        if (!Number.isNaN(ms)) return (Date.now() - ms) < MATCH_WINDOW_MS;
       }
-      return nowMs <= startMs + MATCH_WINDOW_MS;
+      return true;
     }
 
     function formatMatchSchedule(m) {
-      const startMs = parseMatchStartMs(m);
-      const tm = String(m?.time || "").match(/(\d{1,2}):(\d{2})/);
-      if (startMs !== null) {
-        const dt = new Date(startMs);
-        const dayName = new Intl.DateTimeFormat("ar-SY", { timeZone: TZ_LATAKIA, weekday: "short" }).format(dt);
-        const dateStr = new Intl.DateTimeFormat("en-GB", { timeZone: TZ_LATAKIA, day: "2-digit", month: "2-digit" }).format(dt);
-        const timeStr = new Intl.DateTimeFormat("en-GB", { timeZone: TZ_LATAKIA, hour: "2-digit", minute: "2-digit", hour12: false }).format(dt);
-        return `${dayName} ${dateStr} • ${timeStr}`;
+      const raw = m?.starts_at || m?.start_at || m?.datetime;
+      if (raw) {
+        const ms = typeof raw?.toMillis === "function" ? raw.toMillis() : Date.parse(String(raw));
+        if (!Number.isNaN(ms)) {
+          return new Intl.DateTimeFormat("ar-SY", {
+            timeZone: TZ_LATAKIA, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+          }).format(new Date(ms));
+        }
       }
-      return tm ? `${tm[1].padStart(2,"0")}:${tm[2]}` : (m?.time || "مباشر");
+      return [m?.date, m?.time].filter(Boolean).join(" • ") || "مباشر";
     }
 
-    function normalizeVenue(id, raw = {}) {
-      const cat = raw.category || "مطعم";
+    function normalizeVenue(id, d = {}) {
+      const cat = d.category || "مطعم";
       const pool = PHOTO_POOLS[cat] || PHOTO_POOLS["مطعم"];
-      const imgs = (Array.isArray(raw.images) ? raw.images : (raw.image_url ? [raw.image_url] : [])).map(normalizeImg).filter(Boolean);
-      const perks = Array.isArray(raw.perks) ? raw.perks : [];
-      const rawMatches = Array.isArray(raw.broadcast_matches) && raw.broadcast_matches.length ? raw.broadcast_matches : (Array.isArray(raw.matches) ? raw.matches : []);
-      const matches = rawMatches.filter(isMatchActive);
-      const rawOrder = raw.sort_order ?? raw.order ?? raw.priority ?? 9999;
-      const rawTier = raw.featured_tier ?? raw.sponsored_rank ?? 999;
-      const rawRank = raw.featured_rank ?? raw.vip_rank ?? rawTier;
-      const isFeatured = Boolean(raw.is_featured ?? raw.vip_featured ?? (Number(rawTier) <= 3));
-      const featuredLocked = Boolean(raw.featured_locked ?? raw.vip_locked ?? false);
-
+      const rawImgs = Array.isArray(d.images) && d.images.length ? d.images : (d.image_url ? [d.image_url] : []);
+      const imgs = rawImgs.map(normalizeImg).filter(Boolean);
       return {
         id,
-        name: raw.name || id,
+        name: (d.name || id).trim(),
         category: cat,
-        area: raw.area || "اللاذقية",
-        price_level: raw.price_level || "$$",
-        rating: Number(raw.rating) || 4.8,
-        sort_order: Number.isFinite(Number(rawOrder)) ? Number(rawOrder) : 9999,
-        featured_tier: Number.isFinite(Number(rawTier)) ? Number(rawTier) : 999,
-        is_featured: isFeatured,
-        featured_rank: Number.isFinite(Number(rawRank)) ? Number(rawRank) : 999,
-        featured_locked: featuredLocked,
-        hours: raw.hours || "10:00 - 00:00",
-        crowd_level: raw.crowd_level || "empty",
-        tagline: raw.tagline || "",
-        offer_text: raw.offer_text || "",
-        features: raw.features || "",
-        prices: raw.prices || "",
-        perks,
-        has_hookah: Boolean(raw.has_hookah) || perks.includes("أراكيل"),
-        shows_matches_badge: Boolean(raw.shows_matches),
-        is_verified: Boolean(raw.is_verified),
-        whatsapp_number: raw.whatsapp_number || "",
-        maps_url: raw.maps_url || "https://maps.google.com/?q=Latakia",
-        menu: Array.isArray(raw.menu) ? raw.menu : [],
-        matches,
-        images: imgs.length ? imgs : pool
+        area: (d.area || "اللاذقية").trim(),
+        hours: d.hours || "",
+        price_level: d.price_level || "$$",
+        tagline: d.tagline || "",
+        offer_text: d.offer_text || "",
+        features: d.features || "",
+        prices: d.prices || "",
+        maps_url: d.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name || id} اللاذقية`)}`,
+        whatsapp_number: d.whatsapp_number || "",
+        phone: String(d.phone || d.contact_phone || "").trim(),
+        crowd_level: d.crowd_level || "medium",
+        perks: Array.isArray(d.perks) ? d.perks : [],
+        has_hookah: Boolean(d.has_hookah || (Array.isArray(d.perks) && d.perks.includes("أراكيل"))),
+        shows_matches_badge: Boolean(d.shows_matches),
+        matches: Array.isArray(d.broadcast_matches) && d.broadcast_matches.length ? d.broadcast_matches : (Array.isArray(d.matches) ? d.matches : []),
+        menu: Array.isArray(d.menu) ? d.menu : [],
+        images: imgs.length ? imgs : pool,
+        rating: Number(d.rating) || 4.7,
+        is_verified: Boolean(d.is_verified),
+        is_featured: Boolean(d.is_featured),
+        featured_locked: Boolean(d.featured_locked),
+        featured_rank: Number(d.featured_rank) || 999,
+        featured_tier: Number(d.featured_tier) || 999,
+        sort_order: Number(d.sort_order) || 999
       };
     }
 
-    let allVenues = FRESH_VENUES.map((v) => normalizeVenue(v.id, v));
-    let favorites = new Set(JSON.parse(localStorage.getItem("latakia_favs") || "[]"));
-    const cardSlide = new Map();
-    let activeCat = "all", dockMode = "all", openOnly = false, activePerk = "all";
-    let storyVenue = null, storyIdx = 0, storyPaused = false, storyProgress = 0, storyRaf = null, storyLastTick = 0, touchStartX = 0, unsubReviews = null, storyCloseTimer = null;
-
-    const saveFavs = () => localStorage.setItem("latakia_favs", JSON.stringify([...favorites]));
-    const showToast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2000); };
-    const crowdLabel = (c) => ({ empty: { t: "هادئ", r: 1 }, medium: { t: "متوسط", r: 2 }, crowded: { t: "مزدحم", r: 3 } }[c] || { t: "هادئ", r: 1 });
-    const isOpen = (hours) => {
-      const m = String(hours || "").match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-      if (!m) return true;
-      const nowP = getLatakiaNowParts();
-      const now = nowP.hour * 60 + nowP.minute;
-      const s = Number(m[1]) * 60 + Number(m[2]);
-      let e = Number(m[3]) * 60 + Number(m[4]);
-      if (e <= s) e += 1440;
-      const cur = now < s && e > 1440 ? now + 1440 : now;
-      return cur >= s && cur <= e;
-    };
     const attachFallback = (img, fb) => { img.onerror = () => { if (!img.dataset.fb && fb) { img.dataset.fb = "1"; img.src = fb; } }; };
 
     function isVenueVipActive(v) {
@@ -772,6 +813,35 @@
       requestAnimationFrame(animBg);
     })();
 
+    function saveFiltersState() {
+      try {
+        sessionStorage.setItem(FILTER_KEY, JSON.stringify({
+          activeCat, activePerk, dockMode, openOnly,
+          q: $("qInput").value,
+          area: $("areaSel").value,
+          sort: $("sortSel").value
+        }));
+      } catch (_) {}
+    }
+
+    function restoreFiltersState() {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(FILTER_KEY) || "null");
+        if (!raw) return;
+        if (raw.activeCat) activeCat = raw.activeCat;
+        if (raw.activePerk) activePerk = raw.activePerk;
+        if (raw.dockMode) dockMode = raw.dockMode;
+        openOnly = Boolean(raw.openOnly);
+        pendingSavedArea = typeof raw.area === "string" ? raw.area : "all";
+        if (typeof raw.q === "string") $("qInput").value = raw.q;
+        if (typeof raw.sort === "string") $("sortSel").value = raw.sort;
+        $("openToggle").classList.toggle("active", openOnly);
+        $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
+        $("perkBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.perk === activePerk));
+        document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === dockMode));
+      } catch (_) {}
+    }
+
     function updatePerkCounts() {
       const counts = {
         all: allVenues.length,
@@ -799,9 +869,12 @@
 
     function syncAreas() {
       const areas = [...new Set(allVenues.map((v) => v.area).filter(Boolean))];
-      const prev = $("areaSel").value;
+      const prev = $("areaSel").value && $("areaSel").value !== "all" ? $("areaSel").value : pendingSavedArea;
       $("areaSel").innerHTML = `<option value="all">كل المناطق</option>` + areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
-      if (areas.includes(prev)) $("areaSel").value = prev;
+      if (areas.includes(prev)) {
+        $("areaSel").value = prev;
+        pendingSavedArea = prev;
+      }
     }
 
     function renderStrips() {
@@ -864,11 +937,72 @@
       return out;
     }
 
+    function bindInteractiveCards(list) {
+      $("venuesGrid").querySelectorAll(".venue-card").forEach((card) => {
+        const v = list.find((x) => x.id === card.dataset.id);
+        if (!v) return;
+        const cover = card.querySelector(".cover");
+        const img = card.querySelector("img");
+        attachFallback(img, (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0]);
+
+        const moveGlow = (clientX, clientY) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${((clientX - r.left) / Math.max(1, r.width)) * 100}%`);
+          card.style.setProperty("--my", `${((clientY - r.top) / Math.max(1, r.height)) * 100}%`);
+        };
+        card.addEventListener("pointermove", (e) => moveGlow(e.clientX, e.clientY), { passive: true });
+        card.addEventListener("touchmove", (e) => {
+          if (e.touches[0]) moveGlow(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        if (v.images && v.images.length > 1 && cover && img) {
+          let startX = 0, swiped = false;
+          const stepSlide = (dir) => {
+            const cur = (cardSlide.get(v.id) || 0);
+            const next = ((cur + dir) % v.images.length + v.images.length) % v.images.length;
+            cardSlide.set(v.id, next);
+            delete img.dataset.fb;
+            img.src = v.images[next];
+            card.querySelectorAll(".cover-dot").forEach((d, i) => d.classList.toggle("on", i === next));
+          };
+          cover.addEventListener("pointerdown", (e) => { startX = e.clientX; swiped = false; }, { passive: true });
+          cover.addEventListener("pointerup", (e) => {
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 36) {
+              swiped = true;
+              e.stopPropagation();
+              stepSlide(dx < 0 ? 1 : -1);
+            }
+          });
+          cover.addEventListener("click", (e) => {
+            if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
+          }, true);
+        }
+
+        card.querySelectorAll("[data-dot]").forEach((dot) => dot.onclick = (e) => {
+          e.stopPropagation();
+          const di = Number(dot.dataset.dot);
+          cardSlide.set(v.id, di);
+          delete img.dataset.fb;
+          img.src = v.images[di];
+          card.querySelectorAll(".cover-dot").forEach((d, i) => d.classList.toggle("on", i === di));
+        });
+        card.querySelector("[data-fav]").onclick = (e) => {
+          e.stopPropagation();
+          if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
+          else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); }
+          saveFavs(); renderGrid();
+        };
+        card.onclick = () => openStory(v, cardSlide.get(v.id) || 0, card);
+      });
+    }
+
     function renderGrid() {
       const openCount = allVenues.filter((v) => isOpen(v.hours)).length;
       $("liveOpenTxt").textContent = `${openCount} مفتوح`;
       updatePerkCounts();
       syncOffersPortalUI();
+      saveFiltersState();
       const list = getList();
       if (!list.length) {
         $("venuesGrid").innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; color:var(--muted);">لا توجد أماكن مطابقة.</div>`;
@@ -876,9 +1010,11 @@
       }
       $("venuesGrid").innerHTML = list.map((v, iCard) => {
         const idx = (cardSlide.get(v.id) || 0) % v.images.length;
-        const open = isOpen(v.hours), cr = crowdLabel(v.crowd_level), fav = favorites.has(v.id), matchCount = (v.matches || []).length;
+        const st = getOpenStatus(v.hours), cr = crowdLabel(v.crowd_level), fav = favorites.has(v.id), matchCount = (v.matches || []).length;
         const isSponsored = isVenueVipActive(v) || v.featured_tier <= 3 || v.sort_order <= 3;
         const showVipBadge = vipConfig.show_badges && isSponsored;
+        const statusClass = !st.open ? "closed" : (st.closingSoon ? "closing" : "open");
+        const statusText = !st.open ? "مغلق" : (st.closingSoon ? "يغلق قريباً" : "مفتوح");
         return `
           <article class="venue-card" data-id="${esc(v.id)}" style="animation-delay:${Math.min(iCard * 35, 280)}ms">
             <div class="cover">
@@ -903,7 +1039,7 @@
             </div>
             <div class="card-content">
               <div class="mini-status">
-                <span class="chip-st ${open ? "open" : "closed"}"><i></i>${open ? "مفتوح" : "مغلق"}</span>
+                <span class="chip-st ${statusClass}"><i></i>${statusText}</span>
                 <span class="chip-st ${v.crowd_level}">${esc(cr.t)}</span>
                 ${v.hours ? `<span class="chip-st">${esc(v.hours)}</span>` : ""}
               </div>
@@ -914,27 +1050,7 @@
         `;
       }).join("");
 
-      $("venuesGrid").querySelectorAll(".venue-card").forEach((card) => {
-        const v = list.find((x) => x.id === card.dataset.id);
-        if (!v) return;
-        const img = card.querySelector("img");
-        attachFallback(img, (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0]);
-        card.querySelectorAll("[data-dot]").forEach((dot) => dot.onclick = (e) => {
-          e.stopPropagation();
-          const di = Number(dot.dataset.dot);
-          cardSlide.set(v.id, di);
-          delete img.dataset.fb;
-          img.src = v.images[di];
-          card.querySelectorAll(".cover-dot").forEach((d, i) => d.classList.toggle("on", i === di));
-        });
-        card.querySelector("[data-fav]").onclick = (e) => {
-          e.stopPropagation();
-          if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
-          else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); }
-          saveFavs(); renderGrid();
-        };
-        card.onclick = () => openStory(v, cardSlide.get(v.id) || 0, card);
-      });
+      bindInteractiveCards(list);
     }
 
     function updateBarsVisual() {
@@ -1012,15 +1128,37 @@
       });
     }
 
+    function buildPlaceShareUrl(placeId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("place", placeId);
+      return url.toString();
+    }
+
+    function clearPlaceFromUrl() {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("place")) {
+        url.searchParams.delete("place");
+        history.replaceState(null, "", url.toString());
+      }
+    }
+
+    function maybeOpenPlaceFromUrl() {
+      const targetId = new URLSearchParams(window.location.search).get("place");
+      if (!targetId || !allVenues.length || storyVenue) return;
+      const found = allVenues.find((v) => v.id === targetId);
+      if (found) openStory(found, 0, null);
+    }
+
     function openStory(v, start = 0, originEl = null) {
       if (!v) return;
       clearTimeout(storyCloseTimer);
       storyVenue = v; storyPaused = false; storyProgress = 0;
-      const open = isOpen(v.hours), cr = crowdLabel(v.crowd_level);
+      const st = getOpenStatus(v.hours), cr = crowdLabel(v.crowd_level);
+      const statusLabel = !st.open ? "مغلق" : (st.closingSoon ? "يغلق قريباً" : "مفتوح الآن");
       $("storyTitle").innerHTML = `${esc(v.name)} ${v.is_verified ? VERIFIED_SVG : ""}`;
       $("storyTagline").textContent = v.tagline;
       $("storyTagline").style.display = v.tagline ? "block" : "none";
-      $("bannerStatusTitle").textContent = `${open ? "مفتوح الآن" : "مغلق"} • ${cr.t}`;
+      $("bannerStatusTitle").textContent = `${statusLabel} • ${cr.t}`;
       $("bannerStatusSub").textContent = `${v.category} • ${v.area}`;
       $("infoHours").textContent = v.hours || "—";
       $("infoPrice").textContent = v.price_level || "$$";
@@ -1064,21 +1202,39 @@
 
       subscribeReviews(v.id);
       const waClean = String(v.whatsapp_number || "").replace(/[^\d]/g, "");
+      const telClean = String(v.phone || "").replace(/[^\d+]/g, "");
+      const isFav = favorites.has(v.id);
       $("storyCta").innerHTML = `
         <a class="cta-main" href="${esc(v.maps_url)}" target="_blank" rel="noopener">الخريطة</a>
-        ${waClean ? `<a class="cta-wa" href="https://wa.me/${esc(waClean)}" target="_blank" rel="noopener">واتساب</a>` : `<button class="cta-sub" id="ctaFavBtn" type="button">حفظ</button>`}
+        ${telClean ? `<a class="cta-call" href="tel:${esc(telClean)}">اتصال</a>` : ""}
+        ${waClean ? `<a class="cta-wa" href="https://wa.me/${esc(waClean)}" target="_blank" rel="noopener">واتساب</a>` : ""}
+        <button class="cta-sub" id="ctaFavBtn" type="button">${isFav ? "♥ محفوظ" : "♡ حفظ"}</button>
         <button class="cta-sub" id="ctaCloseBtn" type="button">إغلاق</button>
       `;
+      $("ctaFavBtn")?.addEventListener("click", () => {
+        if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
+        else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); }
+        saveFavs();
+        $("ctaFavBtn").textContent = favorites.has(v.id) ? "♥ محفوظ" : "♡ حفظ";
+        renderGrid();
+      });
       $("ctaCloseBtn")?.addEventListener("click", closeStory);
 
       const sheet = document.querySelector(".story-sheet");
-      if (originEl && sheet) {
-        const r = originEl.getBoundingClientRect();
-        const ox = ((r.left + r.width / 2) / Math.max(1, window.innerWidth)) * 100;
-        const oy = ((r.top + r.height / 2) / Math.max(1, window.innerHeight)) * 100;
-        sheet.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
-      } else if (sheet) {
-        sheet.style.transformOrigin = "50% 50%";
+      if (sheet) {
+        sheet.classList.remove("glow-open", "glow-offer", "glow-match");
+        if (v.offer_text || isVenueVipActive(v)) sheet.classList.add("glow-offer");
+        else if (activeMatches.length) sheet.classList.add("glow-match");
+        else if (st.open) sheet.classList.add("glow-open");
+
+        if (originEl) {
+          const r = originEl.getBoundingClientRect();
+          const ox = ((r.left + r.width / 2) / Math.max(1, window.innerWidth)) * 100;
+          const oy = ((r.top + r.height / 2) / Math.max(1, window.innerHeight)) * 100;
+          sheet.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
+        } else {
+          sheet.style.transformOrigin = "50% 50%";
+        }
       }
 
       const modal = $("storyModal");
@@ -1089,6 +1245,7 @@
 
     function closeStory() {
       stopStoryLoop();
+      clearPlaceFromUrl();
       if (unsubReviews) { unsubReviews(); unsubReviews = null; }
       const modal = $("storyModal");
       modal.classList.add("closing");
@@ -1107,12 +1264,41 @@
       renderGrid();
     }
 
+    const storySheetEl = document.querySelector(".story-sheet");
+    if (storySheetEl) {
+      const moveStoryGlow = (clientX, clientY) => {
+        const r = storySheetEl.getBoundingClientRect();
+        storySheetEl.style.setProperty("--sx", `${((clientX - r.left) / Math.max(1, r.width)) * 100}%`);
+        storySheetEl.style.setProperty("--sy", `${((clientY - r.top) / Math.max(1, r.height)) * 100}%`);
+      };
+      storySheetEl.addEventListener("pointermove", (e) => moveStoryGlow(e.clientX, e.clientY), { passive: true });
+      storySheetEl.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) moveStoryGlow(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+    }
+
     $("closeStory").onclick = closeStory;
     $("storyModal").onclick = (e) => { if (e.target === $("storyModal")) closeStory(); };
     $("zoneNext").onclick = () => setStorySlide(storyIdx + 1, true);
     $("zonePrev").onclick = () => setStorySlide(storyIdx - 1, true);
     $("togglePauseBtn").onclick = () => { storyPaused = !storyPaused; startStoryLoop(); };
-    $("shareVenueBtn").onclick = () => { navigator.clipboard?.writeText(location.href).catch(() => {}); showToast("تم نسخ الرابط"); };
+    $("shareVenueBtn").onclick = async () => {
+      if (!storyVenue) return;
+      const shareUrl = buildPlaceShareUrl(storyVenue.id);
+      const shareText = `${storyVenue.name} • ${storyVenue.area || "اللاذقية"} — وين نروح؟`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: storyVenue.name, text: shareText, url: shareUrl });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("تم نسخ رابط المحل المباشر ✓");
+      } catch (_) {
+        showToast(shareUrl);
+      }
+    };
     $("copyAreaBtn").onclick = () => { if (storyVenue) { navigator.clipboard?.writeText(`${storyVenue.name} - ${storyVenue.area}`).catch(() => {}); showToast("تم نسخ العنوان"); } };
     $("storyMedia").addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
     $("storyMedia").addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 40) setStorySlide(storyIdx + (dx < 0 ? 1 : -1), true); }, { passive: true });
@@ -1141,7 +1327,7 @@
     $("sortSel").onchange = renderGrid;
     $("openToggle").onclick = () => { openOnly = !openOnly; $("openToggle").classList.toggle("active", openOnly); renderGrid(); };
     $("brandHome").onclick = () => {
-      activeCat = "all"; dockMode = "all"; openOnly = false; activePerk = "all";
+      activeCat = "all"; dockMode = "all"; openOnly = false; activePerk = "all"; pendingSavedArea = "all";
       $("qInput").value = ""; $("areaSel").value = "all"; $("sortSel").value = "featured";
       $("openToggle").classList.remove("active");
       $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
@@ -1172,11 +1358,12 @@
         });
         if (docs.length) {
           allVenues = docs.map((d) => normalizeVenue(d.id, d.data()));
-          syncAreas(); renderStrips(); renderGrid();
+          syncAreas(); renderStrips(); renderGrid(); maybeOpenPlaceFromUrl();
         }
       });
     }
 
+    restoreFiltersState();
     syncAreas(); renderStrips(); renderGrid(); connectVipConfigFromFirestore(); connectPlacesFromFirestore();
   </script>
 </body>
