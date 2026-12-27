@@ -149,7 +149,6 @@
       border-radius: 999px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; cursor: pointer;
     }
 
-    /* بوابة العروض */
     .offers-portal-banner {
       display: none;
       align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -187,7 +186,15 @@
       touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
     }
     .cover:active { cursor: grabbing; }
-    .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none; }
+    .cover-track {
+      display: flex; width: 100%; height: 100%;
+      transform: translate3d(calc(var(--slide, 0) * 100%), 0, 0);
+      transition: transform .34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .cover-track.dragging { transition: none; }
+    .cover-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+    .cover-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none; }
     .cover::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(to top, rgba(6,11,20,0.92) 0%, rgba(13,22,38,0.18) 50%, rgba(6,11,20,0.22) 100%);
@@ -201,37 +208,23 @@
       text-shadow: 0 1px 2px rgba(0,0,0,0.85);
     }
     .glass-tag.hookah-tag {
-      background: rgba(15, 23, 42, 0.86);
-      border-color: rgba(251, 191, 36, 0.55);
-      color: #fde68a;
+      background: rgba(15, 23, 42, 0.86); border-color: rgba(251, 191, 36, 0.55); color: #fde68a;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-    .glass-tag.sponsor-tag {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: rgba(251, 191, 36, 0.65);
-      color: #fef3c7;
-    }
-    .hookah-svg {
-      width: 14px; height: 14px; display: inline-block; flex-shrink: 0;
-      color: #fbbf24; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
-    }
-    .verified-svg {
-      width: 18px; height: 18px; flex-shrink: 0; display: inline-block;
-      filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.45));
-    }
+    .glass-tag.sponsor-tag { background: rgba(245, 158, 11, 0.22); border-color: rgba(251, 191, 36, 0.65); color: #fef3c7; }
+    .hookah-svg { width: 14px; height: 14px; display: inline-block; flex-shrink: 0; color: #fbbf24; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)); }
+    .verified-svg { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.45)); }
     .heart-btn {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
       background: rgba(6, 11, 20, 0.72); color: #fff; font-size: 0.95rem; cursor: pointer; display: grid; place-items: center;
     }
     .heart-btn.on { color: var(--rose); border-color: rgba(251, 113, 133, 0.6); }
-
     .cover-bottom-info { position: absolute; inset: auto 12px 24px 12px; z-index: 3; display: grid; gap: 3px; }
     .venue-name-row { display: inline-flex; align-items: center; gap: 6px; }
     .cover-bottom-info .venue-name { font-size: 1.12rem; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
     .cover-bottom-info .score-line { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 800; color: #fde68a; }
-
     .cover-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 5px; }
-    .cover-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.42); border: none; cursor: pointer; }
+    .cover-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.42); border: none; cursor: pointer; transition: width .2s ease, background .2s ease; }
     .cover-dot.on { width: 16px; background: var(--sky); }
 
     .card-content { padding: 12px 14px 14px; display: grid; gap: 8px; flex: 1; align-content: space-between; }
@@ -248,7 +241,6 @@
     .chip-st.empty { color: #86efac; border-color: rgba(34,197,94,0.35); }
     .chip-st.medium { color: #bae6fd; border-color: rgba(56,189,248,0.35); }
     .chip-st.crowded { color: #fca5a5; border-color: rgba(239,68,68,0.35); }
-
     .tagline { color: #cbd5e1; font-size: 0.8rem; line-height: 1.48; }
     .perk-offer {
       font-size: 0.76rem; font-weight: 800; color: #fde68a;
@@ -256,7 +248,6 @@
       border: 1px solid rgba(245,158,11,0.30); padding: 8px 11px; border-radius: 12px;
     }
 
-    /* حركة فتح وإغلاق + تنفّس ضوئي دلالي داخل صفحة المحل */
     .story-backdrop {
       position: fixed; inset: 0; z-index: 70;
       display: flex; visibility: hidden; pointer-events: none;
@@ -266,19 +257,13 @@
     }
     .story-backdrop.open { visibility: visible; pointer-events: auto; opacity: 1; }
     .story-sheet {
-      position: relative;
-      width: 100%; max-width: 1080px; height: min(90vh, 760px); overflow: hidden;
-      border-radius: 28px;
-      background: linear-gradient(160deg, #101c30, #060b14);
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 40px 100px rgba(0,0,0,0.85);
+      position: relative; width: 100%; max-width: 1080px; height: min(90vh, 760px); overflow: hidden;
+      border-radius: 28px; background: linear-gradient(160deg, #101c30, #060b14);
+      border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 40px 100px rgba(0,0,0,0.85);
       display: grid; grid-template-columns: 1.05fr 1fr;
       transform: scale(0.84); opacity: 0;
       transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1), opacity .24s ease;
-      will-change: transform, opacity;
-      --glow-rgb: 56, 189, 248;
-      --sx: 50%;
-      --sy: 25%;
+      will-change: transform, opacity; --glow-rgb: 56, 189, 248; --sx: 50%; --sy: 25%;
     }
     .story-sheet.glow-open { --glow-rgb: 34, 197, 94; }
     .story-sheet.glow-offer { --glow-rgb: 245, 158, 11; }
@@ -292,99 +277,63 @@
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
       background: radial-gradient(380px circle at var(--sx) var(--sy), rgba(var(--glow-rgb), 0.11), transparent 65%);
     }
-    @keyframes storyBreathe {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
+    @keyframes storyBreathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
     .story-backdrop.open .story-sheet { transform: scale(1); opacity: 1; }
-    .story-backdrop.closing .story-sheet {
-      transform: scale(0.86); opacity: 0;
-      transition: transform .24s cubic-bezier(0.4, 0, 0.2, 1), opacity .2s ease;
-    }
-
+    .story-backdrop.closing .story-sheet { transform: scale(0.86); opacity: 0; transition: transform .24s cubic-bezier(0.4, 0, 0.2, 1), opacity .2s ease; }
     @media (prefers-reduced-motion: reduce) {
       .story-sheet::before { animation: none; opacity: 0.5; }
       .venue-card::after, .story-sheet::after { display: none; }
+      .cover-track, .story-track { transition: none; }
     }
 
-    .story-media { position: relative; height: 100%; background: #050912; overflow: hidden; touch-action: pan-y; }
-    .story-bars {
-      position: absolute; top: 12px; inset-inline: 14px; z-index: 6;
-      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px;
+    .story-media { position: relative; height: 100%; background: #050912; overflow: hidden; touch-action: pan-y; user-select: none; }
+    .story-track {
+      display: flex; width: 100%; height: 100%;
+      transform: translate3d(calc(var(--slide, 0) * 100%), 0, 0);
+      transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
+    .story-track.dragging { transition: none; }
+    .story-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+    .story-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none; }
+    .story-bars { position: absolute; top: 12px; inset-inline: 14px; z-index: 6; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
     .story-bar { height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden; }
     .story-bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--sky), var(--violet)); }
-
-    .story-top-controls {
-      position: absolute; top: 24px; inset-inline: 14px; z-index: 6;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .story-top-controls { position: absolute; top: 24px; inset-inline: 14px; z-index: 6; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .ctrl-pill {
-      height: 32px; padding: 0 11px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.22); background: rgba(6,11,20,0.75);
-      color: #fff; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+      height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(6,11,20,0.75); color: #fff; font-size: 0.74rem; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
     }
     .ctrl-pill.icon-only { width: 32px; padding: 0; justify-content: center; }
-
-    .story-zones { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; }
-    .story-zone { background: transparent; border: none; cursor: pointer; }
-    .story-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .story-grad {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(to top, rgba(6,11,20,0.95) 0%, rgba(6,11,20,0.35) 45%, rgba(6,11,20,0.25) 100%);
-    }
+    .story-zones { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+    .story-zone { background: transparent; border: none; cursor: pointer; pointer-events: auto; }
+    .story-grad { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(to top, rgba(6,11,20,0.95) 0%, rgba(6,11,20,0.35) 45%, rgba(6,11,20,0.25) 100%); }
     .story-overlay-info { position: absolute; inset: auto 18px 14px 18px; z-index: 5; display: grid; gap: 6px; }
     .story-overlay-info h2 { font-size: 1.42rem; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; }
     .story-overlay-info p { font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
-
     .thumb-strip { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-top: 2px; }
-    .thumb-btn {
-      flex: 0 0 56px; height: 40px; border-radius: 10px; overflow: hidden; padding: 0;
-      border: 1.5px solid rgba(255,255,255,0.2); background: var(--surface-2); cursor: pointer; opacity: 0.65;
-    }
+    .thumb-btn { flex: 0 0 56px; height: 40px; border-radius: 10px; overflow: hidden; padding: 0; border: 1.5px solid rgba(255,255,255,0.2); background: var(--surface-2); cursor: pointer; opacity: 0.65; }
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-btn.on { border-color: var(--sky); opacity: 1; }
 
     .story-panel { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #08101f; }
     .story-scroll { flex: 1; overflow-y: auto; padding: 16px 18px; display: grid; gap: 18px; align-content: start; }
-
-    .info-box {
-      background: rgba(13, 22, 38, 0.88); border: 1px solid var(--line);
-      border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px;
-    }
+    .info-box { background: rgba(13, 22, 38, 0.88); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; }
     .info-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .info-label { font-size: 0.72rem; color: var(--muted); font-weight: 800; }
     .info-value { font-size: 0.92rem; font-weight: 900; color: var(--ink); }
     .info-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-
-    .mini-act {
-      border: 1px solid var(--line); background: rgba(6, 11, 20, 0.8); color: #e2e8f0;
-      border-radius: 10px; padding: 5px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer;
-    }
+    .mini-act { border: 1px solid var(--line); background: rgba(6, 11, 20, 0.8); color: #e2e8f0; border-radius: 10px; padding: 5px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
     .sec-head { font-size: 0.88rem; font-weight: 900; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
     .sec-head span { font-size: 0.72rem; color: var(--muted); }
     .sec-block { display: grid; gap: 8px; }
-
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag-pill {
-      font-size: 0.74rem; font-weight: 800; color: #e2e8f0;
-      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .tag-pill.hookah-pill {
-      background: rgba(15, 23, 42, 0.88); border-color: rgba(251, 191, 36, 0.5); color: #fde68a;
-    }
-    .menu-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: rgba(13, 22, 38, 0.85); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px;
-    }
+    .tag-pill { font-size: 0.74rem; font-weight: 800; color: #e2e8f0; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.24); padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+    .tag-pill.hookah-pill { background: rgba(15, 23, 42, 0.88); border-color: rgba(251, 191, 36, 0.5); color: #fde68a; }
+    .menu-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(13, 22, 38, 0.85); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; }
     .menu-card.popular { border-color: rgba(245, 158, 11, 0.45); }
-    .popular-badge {
-      display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 6px; padding: 2px 8px; border-radius: 999px;
-      font-size: 0.68rem; font-weight: 800; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.34);
-      vertical-align: middle;
-    }
+    .popular-badge { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 6px; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.34); vertical-align: middle; }
     .info-box.zone-status { background: linear-gradient(135deg, rgba(34, 197, 94, 0.11), rgba(13, 22, 38, 0.88)); border-color: rgba(34, 197, 94, 0.28); border-inline-start: 3px solid rgba(34, 197, 94, 0.72); }
     .info-box.zone-hours { background: linear-gradient(145deg, rgba(96, 165, 250, 0.10), rgba(13, 22, 38, 0.88)); border-color: rgba(96, 165, 250, 0.25); border-top: 2px solid rgba(96, 165, 250, 0.58); }
     .info-box.zone-price { background: linear-gradient(145deg, rgba(245, 158, 11, 0.11), rgba(13, 22, 38, 0.88)); border-color: rgba(245, 158, 11, 0.26); border-top: 2px solid rgba(245, 158, 11, 0.62); }
@@ -394,22 +343,10 @@
     .sec-block.reviews-zone { background: linear-gradient(180deg, rgba(167, 139, 250, 0.07), rgba(13, 22, 38, 0.72)); border: 1px solid rgba(167, 139, 250, 0.22); border-top: 3px solid rgba(167, 139, 250, 0.65); border-radius: 18px; padding: 13px 14px; margin-top: 4px; }
     .reviews-zone .menu-card { background: rgba(6, 11, 20, 0.72); border-style: dashed; border-color: rgba(148, 163, 184, 0.24); }
     #storyOfferBox { background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.08)); border: 1px solid rgba(245, 158, 11, 0.45); border-inline-start: 4px solid rgba(245, 158, 11, 0.95); }
+    .price-tag { color: #e0f2fe; font-weight: 900; font-size: 0.78rem; white-space: nowrap; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); padding: 4px 10px; border-radius: 999px; }
 
-    .price-tag {
-      color: #e0f2fe; font-weight: 900; font-size: 0.78rem; white-space: nowrap;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 10px; border-radius: 999px;
-    }
-
-    .cta-dock {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      padding: 12px 16px; border-top: 1px solid var(--line); background: rgba(6, 11, 20, 0.96);
-    }
-    .cta-dock a, .cta-dock button {
-      flex: 1 1 calc(33.333% - 8px); min-width: 84px;
-      text-align: center; text-decoration: none; border-radius: 12px; padding: 9px 8px;
-      font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
+    .cta-dock { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: rgba(6, 11, 20, 0.96); }
+    .cta-dock a, .cta-dock button { flex: 1 1 calc(33.333% - 8px); min-width: 84px; text-align: center; text-decoration: none; border-radius: 12px; padding: 9px 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     .cta-main { background: linear-gradient(135deg, var(--sky), #2563eb); color: #04101f; border: none; }
     .cta-call { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.42); }
     .cta-wa { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.42); }
@@ -424,18 +361,10 @@
       .cta-dock { position: sticky; bottom: 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
     }
 
-    .dock-nav {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 45;
-      display: flex; gap: 4px; padding: 5px; border-radius: 999px;
-      background: rgba(9, 15, 28, 0.94); backdrop-filter: blur(16px); border: 1px solid var(--line);
-    }
+    .dock-nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 45; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(9, 15, 28, 0.94); backdrop-filter: blur(16px); border: 1px solid var(--line); }
     .dock-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 6px 13px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
     .dock-btn.on { background: rgba(56,189,248,0.18); color: #e0f2fe; }
-    .toast {
-      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(14px);
-      background: #0b1322; color: #fff; border: 1px solid var(--sky); border-radius: 999px;
-      padding: 8px 16px; font-size: 0.82rem; font-weight: 800; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90;
-    }
+    .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(14px); background: #0b1322; color: #fff; border: 1px solid var(--sky); border-radius: 999px; padding: 8px 16px; font-size: 0.82rem; font-weight: 800; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -527,7 +456,7 @@
           <button class="story-zone" id="zoneNext" type="button" aria-label="الصورة التالية"></button>
           <button class="story-zone" id="zonePrev" type="button" aria-label="الصورة السابقة"></button>
         </div>
-        <img class="story-img" id="storyImg" alt="" />
+        <div class="story-track" id="storyTrack" style="--slide:0"></div>
         <div class="story-grad"></div>
         <div class="story-overlay-info">
           <h2 id="storyTitle"></h2>
@@ -665,6 +594,7 @@
     let allVenues = [];
     let vipConfig = { enabled: true, show_badges: true, max_featured_slots: 3 };
     const cardSlide = new Map();
+    const cardUnlocked = new Set();
     let activeCat = "all", activePerk = "all", dockMode = "all", openOnly = false;
     let pendingSavedArea = "all";
     let storyVenue = null, storyIdx = 0, storyPaused = false, storyProgress = 0, storyLastTick = 0, storyRaf = null, storyCloseTimer = null;
@@ -686,12 +616,8 @@
     }[lvl] || { t: "متوسط", r: 2 });
 
     function getLatakiaMinutesNow() {
-      const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: TZ_LATAKIA, hour: "2-digit", minute: "2-digit", hour12: false
-      }).formatToParts(new Date());
-      const h = Number(parts.find((p) => p.type === "hour")?.value || 0);
-      const m = Number(parts.find((p) => p.type === "minute")?.value || 0);
-      return h * 60 + m;
+      const parts = new Intl.DateTimeFormat("en-GB", { timeZone: TZ_LATAKIA, hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      return Number(parts.find((p) => p.type === "hour")?.value || 0) * 60 + Number(parts.find((p) => p.type === "minute")?.value || 0);
     }
 
     function getOpenStatus(hoursStr) {
@@ -699,7 +625,6 @@
       if (/24\s*\/\s*7|24 ساعة/i.test(hoursStr)) return { open: true, closingSoon: false };
       const matches = [...hoursStr.matchAll(/(\d{1,2})[:.](\d{2})\s*(ص|م|am|pm)?/gi)];
       if (matches.length < 2) return { open: true, closingSoon: false };
-
       const toMin = (m) => {
         let h = Number(m[1]);
         const min = Number(m[2]);
@@ -708,17 +633,12 @@
         if ((mer === "ص" || mer === "am") && h === 12) h = 0;
         return (h % 24) * 60 + min;
       };
-
       const start = toMin(matches[0]);
       let end = toMin(matches[1]);
       let now = getLatakiaMinutesNow();
-      if (end <= start) {
-        end += 1440;
-        if (now < start) now += 1440;
-      }
+      if (end <= start) { end += 1440; if (now < start) now += 1440; }
       const open = now >= start && now <= end;
-      const closingSoon = open && (end - now) <= 45;
-      return { open, closingSoon };
+      return { open, closingSoon: open && (end - now) <= 45 };
     }
     const isOpen = (hoursStr) => getOpenStatus(hoursStr).open;
 
@@ -736,11 +656,7 @@
       const raw = m?.starts_at || m?.start_at || m?.datetime;
       if (raw) {
         const ms = typeof raw?.toMillis === "function" ? raw.toMillis() : Date.parse(String(raw));
-        if (!Number.isNaN(ms)) {
-          return new Intl.DateTimeFormat("ar-SY", {
-            timeZone: TZ_LATAKIA, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
-          }).format(new Date(ms));
-        }
+        if (!Number.isNaN(ms)) return new Intl.DateTimeFormat("ar-SY", { timeZone: TZ_LATAKIA, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ms));
       }
       return [m?.date, m?.time].filter(Boolean).join(" • ") || "مباشر";
     }
@@ -751,43 +667,50 @@
       const rawImgs = Array.isArray(d.images) && d.images.length ? d.images : (d.image_url ? [d.image_url] : []);
       const imgs = rawImgs.map(normalizeImg).filter(Boolean);
       return {
-        id,
-        name: (d.name || id).trim(),
-        category: cat,
-        area: (d.area || "اللاذقية").trim(),
-        hours: d.hours || "",
-        price_level: d.price_level || "$$",
-        tagline: d.tagline || "",
-        offer_text: d.offer_text || "",
-        features: d.features || "",
-        prices: d.prices || "",
+        id, name: (d.name || id).trim(), category: cat, area: (d.area || "اللاذقية").trim(),
+        hours: d.hours || "", price_level: d.price_level || "$$", tagline: d.tagline || "",
+        offer_text: d.offer_text || "", features: d.features || "", prices: d.prices || "",
         maps_url: d.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name || id} اللاذقية`)}`,
-        whatsapp_number: d.whatsapp_number || "",
-        phone: String(d.phone || d.contact_phone || "").trim(),
-        crowd_level: d.crowd_level || "medium",
-        perks: Array.isArray(d.perks) ? d.perks : [],
+        whatsapp_number: d.whatsapp_number || "", phone: String(d.phone || d.contact_phone || "").trim(),
+        crowd_level: d.crowd_level || "medium", perks: Array.isArray(d.perks) ? d.perks : [],
         has_hookah: Boolean(d.has_hookah || (Array.isArray(d.perks) && d.perks.includes("أراكيل"))),
         shows_matches_badge: Boolean(d.shows_matches),
         matches: Array.isArray(d.broadcast_matches) && d.broadcast_matches.length ? d.broadcast_matches : (Array.isArray(d.matches) ? d.matches : []),
-        menu: Array.isArray(d.menu) ? d.menu : [],
-        images: imgs.length ? imgs : pool,
-        rating: Number(d.rating) || 4.7,
-        is_verified: Boolean(d.is_verified),
-        is_featured: Boolean(d.is_featured),
-        featured_locked: Boolean(d.featured_locked),
-        featured_rank: Number(d.featured_rank) || 999,
-        featured_tier: Number(d.featured_tier) || 999,
-        sort_order: Number(d.sort_order) || 999
+        menu: Array.isArray(d.menu) ? d.menu : [], images: imgs.length ? imgs : pool,
+        rating: Number(d.rating) || 4.7, is_verified: Boolean(d.is_verified), is_featured: Boolean(d.is_featured),
+        featured_locked: Boolean(d.featured_locked), featured_rank: Number(d.featured_rank) || 999,
+        featured_tier: Number(d.featured_tier) || 999, sort_order: Number(d.sort_order) || 999
       };
     }
 
     const attachFallback = (img, fb) => { img.onerror = () => { if (!img.dataset.fb && fb) { img.dataset.fb = "1"; img.src = fb; } }; };
-
     function isVenueVipActive(v) {
       if (!vipConfig.enabled) return false;
       const slots = Math.max(0, Number(vipConfig.max_featured_slots) || 3);
-      if (!slots) return false;
-      return Boolean(v.is_featured || v.featured_locked) && v.featured_rank <= slots;
+      return slots > 0 && Boolean(v.is_featured || v.featured_locked) && v.featured_rank <= slots;
+    }
+
+    // تأجيل تحميل الصور الإضافية لتقليل استهلاك البيانات
+    function hydrateDeferredImages(container, v, targetIdx = 0) {
+      if (!container || !v) return;
+      const fb = (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0];
+      container.querySelectorAll("img[data-src]").forEach((img, i) => {
+        if (i === 0 || i === targetIdx || cardUnlocked.has(v.id)) {
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
+          attachFallback(img, fb);
+        }
+      });
+    }
+    function unlockAllVenueImages(container, v) {
+      if (!container || !v) return;
+      cardUnlocked.add(v.id);
+      const fb = (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0];
+      container.querySelectorAll("img[data-src]").forEach((img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+        attachFallback(img, fb);
+      });
     }
 
     // تفاعل الخلفية مع الماوس واللمس
@@ -802,28 +725,17 @@
     window.addEventListener("pointermove", (e) => setPointer(e.clientX, e.clientY), { passive: true });
     window.addEventListener("touchmove", (e) => { if (e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     (function animBg() {
-      curX += (targetX - curX) * 0.06;
-      curY += (targetY - curY) * 0.06;
+      curX += (targetX - curX) * 0.06; curY += (targetY - curY) * 0.06;
       if (ambient) {
-        ambient.style.setProperty("--px", `${curX.toFixed(1)}px`);
-        ambient.style.setProperty("--py", `${curY.toFixed(1)}px`);
-        ambient.style.setProperty("--tx", `${touchX.toFixed(1)}%`);
-        ambient.style.setProperty("--ty", `${touchY.toFixed(1)}%`);
+        ambient.style.setProperty("--px", `${curX.toFixed(1)}px`); ambient.style.setProperty("--py", `${curY.toFixed(1)}px`);
+        ambient.style.setProperty("--tx", `${touchX.toFixed(1)}%`); ambient.style.setProperty("--ty", `${touchY.toFixed(1)}%`);
       }
       requestAnimationFrame(animBg);
     })();
 
     function saveFiltersState() {
-      try {
-        sessionStorage.setItem(FILTER_KEY, JSON.stringify({
-          activeCat, activePerk, dockMode, openOnly,
-          q: $("qInput").value,
-          area: $("areaSel").value,
-          sort: $("sortSel").value
-        }));
-      } catch (_) {}
+      try { sessionStorage.setItem(FILTER_KEY, JSON.stringify({ activeCat, activePerk, dockMode, openOnly, q: $("qInput").value, area: $("areaSel").value, sort: $("sortSel").value })); } catch (_) {}
     }
-
     function restoreFiltersState() {
       try {
         const raw = JSON.parse(sessionStorage.getItem(FILTER_KEY) || "null");
@@ -841,7 +753,6 @@
         document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === dockMode));
       } catch (_) {}
     }
-
     function updatePerkCounts() {
       const counts = {
         all: allVenues.length,
@@ -852,56 +763,39 @@
         "إطلالة بحر": allVenues.filter((v) => (v.perks || []).includes("إطلالة بحر")).length
       };
       $("perkBar").querySelectorAll(".vibe-chip").forEach((chip) => {
-        const key = chip.dataset.perk;
         const base = chip.dataset.label || chip.textContent.replace(/\s*\(\d+\)$/, "");
         chip.dataset.label = base;
-        chip.innerHTML = `${esc(base)}<span class="chip-count">(${counts[key] ?? 0})</span>`;
+        chip.innerHTML = `${esc(base)}<span class="chip-count">(${counts[chip.dataset.perk] ?? 0})</span>`;
       });
     }
-
     function syncOffersPortalUI() {
       const isOffers = dockMode === "offers";
-      const offerCount = allVenues.filter((v) => v.offer_text).length;
       $("offersPortalBanner").classList.toggle("open", isOffers);
       $("offersPortalBtn").classList.toggle("active", isOffers);
-      $("offersPortalTitle").textContent = `🔥 بوابة العروض النشطة (${offerCount})`;
+      $("offersPortalTitle").textContent = `🔥 بوابة العروض النشطة (${allVenues.filter((v) => v.offer_text).length})`;
     }
-
     function syncAreas() {
       const areas = [...new Set(allVenues.map((v) => v.area).filter(Boolean))];
       const prev = $("areaSel").value && $("areaSel").value !== "all" ? $("areaSel").value : pendingSavedArea;
       $("areaSel").innerHTML = `<option value="all">كل المناطق</option>` + areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
-      if (areas.includes(prev)) {
-        $("areaSel").value = prev;
-        pendingSavedArea = prev;
-      }
+      if (areas.includes(prev)) { $("areaSel").value = prev; pendingSavedArea = prev; }
     }
-
     function renderStrips() {
       const matches = [];
-      allVenues.forEach((v) => (v.matches || []).filter(isMatchActive).forEach((m) => {
-        const sched = formatMatchSchedule(m);
-        matches.push({ id: v.id, txt: `${v.name}: ${m.team_a} × ${m.team_b} (${sched})` });
-      }));
+      allVenues.forEach((v) => (v.matches || []).filter(isMatchActive).forEach((m) => matches.push({ id: v.id, txt: `${v.name}: ${m.team_a} × ${m.team_b} (${formatMatchSchedule(m)})` })));
       if (matches.length) {
         $("matchStrip").style.display = "flex";
         $("matchStripItems").innerHTML = matches.map((x) => `<button class="pill-btn" data-v="${esc(x.id)}">${esc(x.txt)}</button>`).join("");
         $("matchStripItems").querySelectorAll("[data-v]").forEach((b) => b.onclick = () => openStory(allVenues.find((v) => v.id === b.dataset.v), 0, b));
       } else $("matchStrip").style.display = "none";
     }
-
     function getList() {
-      const q = $("qInput").value.trim().toLowerCase();
-      const area = $("areaSel").value;
-      const sort = $("sortSel").value;
-      const priceRank = { "$": 1, "$$": 2, "$$$": 3 };
+      const q = $("qInput").value.trim().toLowerCase(), area = $("areaSel").value, sort = $("sortSel").value, priceRank = { "$": 1, "$$": 2, "$$$": 3 };
       const out = allVenues.filter((v) => {
         if (activePerk !== "all") {
-          const hasPerk = activePerk === "أراكيل"
-            ? (v.has_hookah || (v.perks || []).includes("أراكيل"))
-            : activePerk === "مباريات"
-              ? Boolean((v.matches && v.matches.length) || v.shows_matches_badge || (v.perks || []).includes("مباريات"))
-              : (v.perks || []).includes(activePerk);
+          const hasPerk = activePerk === "أراكيل" ? (v.has_hookah || (v.perks || []).includes("أراكيل"))
+            : activePerk === "مباريات" ? Boolean((v.matches && v.matches.length) || v.shows_matches_badge || (v.perks || []).includes("مباريات"))
+            : (v.perks || []).includes(activePerk);
           if (!hasPerk) return false;
         }
         if (activeCat === "saved" && !favorites.has(v.id)) return false;
@@ -913,8 +807,7 @@
         if (area !== "all" && v.area !== area) return false;
         if (openOnly && !isOpen(v.hours)) return false;
         if (q) {
-          const perksTxt = [...(v.perks || []), v.has_hookah ? "أراكيل" : "", v.matches?.length ? "مباريات" : ""].join(" ");
-          const hay = `${v.name} ${v.area} ${v.tagline} ${v.offer_text} ${v.features} ${v.prices} ${perksTxt}`.toLowerCase();
+          const hay = `${v.name} ${v.area} ${v.tagline} ${v.offer_text} ${v.features} ${v.prices} ${[...(v.perks || []), v.has_hookah ? "أراكيل" : "", v.matches?.length ? "مباريات" : ""].join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -922,18 +815,7 @@
       if (sort === "quiet") out.sort((a, b) => crowdLabel(a.crowd_level).r - crowdLabel(b.crowd_level).r || a.sort_order - b.sort_order);
       else if (sort === "rating") out.sort((a, b) => b.rating - a.rating || a.sort_order - b.sort_order);
       else if (sort === "price") out.sort((a, b) => (priceRank[a.price_level] || 2) - (priceRank[b.price_level] || 2) || a.sort_order - b.sort_order);
-      else out.sort((a, b) => {
-        const aVip = isVenueVipActive(a) ? 0 : 1;
-        const bVip = isVenueVipActive(b) ? 0 : 1;
-        return (
-          aVip - bVip ||
-          a.featured_rank - b.featured_rank ||
-          a.featured_tier - b.featured_tier ||
-          a.sort_order - b.sort_order ||
-          Number(b.is_verified) - Number(a.is_verified) ||
-          b.rating - a.rating
-        );
-      });
+      else out.sort((a, b) => (isVenueVipActive(a) ? 0 : 1) - (isVenueVipActive(b) ? 0 : 1) || a.featured_rank - b.featured_rank || a.featured_tier - b.featured_tier || a.sort_order - b.sort_order || Number(b.is_verified) - Number(a.is_verified) || b.rating - a.rating);
       return out;
     }
 
@@ -942,8 +824,9 @@
         const v = list.find((x) => x.id === card.dataset.id);
         if (!v) return;
         const cover = card.querySelector(".cover");
-        const img = card.querySelector("img");
-        attachFallback(img, (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0]);
+        const track = cover?.querySelector(".cover-track");
+        const firstImg = cover?.querySelector("img");
+        if (firstImg) attachFallback(firstImg, (PHOTO_POOLS[v.category] || PHOTO_POOLS["مطعم"])[0]);
 
         const moveGlow = (clientX, clientY) => {
           const r = card.getBoundingClientRect();
@@ -951,42 +834,58 @@
           card.style.setProperty("--my", `${((clientY - r.top) / Math.max(1, r.height)) * 100}%`);
         };
         card.addEventListener("pointermove", (e) => moveGlow(e.clientX, e.clientY), { passive: true });
-        card.addEventListener("touchmove", (e) => {
-          if (e.touches[0]) moveGlow(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
+        card.addEventListener("touchmove", (e) => { if (e.touches[0]) moveGlow(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
-        if (v.images && v.images.length > 1 && cover && img) {
-          let startX = 0, swiped = false;
-          const stepSlide = (dir) => {
-            const cur = (cardSlide.get(v.id) || 0);
-            const next = ((cur + dir) % v.images.length + v.images.length) % v.images.length;
-            cardSlide.set(v.id, next);
-            delete img.dataset.fb;
-            img.src = v.images[next];
-            card.querySelectorAll(".cover-dot").forEach((d, i) => d.classList.toggle("on", i === next));
+        if (v.images && v.images.length > 1 && cover && track) {
+          const total = v.images.length;
+          let startX = 0, deltaX = 0, activePointer = null, moved = false, locked = false;
+
+          const applyCardSlide = (nextIdx, animate = true) => {
+            const wrapped = ((nextIdx % total) + total) % total;
+            cardSlide.set(v.id, wrapped);
+            hydrateDeferredImages(track, v, wrapped);
+            track.classList.toggle("dragging", !animate);
+            track.style.setProperty("--slide", String(wrapped));
+            track.style.transform = "";
+            card.querySelectorAll(".cover-dot").forEach((d, i) => d.classList.toggle("on", i === wrapped));
           };
-          cover.addEventListener("pointerdown", (e) => { startX = e.clientX; swiped = false; }, { passive: true });
-          cover.addEventListener("pointerup", (e) => {
-            const dx = e.clientX - startX;
-            if (Math.abs(dx) > 36) {
-              swiped = true;
-              e.stopPropagation();
-              stepSlide(dx < 0 ? 1 : -1);
-            }
+
+          cover.addEventListener("pointerdown", (e) => {
+            if (e.target.closest("[data-dot], [data-fav]")) return;
+            activePointer = e.pointerId; startX = e.clientX; deltaX = 0; moved = false; locked = false;
+            unlockAllVenueImages(track, v);
+            cover.setPointerCapture?.(activePointer);
           });
-          cover.addEventListener("click", (e) => {
-            if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
-          }, true);
+          cover.addEventListener("pointermove", (e) => {
+            if (e.pointerId !== activePointer) return;
+            deltaX = e.clientX - startX;
+            if (!locked && Math.abs(deltaX) > 10) locked = true;
+            if (!locked) return;
+            moved = true;
+            track.classList.add("dragging");
+            const cur = cardSlide.get(v.id) || 0;
+            const pctShift = (deltaX / Math.max(1, cover.clientWidth)) * 100;
+            track.style.transform = `translate3d(calc(${cur * 100}% + ${pctShift.toFixed(2)}%), 0, 0)`;
+          }, { passive: true });
+          const finishSwipe = (e) => {
+            if (e.pointerId !== activePointer) return;
+            const cur = cardSlide.get(v.id) || 0;
+            const threshold = Math.min(70, cover.clientWidth * 0.22);
+            applyCardSlide(moved && Math.abs(deltaX) > threshold ? cur + (deltaX < 0 ? 1 : -1) : cur, true);
+            activePointer = null;
+            if (moved) setTimeout(() => { moved = false; }, 0);
+          };
+          cover.addEventListener("pointerup", finishSwipe);
+          cover.addEventListener("pointercancel", finishSwipe);
+          cover.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+          card.querySelectorAll("[data-dot]").forEach((dot) => dot.onclick = (e) => {
+            e.stopPropagation();
+            unlockAllVenueImages(track, v);
+            applyCardSlide(Number(dot.dataset.dot), true);
+          });
         }
 
-        card.querySelectorAll("[data-dot]").forEach((dot) => dot.onclick = (e) => {
-          e.stopPropagation();
-          const di = Number(dot.dataset.dot);
-          cardSlide.set(v.id, di);
-          delete img.dataset.fb;
-          img.src = v.images[di];
-          card.querySelectorAll(".cover-dot").forEach((d, i) => d.classList.toggle("on", i === di));
-        });
         card.querySelector("[data-fav]").onclick = (e) => {
           e.stopPropagation();
           if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
@@ -1000,9 +899,7 @@
     function renderGrid() {
       const openCount = allVenues.filter((v) => isOpen(v.hours)).length;
       $("liveOpenTxt").textContent = `${openCount} مفتوح`;
-      updatePerkCounts();
-      syncOffersPortalUI();
-      saveFiltersState();
+      updatePerkCounts(); syncOffersPortalUI(); saveFiltersState();
       const list = getList();
       if (!list.length) {
         $("venuesGrid").innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; color:var(--muted);">لا توجد أماكن مطابقة.</div>`;
@@ -1015,10 +912,16 @@
         const showVipBadge = vipConfig.show_badges && isSponsored;
         const statusClass = !st.open ? "closed" : (st.closingSoon ? "closing" : "open");
         const statusText = !st.open ? "مغلق" : (st.closingSoon ? "يغلق قريباً" : "مفتوح");
+        const unlocked = cardUnlocked.has(v.id);
         return `
           <article class="venue-card" data-id="${esc(v.id)}" style="animation-delay:${Math.min(iCard * 35, 280)}ms">
             <div class="cover">
-              <img src="${esc(v.images[idx])}" alt="${esc(v.name)}" loading="lazy" />
+              <div class="cover-track" style="--slide:${idx}">
+                ${v.images.map((src, i) => {
+                  const immediate = i === 0 || i === idx || unlocked;
+                  return `<div class="cover-slide"><img ${immediate ? `src="${esc(src)}"` : `data-src="${esc(src)}"`} alt="${esc(v.name)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" /></div>`;
+                }).join("")}
+              </div>
               <div class="cover-top">
                 <div style="display:flex; gap:5px; flex-wrap:wrap;">
                   <span class="glass-tag">${esc(v.category)} • ${esc(v.area)}</span>
@@ -1049,7 +952,6 @@
           </article>
         `;
       }).join("");
-
       bindInteractiveCards(list);
     }
 
@@ -1066,24 +968,24 @@
       storyLastTick = performance.now();
       const tick = (now) => {
         if (!storyVenue || storyPaused) return;
-        storyProgress += (now - storyLastTick) / 5000;
-        storyLastTick = now;
+        storyProgress += (now - storyLastTick) / 5000; storyLastTick = now;
         if (storyProgress >= 1) return setStorySlide(storyIdx + 1, false);
-        updateBarsVisual();
-        storyRaf = requestAnimationFrame(tick);
+        updateBarsVisual(); storyRaf = requestAnimationFrame(tick);
       };
       storyRaf = requestAnimationFrame(tick);
     }
-    function setStorySlide(idx, resetPause = false) {
+    function setStorySlide(idx, resetPause = false, animate = true) {
       if (!storyVenue) return;
       const imgs = storyVenue.images;
       storyIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
-      storyProgress = 0;
-      cardSlide.set(storyVenue.id, storyIdx);
-      const img = $("storyImg");
-      delete img.dataset.fb;
-      img.src = imgs[storyIdx];
-      attachFallback(img, (PHOTO_POOLS[storyVenue.category] || PHOTO_POOLS["مطعم"])[0]);
+      storyProgress = 0; cardSlide.set(storyVenue.id, storyIdx);
+      const track = $("storyTrack");
+      if (track) {
+        hydrateDeferredImages(track, storyVenue, storyIdx);
+        track.classList.toggle("dragging", !animate);
+        track.style.setProperty("--slide", String(storyIdx));
+        track.style.transform = "";
+      }
       $("storyThumbs").querySelectorAll(".thumb-btn").forEach((btn, i) => btn.classList.toggle("on", i === storyIdx));
       updateBarsVisual();
       if (resetPause) storyPaused = false;
@@ -1093,55 +995,31 @@
     function subscribeReviews(venueId) {
       if (unsubReviews) { unsubReviews(); unsubReviews = null; }
       unsubReviews = onSnapshot(query(collection(db, "places", venueId, "reviews"), orderBy("created_at", "desc"), limit(15)), (snap) => {
-        const rows = snap.docs
-          .map((d) => d.data())
-          .filter((r) => !r?.deleted && !r?.is_deleted && (r?.comment || r?.author || "").trim())
-          .slice(0, 8);
+        const rows = snap.docs.map((d) => d.data()).filter((r) => !r?.deleted && !r?.is_deleted && (r?.comment || r?.author || "").trim()).slice(0, 8);
         $("secReviews").innerHTML = `
           <div style="display:grid; gap:8px;">
             ${rows.map((r) => `<div class="menu-card"><div><strong>${esc(r.author || "زائر")} • ${"★".repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}</strong><div class="info-label">${esc(r.comment || "")}</div></div></div>`).join("")}
             <form id="storyRevForm" style="display:grid; gap:7px;">
               <div class="info-grid-2">
                 <input id="srAuthor" placeholder="اسمك (اختياري)" />
-                <select id="srRating">
-                  <option value="5">★★★★★ (5)</option>
-                  <option value="4">★★★★☆ (4)</option>
-                  <option value="3">★★★☆☆ (3)</option>
-                  <option value="2">★★☆☆☆ (2)</option>
-                  <option value="1">★☆☆☆☆ (1)</option>
-                </select>
+                <select id="srRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
               </div>
               <textarea id="srComment" rows="2" placeholder="اكتب رأيك..." required></textarea>
               <button class="btn primary" type="submit">نشر التقييم</button>
             </form>
-          </div>
-        `;
+          </div>`;
         $("storyRevForm")?.addEventListener("submit", async (e) => {
           e.preventDefault();
           const comment = $("srComment").value.trim();
           if (!comment) return;
-          const rating = Math.min(5, Math.max(1, Number($("srRating").value) || 5));
-          await addDoc(collection(db, "places", venueId, "reviews"), { author: $("srAuthor").value.trim() || "زائر", rating, comment, created_at: serverTimestamp() });
-          $("srComment").value = "";
-          showToast("تم نشر تقييمك");
+          await addDoc(collection(db, "places", venueId, "reviews"), { author: $("srAuthor").value.trim() || "زائر", rating: Math.min(5, Math.max(1, Number($("srRating").value) || 5)), comment, created_at: serverTimestamp() });
+          $("srComment").value = ""; showToast("تم نشر تقييمك");
         });
       });
     }
 
-    function buildPlaceShareUrl(placeId) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("place", placeId);
-      return url.toString();
-    }
-
-    function clearPlaceFromUrl() {
-      const url = new URL(window.location.href);
-      if (url.searchParams.has("place")) {
-        url.searchParams.delete("place");
-        history.replaceState(null, "", url.toString());
-      }
-    }
-
+    const buildPlaceShareUrl = (placeId) => { const url = new URL(window.location.href); url.searchParams.set("place", placeId); return url.toString(); };
+    const clearPlaceFromUrl = () => { const url = new URL(window.location.href); if (url.searchParams.has("place")) { url.searchParams.delete("place"); history.replaceState(null, "", url.toString()); } };
     function maybeOpenPlaceFromUrl() {
       const targetId = new URLSearchParams(window.location.search).get("place");
       if (!targetId || !allVenues.length || storyVenue) return;
@@ -1154,11 +1032,10 @@
       clearTimeout(storyCloseTimer);
       storyVenue = v; storyPaused = false; storyProgress = 0;
       const st = getOpenStatus(v.hours), cr = crowdLabel(v.crowd_level);
-      const statusLabel = !st.open ? "مغلق" : (st.closingSoon ? "يغلق قريباً" : "مفتوح الآن");
       $("storyTitle").innerHTML = `${esc(v.name)} ${v.is_verified ? VERIFIED_SVG : ""}`;
       $("storyTagline").textContent = v.tagline;
       $("storyTagline").style.display = v.tagline ? "block" : "none";
-      $("bannerStatusTitle").textContent = `${statusLabel} • ${cr.t}`;
+      $("bannerStatusTitle").textContent = `${!st.open ? "مغلق" : (st.closingSoon ? "يغلق قريباً" : "مفتوح الآن")} • ${cr.t}`;
       $("bannerStatusSub").textContent = `${v.category} • ${v.area}`;
       $("infoHours").textContent = v.hours || "—";
       $("infoPrice").textContent = v.price_level || "$$";
@@ -1171,32 +1048,27 @@
       $("storyOfferBox").textContent = `✦ عرض اليوم: ${v.offer_text || ""}`;
 
       $("storyBars").innerHTML = v.images.map(() => `<div class="story-bar"><i></i></div>`).join("");
-      $("storyThumbs").innerHTML = v.images.map((src, i) => `<button class="thumb-btn ${i === start ? "on" : ""}" data-thumb="${i}" type="button"><img src="${esc(src)}" alt="" /></button>`).join("");
-      $("storyThumbs").querySelectorAll("[data-thumb]").forEach((btn) => btn.onclick = () => setStorySlide(Number(btn.dataset.thumb), true));
+      const track = $("storyTrack");
+      if (track) {
+        track.innerHTML = v.images.map((src, i) => `<div class="story-slide"><img ${i === 0 || i === start ? `src="${esc(src)}"` : `data-src="${esc(src)}"`} alt="${esc(v.name)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" /></div>`).join("");
+        hydrateDeferredImages(track, v, start);
+      }
+      $("storyThumbs").innerHTML = v.images.map((src, i) => `<button class="thumb-btn ${i === start ? "on" : ""}" data-thumb="${i}" type="button"><img src="${esc(src)}" alt="" loading="lazy" /></button>`).join("");
+      $("storyThumbs").querySelectorAll("[data-thumb]").forEach((btn) => btn.onclick = () => {
+        unlockAllVenueImages(track, v);
+        setStorySlide(Number(btn.dataset.thumb), true, true);
+      });
 
       const activeMatches = (v.matches || []).filter(isMatchActive);
       $("secMatchesWrap").style.display = activeMatches.length ? "grid" : "none";
       $("secMatches").innerHTML = activeMatches.map((m) => `<div class="menu-card"><div><strong>${esc(m.team_a)} × ${esc(m.team_b)}</strong><div class="info-label">${esc(m.league || "")} ${m.note ? "• " + esc(m.note) : ""}</div></div><span class="price-tag">${esc(formatMatchSchedule(m))}</span></div>`).join("");
 
       const menuList = Array.isArray(v.menu) ? v.menu : [];
-      const hasExplicitPopular = menuList.some(
-        (m) => Boolean(m?.popular || m?.is_popular || m?.top_pick || m?.best_seller)
-      );
+      const hasExplicitPopular = menuList.some((m) => Boolean(m?.popular || m?.is_popular || m?.top_pick || m?.best_seller));
       $("secMenu").innerHTML = menuList.length
         ? menuList.map((m, i) => {
-            const isPop = hasExplicitPopular
-              ? Boolean(m?.popular || m?.is_popular || m?.top_pick || m?.best_seller)
-              : i === 0;
-            return `
-              <div class="menu-card ${isPop ? "popular" : ""}">
-                <div>
-                  <strong>${esc(m.item || "")}</strong>
-                  ${isPop ? `<span class="popular-badge">✦ الأكثر طلباً</span>` : ""}
-                  <div class="info-label">${esc(m.note || "")}</div>
-                </div>
-                <span class="price-tag">${esc(m.price || "")}</span>
-              </div>
-            `;
+            const isPop = hasExplicitPopular ? Boolean(m?.popular || m?.is_popular || m?.top_pick || m?.best_seller) : i === 0;
+            return `<div class="menu-card ${isPop ? "popular" : ""}"><div><strong>${esc(m.item || "")}</strong>${isPop ? `<span class="popular-badge">✦ الأكثر طلباً</span>` : ""}<div class="info-label">${esc(m.note || "")}</div></div><span class="price-tag">${esc(m.price || "")}</span></div>`;
           }).join("")
         : `<div class="info-box"><div class="info-label">لم يضف المالك أصنافاً بعد.</div></div>`;
 
@@ -1209,8 +1081,7 @@
         ${telClean ? `<a class="cta-call" href="tel:${esc(telClean)}">اتصال</a>` : ""}
         ${waClean ? `<a class="cta-wa" href="https://wa.me/${esc(waClean)}" target="_blank" rel="noopener">واتساب</a>` : ""}
         <button class="cta-sub" id="ctaFavBtn" type="button">${isFav ? "♥ محفوظ" : "♡ حفظ"}</button>
-        <button class="cta-sub" id="ctaCloseBtn" type="button">إغلاق</button>
-      `;
+        <button class="cta-sub" id="ctaCloseBtn" type="button">إغلاق</button>`;
       $("ctaFavBtn")?.addEventListener("click", () => {
         if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
         else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); }
@@ -1226,34 +1097,24 @@
         if (v.offer_text || isVenueVipActive(v)) sheet.classList.add("glow-offer");
         else if (activeMatches.length) sheet.classList.add("glow-match");
         else if (st.open) sheet.classList.add("glow-open");
-
         if (originEl) {
           const r = originEl.getBoundingClientRect();
-          const ox = ((r.left + r.width / 2) / Math.max(1, window.innerWidth)) * 100;
-          const oy = ((r.top + r.height / 2) / Math.max(1, window.innerHeight)) * 100;
-          sheet.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
-        } else {
-          sheet.style.transformOrigin = "50% 50%";
-        }
+          sheet.style.transformOrigin = `${(((r.left + r.width / 2) / Math.max(1, window.innerWidth)) * 100).toFixed(1)}% ${(((r.top + r.height / 2) / Math.max(1, window.innerHeight)) * 100).toFixed(1)}%`;
+        } else sheet.style.transformOrigin = "50% 50%";
       }
 
       const modal = $("storyModal");
       modal.classList.remove("closing");
       requestAnimationFrame(() => modal.classList.add("open"));
-      setStorySlide(start, false);
+      setStorySlide(start, false, false);
     }
 
     function closeStory() {
-      stopStoryLoop();
-      clearPlaceFromUrl();
+      stopStoryLoop(); clearPlaceFromUrl();
       if (unsubReviews) { unsubReviews(); unsubReviews = null; }
       const modal = $("storyModal");
-      modal.classList.add("closing");
-      modal.classList.remove("open");
-      storyCloseTimer = setTimeout(() => {
-        modal.classList.remove("closing");
-        storyVenue = null;
-      }, 250);
+      modal.classList.add("closing"); modal.classList.remove("open");
+      storyCloseTimer = setTimeout(() => { modal.classList.remove("closing"); storyVenue = null; }, 250);
     }
 
     function setDockMode(mode) {
@@ -1272,64 +1133,73 @@
         storySheetEl.style.setProperty("--sy", `${((clientY - r.top) / Math.max(1, r.height)) * 100}%`);
       };
       storySheetEl.addEventListener("pointermove", (e) => moveStoryGlow(e.clientX, e.clientY), { passive: true });
-      storySheetEl.addEventListener("touchmove", (e) => {
-        if (e.touches[0]) moveStoryGlow(e.touches[0].clientX, e.touches[0].clientY);
+      storySheetEl.addEventListener("touchmove", (e) => { if (e.touches[0]) moveStoryGlow(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    }
+
+    // سحب أفقي سلس داخل معرض نافذة المحل مع تحميل مؤجل للصور الإضافية
+    const storyMediaEl = $("storyMedia");
+    const storyTrackEl = $("storyTrack");
+    if (storyMediaEl && storyTrackEl) {
+      let sStartX = 0, sDeltaX = 0, sPointer = null, sMoved = false, sLocked = false;
+      storyMediaEl.addEventListener("pointerdown", (e) => {
+        if (!storyVenue || storyVenue.images.length <= 1 || e.target.closest(".ctrl-pill, .thumb-btn")) return;
+        sPointer = e.pointerId; sStartX = e.clientX; sDeltaX = 0; sMoved = false; sLocked = false;
+        unlockAllVenueImages(storyTrackEl, storyVenue);
+        storyMediaEl.setPointerCapture?.(sPointer);
+      });
+      storyMediaEl.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== sPointer) return;
+        sDeltaX = e.clientX - sStartX;
+        if (!sLocked && Math.abs(sDeltaX) > 10) sLocked = true;
+        if (!sLocked) return;
+        sMoved = true; storyPaused = true; stopStoryLoop();
+        storyTrackEl.classList.add("dragging");
+        const pctShift = (sDeltaX / Math.max(1, storyMediaEl.clientWidth)) * 100;
+        storyTrackEl.style.transform = `translate3d(calc(${storyIdx * 100}% + ${pctShift.toFixed(2)}%), 0, 0)`;
       }, { passive: true });
+      const finishStorySwipe = (e) => {
+        if (e.pointerId !== sPointer) return;
+        const threshold = Math.min(80, storyMediaEl.clientWidth * 0.22);
+        if (sMoved && Math.abs(sDeltaX) > threshold) setStorySlide(storyIdx + (sDeltaX < 0 ? 1 : -1), true, true);
+        else setStorySlide(storyIdx, false, true);
+        sPointer = null;
+        if (sMoved) setTimeout(() => { sMoved = false; }, 0);
+      };
+      storyMediaEl.addEventListener("pointerup", finishStorySwipe);
+      storyMediaEl.addEventListener("pointercancel", finishStorySwipe);
+      storyMediaEl.addEventListener("click", (e) => { if (sMoved) { e.stopPropagation(); e.preventDefault(); sMoved = false; } }, true);
     }
 
     $("closeStory").onclick = closeStory;
     $("storyModal").onclick = (e) => { if (e.target === $("storyModal")) closeStory(); };
-    $("zoneNext").onclick = () => setStorySlide(storyIdx + 1, true);
-    $("zonePrev").onclick = () => setStorySlide(storyIdx - 1, true);
+    $("zoneNext").onclick = () => { if (storyVenue) unlockAllVenueImages(storyTrackEl, storyVenue); setStorySlide(storyIdx + 1, true, true); };
+    $("zonePrev").onclick = () => { if (storyVenue) unlockAllVenueImages(storyTrackEl, storyVenue); setStorySlide(storyIdx - 1, true, true); };
     $("togglePauseBtn").onclick = () => { storyPaused = !storyPaused; startStoryLoop(); };
     $("shareVenueBtn").onclick = async () => {
       if (!storyVenue) return;
       const shareUrl = buildPlaceShareUrl(storyVenue.id);
-      const shareText = `${storyVenue.name} • ${storyVenue.area || "اللاذقية"} — وين نروح؟`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: storyVenue.name, text: shareText, url: shareUrl });
-          return;
-        } catch (_) {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast("تم نسخ رابط المحل المباشر ✓");
-      } catch (_) {
-        showToast(shareUrl);
-      }
+      if (navigator.share) { try { await navigator.share({ title: storyVenue.name, text: `${storyVenue.name} • ${storyVenue.area || "اللاذقية"} — وين نروح؟`, url: shareUrl }); return; } catch (_) {} }
+      try { await navigator.clipboard.writeText(shareUrl); showToast("تم نسخ رابط المحل المباشر ✓"); } catch (_) { showToast(shareUrl); }
     };
     $("copyAreaBtn").onclick = () => { if (storyVenue) { navigator.clipboard?.writeText(`${storyVenue.name} - ${storyVenue.area}`).catch(() => {}); showToast("تم نسخ العنوان"); } };
-    $("storyMedia").addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    $("storyMedia").addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 40) setStorySlide(storyIdx + (dx < 0 ? 1 : -1), true); }, { passive: true });
 
     $("offersPortalBtn").onclick = () => setDockMode(dockMode === "offers" ? "all" : "offers");
     $("exitOffersBtn").onclick = () => setDockMode("all");
-
     $("vibeBar").querySelectorAll(".vibe-chip").forEach((chip) => chip.onclick = () => {
       $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      activeCat = chip.dataset.cat;
+      chip.classList.add("active"); activeCat = chip.dataset.cat;
       setDockMode(activeCat === "saved" ? "saved" : (dockMode === "saved" ? "all" : dockMode));
     });
-
     $("perkBar").querySelectorAll(".vibe-chip").forEach((chip) => chip.onclick = () => {
       $("perkBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      activePerk = chip.dataset.perk;
-      renderGrid();
+      chip.classList.add("active"); activePerk = chip.dataset.perk; renderGrid();
     });
-
     document.querySelectorAll(".dock-btn").forEach((btn) => btn.onclick = () => setDockMode(btn.dataset.dock));
-
-    $("qInput").oninput = renderGrid;
-    $("areaSel").onchange = renderGrid;
-    $("sortSel").onchange = renderGrid;
+    $("qInput").oninput = renderGrid; $("areaSel").onchange = renderGrid; $("sortSel").onchange = renderGrid;
     $("openToggle").onclick = () => { openOnly = !openOnly; $("openToggle").classList.toggle("active", openOnly); renderGrid(); };
     $("brandHome").onclick = () => {
       activeCat = "all"; dockMode = "all"; openOnly = false; activePerk = "all"; pendingSavedArea = "all";
-      $("qInput").value = ""; $("areaSel").value = "all"; $("sortSel").value = "featured";
-      $("openToggle").classList.remove("active");
+      $("qInput").value = ""; $("areaSel").value = "all"; $("sortSel").value = "featured"; $("openToggle").classList.remove("active");
       $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
       $("perkBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.perk === "all"));
       document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === "all"));
@@ -1341,11 +1211,7 @@
       onSnapshot(doc(db, "settings", "vip_config"), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data() || {};
-        vipConfig = {
-          enabled: d.enabled !== false,
-          show_badges: d.show_badges !== false,
-          max_featured_slots: Number.isFinite(Number(d.max_featured_slots)) ? Number(d.max_featured_slots) : 3
-        };
+        vipConfig = { enabled: d.enabled !== false, show_badges: d.show_badges !== false, max_featured_slots: Number.isFinite(Number(d.max_featured_slots)) ? Number(d.max_featured_slots) : 3 };
         renderGrid();
       }, () => {});
     }
@@ -1363,8 +1229,7 @@
       });
     }
 
-    restoreFiltersState();
-    syncAreas(); renderStrips(); renderGrid(); connectVipConfigFromFirestore(); connectPlacesFromFirestore();
+    restoreFiltersState(); syncAreas(); renderStrips(); renderGrid(); connectVipConfigFromFirestore(); connectPlacesFromFirestore();
   </script>
 </body>
 </html>
