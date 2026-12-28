@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#060b14" />
+  <link rel="icon" href="data:," />
   <title>وين نروح؟ | تجربة اللاذقية التفاعلية</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -21,7 +22,8 @@
       --violet: #a78bfa;
       --verified: #1d9bf0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; min-width: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       background:
         radial-gradient(900px 460px at 88% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
@@ -29,10 +31,10 @@
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 112px;
+      padding-bottom: 104px;
       position: relative;
     }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 14px; }
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 14px; }
 
     .ambient-bg {
       position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
@@ -59,27 +61,27 @@
     @media (prefers-reduced-motion: reduce) { .orb, .pulse-dot { animation: none; } }
 
     header {
-      position: sticky; top: 0; z-index: 35;
+      position: sticky; top: 0; z-index: 35; width: 100%;
       backdrop-filter: blur(18px);
       background: rgba(6, 11, 20, 0.88);
       border-bottom: 1px solid var(--line);
-      padding: 9px 0;
+      padding: 10px 0;
     }
     .head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
-    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
       background: conic-gradient(from 140deg, var(--sky), var(--violet), var(--amber), var(--sky));
-      color: #050a14; font-weight: 900; font-size: 1rem;
+      color: #050a14; font-weight: 900; font-size: 1.05rem;
       box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
     }
-    .brand h1 { font-size: 1.04rem; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+    .brand h1 { font-size: 1.06rem; font-weight: 900; line-height: 1.15; white-space: nowrap; }
     .brand p { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
     .head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
     .live-pill {
       display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px;
       background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac; font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+      color: #86efac; font-size: 0.71rem; font-weight: 800; white-space: nowrap;
     }
     .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); animation: pulse 2.4s ease-in-out infinite; }
     @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
@@ -96,7 +98,7 @@
     }
     .btn.primary.pick-hero {
       background: linear-gradient(135deg, #fbbf24, #f59e0b 45%, #38bdf8);
-      color: #04101f; border: none; padding: 7px 12px; font-size: 0.78rem;
+      color: #04101f; border: none; padding: 7px 13px; font-size: 0.8rem;
       box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32);
     }
     .btn.active { border-color: var(--sky); background: rgba(56, 189, 248, 0.16); color: #bae6fd; }
@@ -104,9 +106,8 @@
 
     @media (max-width: 640px) {
       .brand p { display: none; }
-      .brand h1 { font-size: 0.94rem; }
-      #offersPortalBtn { padding: 5px 8px; font-size: 0.72rem; }
-      .btn.primary.pick-hero { padding: 6px 10px; font-size: 0.74rem; }
+      .brand h1 { font-size: 0.96rem; }
+      .btn { padding: 6px 9px; font-size: 0.73rem; }
       .live-pill { padding: 4px 7px; font-size: 0.68rem; }
     }
     @media (max-width: 420px) {
@@ -114,56 +115,67 @@
       .brand h1 .city-txt { display: none; }
     }
 
+    /* بوابة البحث والفلاتر بأسلوب دوبيزل */
+    .filter-gate {
+      margin: 14px 0 12px;
+      display: grid; gap: 10px;
+      background: rgba(13, 22, 38, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 18px; padding: 11px;
+    }
+    .gate-top {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
+    }
+    .filter-trigger {
+      position: relative; height: 40px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      font-size: 0.8rem; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .filter-trigger:hover { border-color: var(--sky); }
+    .filter-trigger.has-filters { border-color: var(--sky); background: rgba(56, 189, 248, 0.16); color: #e0f2fe; }
+    .filter-badge {
+      min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+      background: var(--sky); color: #04101f; font-size: 0.7rem; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
+    }
+    .filter-badge.show { display: inline-flex; }
+
     .vibe-bar {
       position: relative;
-      margin: 10px 0 8px; display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none;
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
       -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
       mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
     }
     .vibe-bar::-webkit-scrollbar { display: none; }
     .vibe-chip {
-      border: 1px solid var(--line); background: rgba(13, 22, 38, 0.85); color: #e2e8f0;
-      border-radius: 999px; padding: 6px 13px; font-size: 0.77rem; font-weight: 800; white-space: nowrap; cursor: pointer;
-      transition: all .18s ease; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      border: 1px solid var(--line); background: rgba(6, 11, 20, 0.72); color: #e2e8f0;
+      border-radius: 999px; padding: 6px 13px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; cursor: pointer;
+      transition: all .18s ease; display: inline-flex; align-items: center; gap: 4px;
     }
     .vibe-chip.active {
       background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(167,139,250,0.22));
       border-color: var(--sky); color: #fff;
     }
     .vibe-chip:disabled { opacity: 0.42; cursor: not-allowed; }
-    .chip-count { font-size: 0.68rem; opacity: 0.75; font-weight: 700; }
+    .chip-count { margin-inline-start: 2px; font-size: 0.68rem; opacity: 0.82; font-weight: 700; }
 
-    .toolbar {
-      display: grid; grid-template-columns: 1.8fr 1fr auto; gap: 8px; align-items: center;
-      background: rgba(13, 22, 38, 0.8); backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: 16px; padding: 8px; margin-bottom: 10px;
-    }
-    @media (max-width: 720px) {
-      .toolbar { grid-template-columns: 1fr auto; gap: 7px; padding: 8px; }
-      #qInputWrap { grid-column: 1 / -1; }
-    }
-    .search-wrap { position: relative; display: flex; align-items: center; }
-    .search-wrap input { padding-inline-end: 30px; }
-    .search-clear {
-      position: absolute; inset-inline-end: 8px; border: none; background: transparent;
-      color: var(--muted); font-size: 0.85rem; cursor: pointer; display: none; padding: 2px 5px;
-    }
-    .search-clear.show { display: inline-flex; }
     input, select, textarea {
       width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
-      border-radius: 11px; padding: 8px 11px; font-size: 0.82rem; outline: none;
+      border-radius: 12px; padding: 9px 12px; font-size: 0.83rem; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--sky); }
 
-    .sort-toggle {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 36px; padding: 0 12px; border-radius: 11px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-      font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
-      transition: border-color .16s ease, background .16s ease, color .16s ease;
+    .results-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px; padding: 8px 12px; border-radius: 14px;
+      background: rgba(13, 22, 38, 0.72); border: 1px solid var(--line);
     }
-    .sort-toggle:hover, .sort-toggle.desc {
-      border-color: var(--sky); background: rgba(56, 189, 248, 0.12); color: #bae6fd;
+    .results-bar.show { display: flex; }
+    .results-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .active-pill {
+      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe; border-radius: 999px; padding: 3px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer;
     }
 
     .offers-portal-banner {
@@ -171,13 +183,42 @@
       align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(13, 22, 38, 0.9));
       border: 1px solid rgba(245, 158, 11, 0.36);
-      border-radius: 18px; padding: 12px 14px; margin-bottom: 12px;
+      border-radius: 18px; padding: 12px 14px; margin-bottom: 14px;
     }
     .offers-portal-banner.open { display: flex; }
     .offers-portal-banner h2 { font-size: 0.95rem; font-weight: 900; color: #fde68a; }
     .offers-portal-banner p { font-size: 0.76rem; color: #cbd5e1; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    /* لوحة الفلاتر المنبثقة (Bottom Sheet / Modal) */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 65; display: none; align-items: flex-end; justify-content: center;
+      background: rgba(2, 6, 14, 0.76); backdrop-filter: blur(8px);
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-panel {
+      width: 100%; max-width: 680px; max-height: 86vh; overflow-y: auto;
+      background: #0b1322; border: 1px solid var(--line); border-radius: 24px 24px 0 0;
+      padding: 16px 18px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 16px;
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; }
+    .sheet-head h3 { font-size: 1rem; font-weight: 900; }
+    .sheet-group { display: grid; gap: 8px; }
+    .sheet-label { font-size: 0.78rem; color: var(--muted); font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .choice-pill {
+      border: 1px solid var(--line); background: var(--surface); color: #e2e8f0;
+      border-radius: 999px; padding: 7px 13px; font-size: 0.77rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .choice-pill.on { border-color: var(--sky); background: rgba(56, 189, 248, 0.18); color: #e0f2fe; }
+    .sheet-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding-top: 6px; }
+    .sheet-apply {
+      border: none; border-radius: 13px; padding: 11px; font-size: 0.86rem; font-weight: 900; cursor: pointer;
+      background: linear-gradient(135deg, var(--sky), #2563eb); color: #04101f;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
     .venue-card {
       position: relative; border-radius: 24px; overflow: hidden;
       background: var(--surface); border: 1px solid var(--line); cursor: pointer;
@@ -233,13 +274,13 @@
     .verified-svg { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.45)); }
     .heart-btn {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(6, 11, 20, 0.72); color: #fff; font-size: 0.95rem; cursor: pointer; display: grid; place-items: center;
+      background: rgba(6, 11, 20, 0.72); color: #fff; font-size: 0.95rem; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
     }
     .heart-btn.on { color: var(--rose); border-color: rgba(251, 113, 133, 0.6); }
     .cover-bottom-info { position: absolute; inset: auto 12px 24px 12px; z-index: 3; display: grid; gap: 3px; }
     .venue-name-row { display: inline-flex; align-items: center; gap: 6px; }
     .cover-bottom-info .venue-name { font-size: 1.12rem; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
-    .cover-bottom-info .score-line { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 800; color: #fde68a; }
+    .cover-bottom-info .score-line { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 800; color: #fde68a; flex-wrap: wrap; }
     .cover-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 5px; }
     .cover-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.42); border: none; cursor: pointer; transition: width .2s ease, background .2s ease; }
     .cover-dot.on { width: 16px; background: var(--sky); }
@@ -253,6 +294,8 @@
     .chip-st i { width: 6px; height: 6px; border-radius: 50%; }
     .chip-st.open i { background: var(--mint); }
     .chip-st.closed i { background: var(--muted); }
+    .truth-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+    .truth-tag { padding: 2px 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.08); border: 1px solid var(--line); color: #cbd5e1; }
     .tagline { color: #cbd5e1; font-size: 0.8rem; line-height: 1.48; }
     .perk-offer {
       font-size: 0.76rem; font-weight: 800; color: #fde68a;
@@ -337,7 +380,7 @@
     .info-value { font-size: 0.92rem; font-weight: 900; color: var(--ink); }
     .info-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .mini-act { border: 1px solid var(--line); background: rgba(6, 11, 20, 0.8); color: #e2e8f0; border-radius: 10px; padding: 5px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
-    .sec-head { font-size: 0.88rem; font-weight: 900; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .sec-head { font-size: 0.88rem; font-weight: 900; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sec-head span { font-size: 0.72rem; color: var(--muted); }
     .sec-block { display: grid; gap: 8px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -352,17 +395,18 @@
     .info-box.zone-perks { background: linear-gradient(135deg, rgba(45, 212, 191, 0.09), rgba(13, 22, 38, 0.86)); border-color: rgba(45, 212, 191, 0.24); border-inline-start: 3px solid rgba(45, 212, 191, 0.65); }
     .sec-block.zone-matches { background: linear-gradient(180deg, rgba(16, 185, 129, 0.10), rgba(13, 22, 38, 0.76)); border: 1px solid rgba(16, 185, 129, 0.28); border-top: 3px solid rgba(16, 185, 129, 0.72); border-radius: 18px; padding: 13px 14px; }
     .sec-block.menu-zone { background: linear-gradient(180deg, rgba(56, 189, 248, 0.07), rgba(13, 22, 38, 0.68)); border: 1px solid rgba(56, 189, 248, 0.22); border-top: 3px solid rgba(56, 189, 248, 0.65); border-radius: 18px; padding: 13px 14px; }
-    .sec-block.happiness-zone { background: linear-gradient(180deg, rgba(167, 139, 250, 0.09), rgba(13, 22, 38, 0.78)); border: 1px solid rgba(167, 139, 250, 0.26); border-top: 3px solid rgba(167, 139, 250, 0.70); border-radius: 18px; padding: 13px 14px; margin-top: 4px; }
+    .sec-block.reviews-zone { background: linear-gradient(180deg, rgba(167, 139, 250, 0.08), rgba(13, 22, 38, 0.76)); border: 1px solid rgba(167, 139, 250, 0.24); border-top: 3px solid rgba(167, 139, 250, 0.7); border-radius: 18px; padding: 13px 14px; margin-top: 4px; }
     #storyOfferBox { background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.08)); border: 1px solid rgba(245, 158, 11, 0.45); border-inline-start: 4px solid rgba(245, 158, 11, 0.95); }
     .price-tag { color: #e0f2fe; font-weight: 900; font-size: 0.78rem; white-space: nowrap; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); padding: 4px 10px; border-radius: 999px; }
 
+    /* مؤشر السعادة */
     .happiness-meter { height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
     .happiness-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint)); transition: width .35s ease; }
-    .happiness-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .happiness-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .happy-btn {
       border: 1px solid var(--line); background: rgba(6, 11, 20, 0.78); color: var(--ink);
       border-radius: 13px; padding: 9px 6px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-      display: grid; gap: 2px; place-items: center; transition: all .16s ease;
+      display: grid; gap: 2px; place-items: center;
     }
     .happy-btn.active { border-color: var(--mint); background: rgba(34, 197, 94, 0.18); color: #dcfce7; }
 
@@ -382,20 +426,16 @@
       .cta-dock { position: sticky; bottom: 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
     }
 
-    .dock-fade {
-      position: fixed; inset: auto 0 0 0; height: 86px; z-index: 40; pointer-events: none;
-      background: linear-gradient(to top, rgba(6, 11, 20, 0.94), rgba(6, 11, 20, 0));
-    }
     .dock-nav {
       position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 45;
-      display: flex; gap: 4px; padding: 5px; border-radius: 999px;
+      display: flex; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
       background: rgba(9, 15, 28, 0.94); backdrop-filter: blur(16px); border: 1px solid var(--line);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
+    .dock-nav::-webkit-scrollbar { display: none; }
     .dock-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .dock-btn.on { background: rgba(56,189,248,0.18); color: #e0f2fe; }
     .dock-btn[hidden] { display: none; }
-    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(14px); background: #0b1322; color: #fff; border: 1px solid var(--sky); border-radius: 999px; padding: 8px 16px; font-size: 0.82rem; font-weight: 800; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90; }
+    .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(14px); background: #0b1322; color: #fff; border: 1px solid var(--sky); border-radius: 999px; padding: 8px 16px; font-size: 0.82rem; font-weight: 800; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -417,42 +457,92 @@
       </div>
       <div class="head-actions">
         <div class="live-pill"><span class="pulse-dot"></span><span id="liveOpenTxt">متاح الآن</span></div>
-        <button class="btn" id="offersPortalBtn" type="button" hidden>🔥 عروض</button>
+        <button class="btn" id="offersPortalBtn" type="button" hidden>🔥 بوابة العروض</button>
         <button class="btn primary pick-hero" id="pickForMeBtn" type="button">✦ اختر لي</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="vibe-bar" id="vibeBar">
-      <button class="vibe-chip active" data-cat="all" type="button">✨ الكل</button>
-      <button class="vibe-chip" data-cat="مطاعم" type="button">🍽️ مطاعم</button>
-      <button class="vibe-chip" data-cat="كافيهات" type="button">☕ كافيهات</button>
-      <button class="vibe-chip" data-cat="صالات ألعاب" type="button">🎮 صالات ألعاب</button>
-    </div>
-
-    <section class="toolbar">
-      <div class="search-wrap" id="qInputWrap">
-        <input type="search" id="qInput" placeholder="ابحث باسم المكان، طبق، فريق، أو حي..." />
-        <button class="search-clear" id="qClearBtn" type="button" aria-label="مسح البحث">✕</button>
+    <section class="filter-gate" aria-label="البحث والفلترة">
+      <div class="gate-top">
+        <input type="search" id="qInput" placeholder="ابحث باسم المكان، طبق، أو حي..." />
+        <button class="filter-trigger" id="openFilterSheetBtn" type="button">
+          <span>⚙ فلاتر</span>
+          <span class="filter-badge" id="filterCountBadge">0</span>
+        </button>
       </div>
-      <select id="areaSel"><option value="all">كل المناطق</option></select>
-      <button class="sort-toggle" id="sortToggleBtn" type="button" aria-label="تبديل ترتيب السعر">
-        <span id="sortToggleTxt">الأرخص</span><span id="sortToggleArrow">↑</span>
-      </button>
+
+      <div class="vibe-bar" id="vibeBar">
+        <button class="vibe-chip active" data-cat="all" type="button">✨ الكل</button>
+        <button class="vibe-chip" data-cat="مطاعم" type="button">🍽️ مطاعم</button>
+        <button class="vibe-chip" data-cat="كافيهات" type="button">☕ كافيهات</button>
+        <button class="vibe-chip" data-cat="صالات ألعاب" type="button">🎮 صالات ألعاب</button>
+      </div>
+    </section>
+
+    <section class="results-bar" id="resultsBar">
+      <div class="results-chips" id="resultsChips"></div>
+      <button class="mini-act" id="resetAllBtn" type="button">مسح الكل</button>
     </section>
 
     <section class="offers-portal-banner" id="offersPortalBanner">
       <div>
-        <h2 id="offersPortalTitle">🔥 عروض سارية حالياً</h2>
-        <p>جميع المحلات التي تملك عرضاً فعلياً في اللاذقية.</p>
+        <h2 id="offersPortalTitle">🔥 بوابة العروض النشطة</h2>
+        <p>جميع المحلات التي تملك عرضاً سارياً حالياً في اللاذقية.</p>
       </div>
       <button class="btn" id="exitOffersBtn" type="button">العودة لكل الأماكن</button>
     </section>
 
-    <div class="vibe-bar" id="perkBar" style="margin-top:0;"></div>
     <section class="grid" id="venuesGrid"></section>
   </main>
+
+  <!-- لوحة الفلاتر المنبثقة (مبدأ دوبيزل) -->
+  <div class="sheet-backdrop" id="filterSheet">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="فلاتر البحث">
+      <div class="sheet-head">
+        <h3>تخصيص البحث</h3>
+        <button class="mini-act" id="closeFilterSheetBtn" type="button">✕</button>
+      </div>
+
+      <div class="sheet-group">
+        <label class="sheet-label" for="areaSel">المنطقة</label>
+        <select id="areaSel"><option value="all">كل المناطق</option></select>
+      </div>
+
+      <div class="sheet-group">
+        <div class="sheet-label">الميزانية</div>
+        <div class="pill-row" id="pricePills">
+          <button class="choice-pill on" data-price="all" type="button">الكل</button>
+          <button class="choice-pill" data-price="$" type="button">$</button>
+          <button class="choice-pill" data-price="$$" type="button">$$</button>
+          <button class="choice-pill" data-price="$$$" type="button">$$$</button>
+        </div>
+      </div>
+
+      <div class="sheet-group">
+        <div class="sheet-label">الترتيب</div>
+        <div class="pill-row" id="sortPills">
+          <button class="choice-pill on" data-sort="smart" type="button">الأنسب</button>
+          <button class="choice-pill" data-sort="price_asc" type="button">الأرخص ↑</button>
+          <button class="choice-pill" data-sort="price_desc" type="button">الأغلى ↓</button>
+        </div>
+      </div>
+
+      <div class="sheet-group">
+        <div class="sheet-label">
+          <span>الخدمات المفعّلة في المحلات</span>
+          <span id="activePerksCountTxt">0</span>
+        </div>
+        <div class="pill-row" id="sheetPerksRow"></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn" id="sheetResetBtn" type="button">إعادة ضبط</button>
+        <button class="sheet-apply" id="sheetApplyBtn" type="button">عرض النتائج (0)</button>
+      </div>
+    </div>
+  </div>
 
   <div class="story-backdrop" id="storyModal">
     <div class="story-sheet" role="dialog" aria-modal="true">
@@ -520,14 +610,10 @@
             <div id="secMenu"></div>
           </section>
 
-          <section class="sec-block happiness-zone" id="secHappinessWrap">
-            <div class="sec-head">مؤشر السعادة <span id="happySummaryTxt">بانتظار التصويت</span></div>
+          <section class="sec-block reviews-zone" id="secReviewsWrap">
+            <div class="sec-head">مؤشر السعادة <span id="reviewsSummaryTxt">بانتظار التصويت</span></div>
             <div class="happiness-meter"><div class="happiness-fill" id="happyFill"></div></div>
-            <div class="happiness-choices" id="happyChoices">
-              <button class="happy-btn" type="button" data-happy="3"><span>😄</span><span>ممتاز</span></button>
-              <button class="happy-btn" type="button" data-happy="2"><span>🙂</span><span>جيد</span></button>
-              <button class="happy-btn" type="button" data-happy="1"><span>😐</span><span>عادي</span></button>
-            </div>
+            <div id="secReviews"></div>
           </section>
         </div>
 
@@ -536,7 +622,6 @@
     </div>
   </div>
 
-  <div class="dock-fade" aria-hidden="true"></div>
   <nav class="dock-nav">
     <button class="dock-btn on" data-dock="all" type="button">استكشف</button>
     <button class="dock-btn" data-dock="offers" type="button" hidden>عروض</button>
@@ -549,49 +634,30 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, addDoc, updateDoc, increment,
+      getFirestore, collection, doc, addDoc, setDoc, increment,
       onSnapshot, query, orderBy, limit, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-  apiKey: "AIzaSyBHYi7yWT2PXNGvoPFwE1R94-0cH4gAX2U",
-  authDomain: "latakia-guide.firebaseapp.com",
-  projectId: "latakia-guide",
-  storageBucket: "latakia-guide.firebasestorage.app",
-  messagingSenderId: "853776889594",
-  appId: "1:853776889594:web:30d1f986c2046410effb43",
-  measurementId: "G-H4QRG9T4P3"
-};
+      apiKey: "AIzaSyBHYi7yWT2PXNGvoPFwE1R94-0cH4gAX2U",
+      authDomain: "latakia-guide.firebaseapp.com",
+      projectId: "latakia-guide",
+      storageBucket: "latakia-guide.firebasestorage.app",
+      messagingSenderId: "853776889594",
+      appId: "1:853776889594:web:30d1f986c2046410effb43",
+      measurementId: "G-H4QRG9T4P3"
+    };
 
-
-    let db = null;
-    try {
-      if (firebaseConfig?.apiKey && firebaseConfig?.projectId && !String(firebaseConfig.apiKey).startsWith("YOUR_")) {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-      } else {
-        console.warn("firebaseConfig غير مكتمل — تم تعطيل الاتصال بـ Firestore مؤقتاً.");
-      }
-    } catch (err) {
-      console.error("فشل تهيئة Firebase:", err);
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     const TZ_LATAKIA = "Asia/Damascus";
     const MATCH_EXPIRE_MS = 90 * 60 * 1000;
     const HOOKAH_SVG = `<svg class="hookah-svg" viewBox="0 0 260 320" fill="currentColor" aria-hidden="true"><path d="M98 22h64c6 0 9 7 5 12l-13 18c-2 3-2 7 0 10l29 12c6 2 5 12-2 13l-26 3v24c12 5 17 17 14 29-2 9-9 15-18 18v11c0 5 3 8 8 10 20 8 43 22 50 46 6 20-3 43-22 56-4 3-9 4-14 4H84c-5 0-10-1-14-4-19-13-28-36-22-56 7-24 30-38 50-46 5-2 8-5 8-10v-11c-9-3-16-9-18-18-3-12 2-24 14-29V86l-26-3c-7-1-8-11-2-13l29-12c2-3 2-7 0-10L93 34c-4-5-1-12 5-12Z"/></svg>`;
     const VERIFIED_SVG = `<svg class="verified-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M10.2 15.6 6.8 12.2l1.4-1.4 2 2 5.6-5.6 1.4 1.4-7 7Z" fill="#fff"/></svg>`;
-
     const PERK_ICONS = {
-      "أراكيل": HOOKAH_SVG,
-      "واي فاي": "📶",
-      "عائلات": "👨‍👩‍👧‍👦",
-      "إطلالة بحر": "🌊",
-      "مباريات": "⚽",
-      "توصيل": "🛵",
-      "شحن": "🔌",
-      "باركنغ": "🅿️",
-      "جلسات خارجية": "🌿",
-      "هادئ": "🤫"
+      "أراكيل": "💨", "واي فاي": "📶", "عائلات": "👨‍👩‍👧‍👦", "إطلالة بحر": "🌊",
+      "مباريات": "⚽", "توصيل": "🛵", "شحن": "🔌", "باركنغ": "🅿️", "جلسات خارجية": "🌿", "هادئ": "🤫"
     };
 
     const PHOTO_POOLS = {
@@ -614,17 +680,27 @@
 
     const FAV_KEY = "latakia_favs_v1";
     const FILTER_KEY = "latakia_filters_v3";
-    let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+    function readFavs() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+    let favorites = readFavs();
     let allVenues = [];
     let vipConfig = { enabled: true, show_badges: true, max_featured_slots: 3 };
-    let activeCat = "all", dockMode = "all", activePerk = "all", pendingSavedArea = "all", sortMode = "price_asc";
+    let activeCat = "all", dockMode = "all", activePrice = "all", sortMode = "smart", pendingSavedArea = "all";
+    let selectedPerks = new Set();
+    let draftPerks = new Set();
     let pickForMeMode = false;
     const cardSlide = new Map();
     const cardUnlocked = new Set();
     let storyVenue = null, storyIdx = 0, storyPaused = false, storyProgress = 0, storyRaf = null, storyLastTick = 0, storyCloseTimer = null;
     let unsubReviews = null, toastTimer = null;
 
-    const saveFavs = () => localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+    const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (_) {} };
     const showToast = (msg) => {
       const el = $("toast");
       el.textContent = msg;
@@ -632,13 +708,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     };
-
-    function syncSortToggleUI() {
-      const isDesc = sortMode === "price_desc";
-      $("sortToggleBtn").classList.toggle("desc", isDesc);
-      $("sortToggleTxt").textContent = isDesc ? "الأغلى" : "الأرخص";
-      $("sortToggleArrow").textContent = isDesc ? "↓" : "↑";
-    }
 
     function normalizeCategory(raw) {
       const c = String(raw || "").trim();
@@ -651,8 +720,8 @@
     function saveFiltersState() {
       try {
         localStorage.setItem(FILTER_KEY, JSON.stringify({
-          cat: activeCat, dock: dockMode, perk: activePerk,
-          area: $("areaSel").value, sort: sortMode
+          cat: activeCat, dock: dockMode, price: activePrice, sort: sortMode,
+          perks: [...selectedPerks], area: $("areaSel").value
         }));
       } catch (_) {}
     }
@@ -660,14 +729,14 @@
     function restoreFiltersState() {
       try {
         const s = JSON.parse(localStorage.getItem(FILTER_KEY) || "{}");
-        if (s.cat && s.cat !== "saved") activeCat = s.cat;
+        if (s.cat) activeCat = s.cat;
         if (s.dock && s.dock !== "quiet") dockMode = s.dock;
-        if (s.perk) activePerk = s.perk;
+        if (["all", "$", "$$", "$$$"].includes(s.price)) activePrice = s.price;
+        if (["smart", "price_asc", "price_desc"].includes(s.sort)) sortMode = s.sort;
+        if (Array.isArray(s.perks)) selectedPerks = new Set(s.perks.filter(Boolean));
         if (s.area) pendingSavedArea = s.area;
-        if (s.sort && ["price_asc", "price_desc"].includes(s.sort)) sortMode = s.sort;
-        $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
+        $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat && dockMode !== "saved"));
         document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === dockMode));
-        syncSortToggleUI();
       } catch (_) {}
     }
 
@@ -765,11 +834,12 @@
         area: d.area || "اللاذقية",
         hours: d.hours || "",
         price_level: d.price_level || "$$",
+        rating: Number(d.rating) || 4.5,
         tagline: d.tagline || "",
         offer_text: String(d.offer_text || "").trim(),
         maps_url: d.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name || id) + " اللاذقية")}`,
         phone: d.phone || "",
-        perks: Array.isArray(d.perks) ? d.perks.map((x) => String(x || "").trim()).filter(Boolean) : [],
+        perks: Array.isArray(d.perks) ? d.perks.map((p) => String(p || "").trim()).filter(Boolean) : [],
         has_hookah: Boolean(d.has_hookah) || (Array.isArray(d.perks) && d.perks.includes("أراكيل")),
         shows_matches_badge: Boolean(d.shows_matches),
         matches: rawMatches.filter(isMatchActive),
@@ -789,6 +859,13 @@
         engagement_score: Number(d.engagement_score) || 0,
         actions_24h: Number(d.actions_24h) || 0
       };
+    }
+
+    function getVenueAllPerks(v) {
+      const set = new Set((v.perks || []).map((p) => String(p).trim()).filter(Boolean));
+      if (v.has_hookah) set.add("أراكيل");
+      if (v.matches.length || v.shows_matches_badge) set.add("مباريات");
+      return [...set];
     }
 
     function isVenueVipActive(v) {
@@ -834,40 +911,35 @@
       return String(a.name || a.id).localeCompare(String(b.name || b.id), "ar");
     }
 
-    function getVenueAllPerks(v) {
-      const set = new Set((v.perks || []).map((p) => String(p).trim()).filter(Boolean));
-      if (v.has_hookah) set.add("أراكيل");
-      if (v.matches.length || v.shows_matches_badge) set.add("مباريات");
-      return [...set];
-    }
-
-    function venueHasPerk(v, perk) {
-      if (!perk || perk === "all") return true;
-      return getVenueAllPerks(v).includes(perk);
-    }
-
-    function getBaseFilteredPool() {
+    function getList(opts = {}) {
       const q = ($("qInput").value || "").trim().toLowerCase();
-      const area = $("areaSel").value;
-      return allVenues.filter((v) => {
+      const area = opts.area ?? $("areaSel").value;
+      const price = opts.price ?? activePrice;
+      const perks = opts.perks ?? selectedPerks;
+      const sortVal = opts.sort ?? sortMode;
+      const priceRank = { "$": 1, "$$": 2, "$$$": 3 };
+
+      let list = allVenues.filter((v) => {
         if (dockMode === "saved" && !favorites.has(v.id)) return false;
         if (dockMode !== "saved" && activeCat !== "all" && v.category !== activeCat) return false;
         if (area !== "all" && v.area !== area) return false;
+        if (price !== "all" && v.price_level !== price) return false;
         if (dockMode === "offers" && !v.offer_text) return false;
         if (dockMode === "matches" && !(v.matches.length || v.shows_matches_badge)) return false;
+        if (perks.size) {
+          const vp = getVenueAllPerks(v);
+          for (const p of perks) if (!vp.includes(p)) return false;
+        }
         if (q) {
           const hay = [v.name, v.category, v.area, v.tagline, v.offer_text, ...getVenueAllPerks(v), ...(v.menu || []).map((m) => m.item), ...(v.matches || []).map((m) => `${m.team_a} ${m.team_b} ${m.league}`)].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
-    }
 
-    function getList() {
-      const priceRank = { "$": 1, "$$": 2, "$$$": 3 };
-      const list = getBaseFilteredPool().filter((v) => venueHasPerk(v, activePerk));
-      if (sortMode === "price_asc") list.sort((a, b) => (priceRank[a.price_level] ?? 9) - (priceRank[b.price_level] ?? 9) || compareHybridFeatured(a, b));
-      else if (sortMode === "price_desc") list.sort((a, b) => (priceRank[b.price_level] ?? 0) - (priceRank[a.price_level] ?? 0) || compareHybridFeatured(a, b));
+      if (sortVal === "price_asc") list.sort((a, b) => (priceRank[a.price_level] ?? 9) - (priceRank[b.price_level] ?? 9) || compareHybridFeatured(a, b));
+      else if (sortVal === "price_desc") list.sort((a, b) => (priceRank[b.price_level] ?? 0) - (priceRank[a.price_level] ?? 0) || compareHybridFeatured(a, b));
+      else list.sort(compareHybridFeatured);
       return list;
     }
 
@@ -879,46 +951,13 @@
       pendingSavedArea = "all";
     }
 
-    function renderDynamicPerkBar() {
-      const bar = $("perkBar");
-      const basePool = getBaseFilteredPool();
-      const counts = new Map();
-      basePool.forEach((v) => {
-        getVenueAllPerks(v).forEach((p) => {
-          counts.set(p, (counts.get(p) || 0) + 1);
-        });
-      });
-
-      const activeEntries = [...counts.entries()]
-        .filter(([, cnt]) => cnt > 0)
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ar"));
-
-      if (activePerk !== "all" && !counts.has(activePerk)) {
-        activePerk = "all";
-      }
-
-      if (!activeEntries.length) {
-        bar.style.display = "none";
-        bar.innerHTML = "";
-        return;
-      }
-
-      bar.style.display = "flex";
-      const chipsHtml = [
-        `<button class="vibe-chip ${activePerk === "all" ? "active" : ""}" data-perk="all" type="button">كل الخدمات<span class="chip-count">${basePool.length}</span></button>`,
-        ...activeEntries.map(([name, cnt]) => {
-          const icon = PERK_ICONS[name] || "✦";
-          return `<button class="vibe-chip ${activePerk === name ? "active" : ""}" data-perk="${esc(name)}" type="button">${icon} ${esc(name)}<span class="chip-count">${cnt}</span></button>`;
-        })
-      ].join("");
-
-      bar.innerHTML = chipsHtml;
-      bar.querySelectorAll(".vibe-chip").forEach((chip) => {
-        chip.onclick = () => {
-          activePerk = chip.dataset.perk || "all";
-          renderGrid();
-        };
-      });
+    function countActiveFilters() {
+      let n = 0;
+      if ($("areaSel").value !== "all") n++;
+      if (activePrice !== "all") n++;
+      if (sortMode !== "smart") n++;
+      n += selectedPerks.size;
+      return n;
     }
 
     function syncOffersPortalUI() {
@@ -929,6 +968,37 @@
       const open = dockMode === "offers" && hasOffers;
       $("offersPortalBanner").classList.toggle("open", open);
       $("offersPortalBtn").classList.toggle("active", open);
+    }
+
+    function renderResultsTrail() {
+      const n = countActiveFilters();
+      const badge = $("filterCountBadge");
+      badge.textContent = String(n);
+      badge.classList.toggle("show", n > 0);
+      $("openFilterSheetBtn").classList.toggle("has-filters", n > 0);
+
+      const chips = [];
+      if (dockMode === "saved") chips.push({ label: "♥ المفضلة", clear: () => { dockMode = "all"; } });
+      if (dockMode === "offers") chips.push({ label: "🔥 عروض", clear: () => { dockMode = "all"; } });
+      if (dockMode === "matches") chips.push({ label: "⚽ مباريات", clear: () => { dockMode = "all"; } });
+      if (activeCat !== "all" && dockMode !== "saved") chips.push({ label: activeCat, clear: () => { activeCat = "all"; } });
+      if ($("areaSel").value !== "all") chips.push({ label: `📍 ${$("areaSel").value}`, clear: () => { $("areaSel").value = "all"; } });
+      if (activePrice !== "all") chips.push({ label: `الميزانية: ${activePrice}`, clear: () => { activePrice = "all"; } });
+      if (sortMode === "price_asc") chips.push({ label: "الأرخص ↑", clear: () => { sortMode = "smart"; } });
+      if (sortMode === "price_desc") chips.push({ label: "الأغلى ↓", clear: () => { sortMode = "smart"; } });
+      selectedPerks.forEach((p) => chips.push({ label: p, clear: () => { selectedPerks.delete(p); } }));
+      if (($("qInput").value || "").trim()) chips.push({ label: `بحث: ${$("qInput").value.trim()}`, clear: () => { $("qInput").value = ""; } });
+
+      $("resultsBar").classList.toggle("show", chips.length > 0);
+      $("resultsChips").innerHTML = chips.map((c, i) => `<button class="active-pill" type="button" data-rc="${i}">${esc(c.label)} ✕</button>`).join("");
+      $("resultsChips").querySelectorAll("[data-rc]").forEach((btn, i) => {
+        btn.onclick = () => {
+          chips[i].clear();
+          $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat && dockMode !== "saved"));
+          document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === dockMode));
+          renderGrid();
+        };
+      });
     }
 
     function attachFallback(img, fallbackSrc) {
@@ -953,14 +1023,13 @@
       });
     }
 
-    async function trackVenueEvent(venueId) {
-      if (!db) return;
+    async function trackVenueEvent(venueId, eventType) {
       try {
-        await updateDoc(doc(db, "places", venueId), {
+        await setDoc(doc(db, "places", venueId), {
           engagement_score: increment(1),
           actions_24h: increment(1),
           last_interaction_at: serverTimestamp()
-        });
+        }, { merge: true });
       } catch (_) {}
     }
 
@@ -1034,7 +1103,7 @@
         card.querySelector("[data-fav]").onclick = (e) => {
           e.stopPropagation();
           if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
-          else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); trackVenueEvent(v.id); }
+          else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); trackVenueEvent(v.id, "favorite"); }
           saveFavs(); renderGrid();
         };
         card.onclick = () => openStory(v, cardSlide.get(v.id) || 0, card, false);
@@ -1044,16 +1113,11 @@
     function renderGrid() {
       const openCount = allVenues.filter((v) => isOpen(v.hours)).length;
       $("liveOpenTxt").textContent = `${openCount} مفتوح`;
-      $("qClearBtn").classList.toggle("show", Boolean(($("qInput").value || "").length));
-      renderDynamicPerkBar();
-      syncOffersPortalUI();
-      saveFiltersState();
+      syncOffersPortalUI(); renderResultsTrail(); saveFiltersState();
       const list = getList();
       if (!list.length) {
-        const emptyMsg = !db
-          ? "يرجى إضافة بيانات firebaseConfig الصحيحة داخل الكود لربط الأماكن من Firestore."
-          : "لا توجد أماكن مطابقة.";
-        $("venuesGrid").innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; color:var(--muted);">${emptyMsg}</div>`;
+        $("venuesGrid").innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; color:var(--muted); display:grid; gap:12px; justify-items:center;"><div>لا توجد أماكن مطابقة.</div><button class="btn" id="emptyResetBtn" type="button">مسح الفلاتر</button></div>`;
+        $("emptyResetBtn")?.addEventListener("click", resetAllFilters);
         return;
       }
       $("venuesGrid").innerHTML = list.map((v, iCard) => {
@@ -1062,14 +1126,15 @@
         const isSponsored = isVenueVipActive(v) || v.featured_tier <= 3;
         const showVipBadge = vipConfig.show_badges && isSponsored;
         const unlocked = cardUnlocked.has(v.id);
+        const menuCount = (v.menu || []).length;
+        const updTxt = formatUpdatedLabel(v);
         return `
           <article class="venue-card" data-id="${esc(v.id)}" style="animation-delay:${Math.min(iCard * 35, 280)}ms">
             <div class="cover">
               <div class="cover-track" style="--slide:${idx}">
                 ${v.images.map((src, i) => {
                   const immediate = i === 0 || i === idx || unlocked;
-                  const eager = iCard < 3 && i === 0;
-                  return `<div class="cover-slide"><img ${immediate ? `src="${esc(src)}"` : `data-src="${esc(src)}"`} alt="${esc(v.name)}" loading="${eager ? "eager" : "lazy"}" decoding="async" /></div>`;
+                  return `<div class="cover-slide"><img ${immediate ? `src="${esc(src)}"` : `data-src="${esc(src)}"`} alt="${esc(v.name)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" /></div>`;
                 }).join("")}
               </div>
               <div class="cover-top">
@@ -1086,7 +1151,7 @@
                   <span class="venue-name">${esc(v.name)}</span>
                   ${v.is_verified ? VERIFIED_SVG : ""}
                 </div>
-                <div class="score-line">${esc(v.price_level)}</div>
+                <div class="score-line">${esc(v.price_level)} • ${v.images.length} صور</div>
               </div>
               ${v.images.length > 1 ? `<div class="cover-dots">${v.images.map((_, di) => `<button class="cover-dot ${di === idx ? "on" : ""}" data-dot="${di}" type="button"></button>`).join("")}</div>` : ""}
             </div>
@@ -1095,6 +1160,10 @@
                 <span class="chip-st ${openNow ? "open" : "closed"}"><i></i>${openNow ? "مفتوح" : "مغلق"}</span>
                 ${v.hours ? `<span class="chip-st">${esc(v.hours)}</span>` : ""}
               </div>
+              <div class="truth-row">
+                <span class="truth-tag">${menuCount ? `${menuCount} صنف مسعّر` : "بدون منيو مسجل"}</span>
+                ${updTxt ? `<span class="truth-tag">${esc(updTxt)}</span>` : ""}
+              </div>
               ${v.tagline ? `<p class="tagline">${esc(v.tagline)}</p>` : ""}
               ${v.offer_text ? `<div class="perk-offer">✦ ${esc(v.offer_text)}</div>` : ""}
             </div>
@@ -1102,6 +1171,66 @@
         `;
       }).join("");
       bindInteractiveCards(list);
+    }
+
+    function openFilterSheet() {
+      draftPerks = new Set(selectedPerks);
+      const perkCounts = new Map();
+      allVenues.forEach((v) => getVenueAllPerks(v).forEach((p) => perkCounts.set(p, (perkCounts.get(p) || 0) + 1)));
+      const perks = [...perkCounts.entries()].sort((a, b) => b[1] - a[1]);
+
+      $("activePerksCountTxt").textContent = perks.length ? `${perks.length} متاحة` : "لا توجد خدمات مسجلة";
+      $("sheetPerksRow").innerHTML = perks.length
+        ? perks.map(([name, cnt]) =>
+            `<button class="choice-pill ${draftPerks.has(name) ? "on" : ""}" data-perk="${esc(name)}" type="button">${PERK_ICONS[name] || "✦"} ${esc(name)} (${cnt})</button>`
+          ).join("")
+        : `<div class="info-label">لم يضف أصحاب المحلات خدمات بعد.</div>`;
+
+      $("sheetPerksRow").querySelectorAll("[data-perk]").forEach((btn) => {
+        btn.onclick = () => {
+          const p = btn.dataset.perk;
+          if (draftPerks.has(p)) draftPerks.delete(p); else draftPerks.add(p);
+          btn.classList.toggle("on", draftPerks.has(p));
+          updateSheetPreviewCount();
+        };
+      });
+
+      $("pricePills").querySelectorAll("[data-price]").forEach((b) => {
+        b.classList.toggle("on", b.dataset.price === activePrice);
+        b.onclick = () => {
+          $("pricePills").querySelectorAll("[data-price]").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          updateSheetPreviewCount();
+        };
+      });
+
+      $("sortPills").querySelectorAll("[data-sort]").forEach((b) => {
+        b.classList.toggle("on", b.dataset.sort === sortMode);
+        b.onclick = () => {
+          $("sortPills").querySelectorAll("[data-sort]").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+        };
+      });
+
+      updateSheetPreviewCount();
+      $("filterSheet").classList.add("open");
+    }
+
+    function updateSheetPreviewCount() {
+      const price = $("pricePills").querySelector(".choice-pill.on")?.dataset.price || "all";
+      const count = getList({ area: $("areaSel").value, price, perks: draftPerks }).length;
+      $("sheetApplyBtn").textContent = `عرض النتائج (${count})`;
+    }
+
+    function closeFilterSheet() { $("filterSheet").classList.remove("open"); }
+
+    function resetAllFilters() {
+      activeCat = "all"; dockMode = "all"; activePrice = "all"; sortMode = "smart"; pendingSavedArea = "all";
+      selectedPerks.clear();
+      $("qInput").value = ""; $("areaSel").value = "all";
+      $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
+      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === "all"));
+      renderGrid();
     }
 
     function updateBarsVisual() {
@@ -1148,30 +1277,37 @@
       return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
-    function subscribeHappiness(venueId) {
+    function subscribeReviews(venueId) {
       if (unsubReviews) { unsubReviews(); unsubReviews = null; }
-      if (!db) {
-        $("happyFill").style.width = "0%";
-        $("happySummaryTxt").textContent = "غير متصل";
-        return;
-      }
+      $("happyFill").style.width = "0%";
       unsubReviews = onSnapshot(query(collection(db, "places", venueId, "reviews"), orderBy("created_at", "desc"), limit(100)), (snap) => {
-        const scores = snap.docs.map((d) => Number(d.data()?.rating)).filter((n) => n >= 1 && n <= 3);
+        const scores = snap.docs.map((d) => Number(d.data()?.rating)).filter((n) => n >= 1 && n <= 5);
         const total = scores.length;
-        const pct = total ? Math.round((scores.reduce((a, b) => a + b, 0) / (total * 3)) * 100) : 0;
+        const pct = total ? Math.round((scores.reduce((a, b) => a + b, 0) / (total * 5)) * 100) : 0;
         $("happyFill").style.width = `${pct}%`;
-        $("happySummaryTxt").textContent = total ? `${pct}% (${total})` : "بانتظار التصويت";
-        const myVote = Number(localStorage.getItem(`latakia_happy_${venueId}`) || 0);
-        $("happyChoices").querySelectorAll("[data-happy]").forEach((btn) => {
-          const val = Number(btn.dataset.happy);
-          btn.classList.toggle("active", myVote === val);
+        $("reviewsSummaryTxt").textContent = total ? `${pct}% سعادة (${total})` : "بانتظار التصويت";
+        const savedHappy = Number(localStorage.getItem(`latakia_happy_${venueId}`) || 0);
+        $("secReviews").innerHTML = `
+          <div class="happiness-choices" id="happyChoices" style="margin-top:8px;">
+            <button class="happy-btn ${savedHappy === 5 ? "active" : ""}" type="button" data-happy="5"><span>😄</span><span>ممتاز</span></button>
+            <button class="happy-btn ${savedHappy === 3 ? "active" : ""}" type="button" data-happy="3"><span>🙂</span><span>جيد</span></button>
+            <button class="happy-btn ${savedHappy === 1 ? "active" : ""}" type="button" data-happy="1"><span>😐</span><span>عادي</span></button>
+          </div>`;
+        $("secReviews").querySelectorAll("[data-happy]").forEach((btn) => {
           btn.onclick = async () => {
-            await addDoc(collection(db, "places", venueId, "reviews"), { rating: val, created_at: serverTimestamp() });
-            localStorage.setItem(`latakia_happy_${venueId}`, String(val));
-            trackVenueEvent(venueId);
-            showToast("تم تسجيل انطباعك");
+            const rating = Number(btn.dataset.happy);
+            try {
+              await addDoc(collection(db, "places", venueId, "reviews"), { rating, created_at: serverTimestamp() });
+              try { localStorage.setItem(`latakia_happy_${venueId}`, String(rating)); } catch (_) {}
+              trackVenueEvent(venueId, "review");
+              showToast("تم تسجيل انطباعك");
+            } catch (_) {
+              showToast("تعذر تسجيل التصويت حالياً");
+            }
           };
         });
+      }, () => {
+        $("reviewsSummaryTxt").textContent = "تعذر تحميل المؤشر";
       });
     }
 
@@ -1189,16 +1325,15 @@
       clearTimeout(storyCloseTimer);
       storyVenue = v; storyPaused = false; storyProgress = 0;
       pickForMeMode = fromPickForMe;
-      trackVenueEvent(v.id);
+      trackVenueEvent(v.id, "open");
       const openNow = isOpen(v.hours);
       $("storyTitle").innerHTML = `${esc(v.name)} ${v.is_verified ? VERIFIED_SVG : ""}`;
       $("storyTagline").textContent = v.tagline;
       $("storyTagline").style.display = v.tagline ? "block" : "none";
       $("bannerStatusTitle").textContent = openNow ? "مفتوح" : "مغلق";
       $("bannerStatusSub").textContent = `${v.category} • ${v.area}`;
-      const updTxt = formatUpdatedLabel(v);
-      $("bannerUpdatedTxt").textContent = updTxt;
-      $("bannerUpdatedTxt").style.display = updTxt ? "block" : "none";
+      const upd = formatUpdatedLabel(v);
+      $("bannerUpdatedTxt").textContent = upd; $("bannerUpdatedTxt").style.display = upd ? "block" : "none";
       $("infoHours").textContent = v.hours || "—";
       $("infoPrice").textContent = v.price_level || "$$";
 
@@ -1207,7 +1342,7 @@
       $("infoPerks").innerHTML = perks.map((p) => `<span class="tag-pill ${p === "أراكيل" ? "hookah-pill" : ""}">${p === "أراكيل" ? HOOKAH_SVG : ""}${esc(p)}</span>`).join("");
 
       $("storyOfferBox").style.display = v.offer_text ? "block" : "none";
-      $("storyOfferBox").textContent = `✦ عرض سارٍ: ${v.offer_text || ""}`;
+      $("storyOfferBox").textContent = `✦ عرض اليوم: ${v.offer_text || ""}`;
 
       $("storyBars").innerHTML = v.images.map(() => `<div class="story-bar"><i></i></div>`).join("");
       const track = $("storyTrack");
@@ -1234,7 +1369,7 @@
           }).join("")
         : `<div class="info-box"><div class="info-label">لم يضف المالك أصنافاً بعد.</div></div>`;
 
-      subscribeHappiness(v.id);
+      subscribeReviews(v.id);
       const telClean = String(v.phone || "").replace(/[^\d+]/g, "");
       const isFav = favorites.has(v.id);
       $("storyCta").innerHTML = `
@@ -1244,7 +1379,7 @@
         <button class="cta-sub" id="ctaFavBtn" type="button">${isFav ? "♥ محفوظ" : "♡ حفظ"}</button>
         <button class="cta-sub" id="ctaCloseBtn" type="button">إغلاق</button>`;
       $("storyCta").querySelectorAll("[data-track]").forEach((el) => {
-        el.addEventListener("click", () => trackVenueEvent(v.id));
+        el.addEventListener("click", () => trackVenueEvent(v.id, el.dataset.track));
       });
       $("ctaPickAnotherBtn")?.addEventListener("click", () => {
         const nextVenue = pickRandomVenue(v.id);
@@ -1252,7 +1387,7 @@
       });
       $("ctaFavBtn")?.addEventListener("click", () => {
         if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
-        else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); trackVenueEvent(v.id); }
+        else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); trackVenueEvent(v.id, "favorite"); }
         saveFavs();
         $("ctaFavBtn").textContent = favorites.has(v.id) ? "♥ محفوظ" : "♡ حفظ";
         renderGrid();
@@ -1289,14 +1424,16 @@
     function setDockMode(mode) {
       dockMode = mode;
       document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === mode));
-      if (mode === "saved") {
-        activeCat = "all";
-        $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.remove("active"));
-      } else {
-        $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
-      }
+      if (mode === "saved") $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.remove("active"));
+      else $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
       renderGrid();
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if ($("storyModal").classList.contains("open")) closeStory();
+      else if ($("filterSheet").classList.contains("open")) closeFilterSheet();
+    });
 
     const storySheetEl = document.querySelector(".story-sheet");
     if (storySheetEl) {
@@ -1342,6 +1479,25 @@
       storyMediaEl.addEventListener("click", (e) => { if (sMoved) { e.stopPropagation(); e.preventDefault(); sMoved = false; } }, true);
     }
 
+    $("openFilterSheetBtn").onclick = openFilterSheet;
+    $("closeFilterSheetBtn").onclick = closeFilterSheet;
+    $("filterSheet").onclick = (e) => { if (e.target === $("filterSheet")) closeFilterSheet(); };
+    $("sheetResetBtn").onclick = () => {
+      draftPerks.clear();
+      $("areaSel").value = "all";
+      $("pricePills").querySelectorAll(".choice-pill").forEach((b, i) => b.classList.toggle("on", i === 0));
+      $("sortPills").querySelectorAll(".choice-pill").forEach((b, i) => b.classList.toggle("on", i === 0));
+      openFilterSheet();
+    };
+    $("sheetApplyBtn").onclick = () => {
+      selectedPerks = new Set(draftPerks);
+      activePrice = $("pricePills").querySelector(".choice-pill.on")?.dataset.price || "all";
+      sortMode = $("sortPills").querySelector(".choice-pill.on")?.dataset.sort || "smart";
+      closeFilterSheet();
+      renderGrid();
+    };
+    $("resetAllBtn").onclick = resetAllFilters;
+
     $("closeStory").onclick = closeStory;
     $("storyModal").onclick = (e) => { if (e.target === $("storyModal")) closeStory(); };
     $("zoneNext").onclick = () => { if (storyVenue) unlockAllVenueImages(storyTrackEl, storyVenue); setStorySlide(storyIdx + 1, true, true); };
@@ -1359,34 +1515,21 @@
     $("exitOffersBtn").onclick = () => setDockMode("all");
     $("vibeBar").querySelectorAll(".vibe-chip").forEach((chip) => chip.onclick = () => {
       $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active"); activeCat = chip.dataset.cat;
-      if (dockMode === "saved") setDockMode("all");
-      else renderGrid();
+      chip.classList.add("active");
+      activeCat = chip.dataset.cat;
+      if (dockMode === "saved") dockMode = "all";
+      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === dockMode));
+      renderGrid();
     });
     document.querySelectorAll(".dock-btn").forEach((btn) => btn.onclick = () => setDockMode(btn.dataset.dock));
     $("qInput").oninput = renderGrid;
-    $("qClearBtn").onclick = () => { $("qInput").value = ""; renderGrid(); $("qInput").focus(); };
-    $("areaSel").onchange = renderGrid;
-    $("sortToggleBtn").onclick = () => {
-      sortMode = sortMode === "price_asc" ? "price_desc" : "price_asc";
-      syncSortToggleUI();
-      renderGrid();
-    };
-    $("brandHome").onclick = () => {
-      activeCat = "all"; dockMode = "all"; activePerk = "all"; pendingSavedArea = "all"; sortMode = "price_asc";
-      $("qInput").value = ""; $("areaSel").value = "all";
-      syncSortToggleUI();
-      $("vibeBar").querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
-      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("on", b.dataset.dock === "all"));
-      renderGrid();
-    };
+    $("brandHome").onclick = resetAllFilters;
     $("pickForMeBtn").onclick = () => {
       const chosen = pickRandomVenue(null);
       if (chosen) openStory(chosen, 0, $("pickForMeBtn"), true);
     };
 
     function connectVipConfigFromFirestore() {
-      if (!db) return;
       onSnapshot(doc(db, "settings", "vip_config"), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data() || {};
@@ -1396,19 +1539,15 @@
     }
 
     function connectPlacesFromFirestore() {
-      if (!db) {
-        renderGrid();
-        return;
-      }
       onSnapshot(collection(db, "places"), (snap) => {
         const docs = snap.docs.filter((d) => {
           const r = d.data() || {};
           return !(r.is_hidden === true || ["hidden", "suspended", "paused", "closed_temp"].includes(r.status) || r.approval_status === "hidden" || r.approval_status === "pending");
         });
-        if (docs.length) {
-          allVenues = docs.map((d) => normalizeVenue(d.id, d.data()));
-          syncAreas(); renderGrid(); maybeOpenPlaceFromUrl();
-        }
+        allVenues = docs.map((d) => normalizeVenue(d.id, d.data()));
+        syncAreas(); renderGrid(); maybeOpenPlaceFromUrl();
+      }, () => {
+        showToast("تعذر تحميل الأماكن من قاعدة البيانات");
       });
     }
 
