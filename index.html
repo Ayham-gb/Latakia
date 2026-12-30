@@ -8,9 +8,6 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" href="icon-192.png" />
   <title>وين نروح؟ | تجربة اللاذقية التفاعلية</title>
-    <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#060b14">
-  <link rel="apple-touch-icon" href="./icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -595,62 +592,103 @@ background: rgba(6, 11, 20, 0.76);
     #reportOther[hidden] { display: none !important; }
     #reportNote { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #0b1226; color: var(--ink); font-size: 16px; padding: 10px; resize: vertical; }
 
-    /* ===== واجهة مدمجة: شريط إعلانات ومحلّان في الصف ===== */
-    header { padding: 8px 0 4px; }
-    .search-row { padding-top: 2px; }
-    .search-row input { height: 42px; }
-    .promo { position: relative; margin-top: 8px; }
+    /* ===== واجهة مرتبة: رأس واضح، حدود فاصلة، وأربعة محلات ===== */
+    :root { --edge: rgba(148, 163, 184, 0.30); --panel: #111c33; }
+
+    header { padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--edge); }
+    .brand { gap: 10px; min-width: 0; }
+    .brand-mark { width: 44px; height: 44px; border-radius: 14px; font-size: 1.5rem; box-shadow: 0 0 0 2px rgba(255,255,255,0.14); }
+    .brand-txt { display: grid; line-height: 1.3; }
+    .brand h1 { font-size: 1.3rem !important; font-weight: 900; }
+    .brand .brand-txt p { display: block; font-size: 0.72rem; font-weight: 700; color: var(--sky); }
+    .head-end { gap: 8px; }
+    .ad-btn { display: grid; justify-items: center; align-content: center; gap: 0; width: 58px; height: 46px; min-height: 0; padding: 0; border-radius: 13px; border: 1px solid var(--edge); background: var(--panel); color: #e2e8f0; font-size: 0.6rem; line-height: 1.35; }
+    .ad-btn i { font-style: normal; font-size: 1.05rem; }
+    .ad-btn[hidden] { display: none; }
+    #adBtn { border-color: rgba(245,158,11,0.6); color: #fde68a; }
+
+    .search-row { padding-top: 10px; }
+    .search-row input { height: 42px; background: var(--panel); border: 1px solid var(--edge); }
+
+    .promo { position: relative; margin-top: 10px; }
     .promo[hidden] { display: none; }
-    .promo-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; height: clamp(92px, 16vh, 190px); }
+    .promo-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; border: 1px solid var(--edge); height: clamp(96px, 17vh, 190px); }
     .promo-rail::-webkit-scrollbar { display: none; }
-    .promo-slide { flex: 0 0 100%; position: relative; scroll-snap-align: start; border: none; padding: 0; cursor: pointer; overflow: hidden; background: linear-gradient(120deg, #0e7490, #1d4ed8 55%, #4c1d95); }
+    .promo-slide { flex: 0 0 100%; position: relative; scroll-snap-align: start; border: none; padding: 0; cursor: pointer; overflow: hidden; background: #1d4ed8; }
     .promo-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .promo-slide span { position: absolute; inset: auto 0 0 0; padding: 18px 12px 8px; text-align: start; color: #fff; font-weight: 900; font-size: 0.86rem; background: linear-gradient(transparent, rgba(3,7,16,0.82)); }
+    .promo-slide span { position: absolute; inset: auto 0 0 0; padding: 18px 12px 7px; text-align: start; color: #fff; font-weight: 900; font-size: 0.82rem; background: linear-gradient(transparent, rgba(3,7,16,0.82)); }
     .promo-dots { position: absolute; top: 8px; left: 10px; display: flex; gap: 4px; }
     .promo-dots i { width: 5px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.5); }
     .promo-dots i.on { width: 14px; background: #fff; }
-    .cat-tabs { margin: 8px 0; gap: 6px; border-bottom: none; }
-    .cat-tab { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 4px 2px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; font-size: 0.72rem; }
+
+    .cat-tabs { grid-template-columns: .8fr 1fr 1fr 1.3fr; gap: 0; margin: 8px 0 10px; border: 1px solid var(--edge); border-radius: 14px; background: var(--panel); overflow: hidden; }
+    .cat-tab { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 2px; border: none; border-radius: 0; white-space: nowrap; font-size: 0.74rem; color: #cbd5e1; }
+    .cat-tab + .cat-tab { border-inline-start: 1px solid var(--edge); }
     .cat-tab i { font-size: 0.95rem; }
-    .cat-tab.on { border-color: var(--sky); background: rgba(56,189,248,0.16); }
+    .cat-tab.on { background: var(--sky); color: #04101f; }
+
     .list-head { display: none; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; } }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; } }
     .grid > :not(.card) { grid-column: 1 / -1; }
-    .card { border-radius: 14px; min-width: 0; }
-    .card .card-img { aspect-ratio: auto; height: clamp(86px, 15vh, 150px); }
+    .card { min-width: 0; border-radius: 16px; background: var(--panel); border: 1px solid var(--edge); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+    /* ارتفاع الصورة يُحسب من الشاشة ليظهر صفّان كاملان */
+    .card .card-img { aspect-ratio: auto; height: clamp(106px, calc(15vh + 20px), 170px); border-bottom: 1px solid var(--edge); }
     .card .no-img { font-size: 2.2rem; }
     .card .heart-btn { width: 30px; height: 30px; top: 6px; inset-inline-end: 6px; font-size: 0.9rem; }
-    .card .card-badges { top: 6px; inset-inline-start: 6px; gap: 4px; }
-    .card .card-badges .glass-tag { font-size: 0.62rem; padding: 2px 6px; }
+    .card .card-badges { top: 6px; inset-inline-start: 6px; }
+    .card .card-badges .glass-tag { font-size: 0.62rem; padding: 2px 7px; }
     .offer-tag { background: #b45309; color: #fff; }
     .card .rail-arrow { display: none; }
     @media (hover: hover) and (pointer: fine) { .card:hover .rail-arrow { display: block; width: 26px; height: 26px; font-size: 1rem; } }
     .card .cover-dots { bottom: 5px; gap: 3px; }
     .card .cover-dot { width: 5px; height: 5px; }
     .card .cover-dot.on { width: 12px; }
-    .card .card-body { padding: 6px 8px 8px; gap: 2px; align-content: start; }
-    .card .card-name { font-size: 0.84rem; gap: 4px; min-width: 0; }
+    .card .card-body { padding: 6px 9px 7px; gap: 1px; align-content: start; line-height: 1.5; }
+    .card .card-name { font-size: 0.86rem; gap: 4px; min-width: 0; }
     .card .card-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card .card-name svg { flex: 0 0 auto; width: 14px; height: 14px; }
-    .card .card-sub { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card .mini-status { flex-wrap: nowrap; overflow: hidden; gap: 4px; font-size: 0.62rem; white-space: nowrap; }
-    .card .chip-st { padding: 1px 6px; flex: 0 0 auto; gap: 3px; }
+    .card .card-area { margin-inline-start: auto; flex: 0 1 auto; max-width: 48%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.64rem; font-weight: 700; color: var(--sky); border-inline-start: 1px solid var(--edge); padding-inline-start: 6px; }
+    .card .card-sub { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card .mini-status { flex-wrap: nowrap; overflow: hidden; gap: 8px; font-size: 0.66rem; white-space: nowrap; }
+    .card .chip-st { flex: 0 0 auto; gap: 3px; padding: 0; border: none; background: none; }
+    .card .chip-st.open { color: #86efac; }
+    .card .chip-st.closed { color: #fda4af; }
+
+    .dock-nav { border-top: 1px solid var(--edge); }
     .dock-nav .dock-btn { padding: 3px 2px; font-size: 0.66rem; }
     .dock-nav .dock-btn i { font-size: 1.05rem; }
-    .cat-tabs { grid-template-columns: .8fr 1fr 1fr 1.3fr; }
-    /* الشاشات القصيرة: نضغط أكثر لتظهر أربعة محلات */
+
+    /* الشعار في المنتصف، وزر على كل جانب */
+    @media (max-width: 640px) {
+      .head-row { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; align-items: center; gap: 8px; }
+      .head-end { display: contents; }
+      .live-pill { display: none !important; }
+      .brand { grid-column: 2; grid-row: 1; flex-direction: column; gap: 3px; text-align: center; justify-content: center; }
+      .brand-txt { justify-items: center; line-height: 1.25; }
+      #installBtn { grid-column: 1; grid-row: 1; }
+      #adBtn { grid-column: 3; grid-row: 1; }
+    }
+
+    /* حدود واضحة داخل صفحة المحل والتخصيص */
+    .sec-block, .sec-block.zone-matches, .sec-block.menu-zone, .sec-block.reviews-zone { border: 1px solid var(--edge); border-radius: 16px; padding: 12px; background: var(--panel); }
+    .f-card { background: none; border: none; display: grid; gap: 10px; }
+    .f-row { border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); overflow: hidden; }
+    .f-row + .f-row { border-top: 1px solid var(--edge); }
+
     @media (max-width: 640px) and (max-height: 700px) {
-      header { padding: 5px 0 2px; }
-      .brand-mark { width: 30px; height: 30px; }
+      header { padding: 6px 0; }
+      .brand-mark { width: 40px; height: 40px; }
+      .brand h1 { font-size: 1.08rem !important; }
+      .brand .brand-txt p { font-size: 0.66rem; }
+      .search-row { padding-top: 7px; }
       .search-row input { height: 36px; }
-      .promo { margin-top: 5px; }
-      .promo-rail { height: 76px; }
-      .promo-slide span { padding: 10px 10px 5px; font-size: 0.76rem; }
-      .cat-tabs { margin: 5px 0; }
-      .cat-tab { min-height: 30px; padding: 2px; }
-      .grid { gap: 6px; }
-      .card .card-img { height: 70px; }
+      .promo { margin-top: 7px; }
+      .promo-rail { height: 80px; }
+      .cat-tabs { margin: 7px 0 8px; }
+      .cat-tab { min-height: 32px; }
+      .grid { gap: 10px; }
+      .card .card-img { height: 90px; }
       .card .card-body { padding: 3px 8px 4px; gap: 0; line-height: 1.45; }
       .dock-nav .dock-btn { padding: 1px 2px; gap: 0; }
     }
@@ -665,12 +703,12 @@ background: rgba(6, 11, 20, 0.76);
     <div class="wrap head-row">
       <div class="brand" id="brandHome">
         <div class="brand-mark">و</div>
-        <h1>وين نروح؟ <span class="city-txt" style="color:var(--sky)">اللاذقية</span></h1>
+        <div class="brand-txt"><h1>وين نروح؟</h1><p>دليلك في اللاذقية</p></div>
       </div>
       <div class="head-end">
         <div class="live-pill" id="livePill" style="display:none;"><span class="pulse-dot"></span><span id="liveOpenTxt"></span></div>
-        <button class="ad-btn" id="installBtn" type="button" hidden>⬇️ تثبيت</button>
-        <button class="ad-btn" id="adBtn" type="button" hidden>📣 أعلن معنا</button>
+        <button class="ad-btn" id="installBtn" type="button" hidden><i>📲</i><span>تثبيت</span></button>
+        <button class="ad-btn" id="adBtn" type="button" hidden><i>📣</i><span>أعلن معنا</span></button>
       </div>
     </div>
   </header>
@@ -1295,11 +1333,6 @@ background: rgba(6, 11, 20, 0.76);
       };
       rail.addEventListener("touchstart", loadAll, { passive: true });
       rail.addEventListener("pointerenter", loadAll);
-      // نحمّل الصور عند ظهور البطاقة، فتكون جاهزة قبل أول سحبة
-      if ("IntersectionObserver" in window) {
-        const seen = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) { loadAll(); seen.disconnect(); } }, { rootMargin: "200px" });
-        seen.observe(rail);
-      } else loadAll();
       media.querySelectorAll("[data-step]").forEach((b) => b.onclick = (e) => {
         e.stopPropagation();
         loadAll();
@@ -1321,20 +1354,17 @@ background: rgba(6, 11, 20, 0.76);
       const status = hasHours(v.hours) ? `<span class="chip-st ${isOpen(v.hours) ? "open" : "closed"}"><i></i>${isOpen(v.hours) ? "مفتوح" : "مغلق"}</span>` : "";
       const info = [
         status,
-        v.per_person ? `<span class="chip-st">👤 ${esc(v.per_person)}</span>` : (v.price_level ? `<span class="chip-st">${esc(v.price_level)}</span>` : ""),
-        v.menu_pages.length || v.menu.length || v.menu_url ? `<span class="chip-st">📋 منيو</span>` : "",
         v.matches.length || v.shows_matches_badge ? `<span class="chip-st">⚽ مباريات</span>` : "",
-        v.events.length ? `<span class="chip-st">🎉 ${esc(v.events[0].title)}</span>` : ""
+        v.events.length ? `<span class="chip-st">🎉 فعالية</span>` : ""
       ].join("");
       return `
         <div class="card-img">
           <div class="card-media" data-key="${esc(mediaKey(v))}">${img === PLACEHOLDER ? `<span class="no-img">${CAT_ICONS[v.category] || "📍"}</span>` : railHtml(v)}</div>
-          ${sponsored || v.offer_text ? `<div class="card-badges">${sponsored ? `<span class="glass-tag sponsor-tag">★ مميز</span>` : ""}${v.offer_text ? `<span class="glass-tag offer-tag">🔥 عرض</span>` : ""}</div>` : ""}
+          ${sponsored ? `<div class="card-badges"><span class="glass-tag sponsor-tag">★ مميز</span></div>` : v.offer_text ? `<div class="card-badges"><span class="glass-tag offer-tag">🔥 عرض</span></div>` : ""}
           <button class="heart-btn ${fav ? "on" : ""}" type="button" aria-label="المفضلة">${fav ? "♥" : "♡"}</button>
         </div>
         <div class="card-body">
-          <div class="card-name"><span>${esc(v.name)}</span>${v.is_verified ? VERIFIED_SVG : ""}</div>
-          <div class="card-sub">${esc([v.category, v.area].filter(Boolean).join(" • "))}</div>
+          <div class="card-name"><span>${esc(v.name)}</span>${v.is_verified ? VERIFIED_SVG : ""}<small class="card-area">${esc(v.area || v.category)}</small></div>
           ${info ? `<div class="mini-status">${info}</div>` : ""}
         </div>`;
     }
@@ -1552,7 +1582,7 @@ background: rgba(6, 11, 20, 0.76);
         $("secReviews").innerHTML = `
           <div class="happiness-choices" id="happyChoices" style="margin-top:8px;">
             <button class="happy-btn ${savedHappy === 5 ? "active" : ""}" type="button" data-happy="5"><span>😄</span><span>ممتاز</span></button>
-            <button class="happy-btn ${savedHappy === 3 ? "active" : ""}" type="button" data-happy="3"><span>🙂</span><span>جيد</span></button>
+            <button class="happy-btn ${savedHappy === 3 ? "active" : ""}" type="button" data-happy="3"><span>😊</span><span>جيد</span></button>
             <button class="happy-btn ${savedHappy === 1 ? "active" : ""}" type="button" data-happy="1"><span>😐</span><span>عادي</span></button>
           </div>`;
         $("secReviews").querySelectorAll("[data-happy]").forEach((btn) => {
@@ -1861,6 +1891,7 @@ background: rgba(6, 11, 20, 0.76);
       const key = `latakia_report_${venue.id}_${todayKey()}`;
       try { if (Number(localStorage.getItem(key)) >= 3) return showToast("وصلنا بلاغك، شكراً"); } catch (_) {}
       try {
+        if (!auth.currentUser) await signInAnonymously(auth);
         await addDoc(collection(db, "reports"), { place_id: venue.id, owner_uid: venue.owner_uid || "", place_name: venue.name.slice(0, 120), reason, note, created_at: serverTimestamp() });
         try { localStorage.setItem(key, String((Number(localStorage.getItem(key)) || 0) + 1)); } catch (_) {}
         showToast("وصلنا بلاغك، شكراً 🌷");
@@ -1901,17 +1932,30 @@ background: rgba(6, 11, 20, 0.76);
       installEvent = null; $("installBtn").hidden = true;
     };
     // ===== شريط الصور والإعلانات =====
+    // ===== مشاهد اللاذقية الافتراضية (رسوم داخل التطبيق، تعمل دون إنترنت) =====
+    const scene = (sky1, sky2, body) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="800" height="260" fill="url(#s)"/>${body}</svg>`);
+    const wave = (y, color) => `<path d="M0 ${y} q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V260 H0 Z" fill="${color}"/>`;
+    const palm = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="#0b1f1a" stroke-linecap="round" fill="none"><path d="M0 0 q6 -34 2 -70" stroke-width="7"/><path d="M2 -70 q-22 -16 -38 2 M2 -70 q22 -18 40 0 M2 -70 q-12 -26 -34 -20 M2 -70 q14 -28 34 -20 M2 -70 q0 -26 -4 -30" stroke-width="5"/></g>`;
+    const boat = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M-34 0 H34 L24 14 H-24 Z" fill="${c}"/><path d="M0 -2 V-48" stroke="#e2e8f0" stroke-width="3"/><path d="M3 -46 L30 -6 H3 Z" fill="#f8fafc"/></g>`;
+    const LATAKIA_SCENES = [
+      { title: "غروب كورنيش اللاذقية", place: "", img: scene("#3b1d6e", "#fb923c",
+        `<circle cx="250" cy="152" r="46" fill="#fde047"/>${wave(162, "#1d4ed8")}${wave(188, "#1e3a8a")}<rect y="216" width="800" height="44" fill="#1f2937"/><path d="M0 216 H800" stroke="#e5e7eb" stroke-width="3"/>${Array.from({ length: 20 }, (_, i) => `<path d="M${20 + i * 40} 216 v-14" stroke="#e5e7eb" stroke-width="3"/>`).join("")}<path d="M0 202 H800" stroke="#e5e7eb" stroke-width="3"/>${palm(610, 222, 1.3)}${palm(700, 224)}`) },
+      { title: "الشاطئ الأزرق", place: "", img: scene("#38bdf8", "#e0f2fe",
+        `<circle cx="660" cy="58" r="30" fill="#fef08a"/>${wave(128, "#0ea5e9")}${wave(158, "#0284c7")}<path d="M0 205 Q260 165 520 215 T800 205 V260 H0 Z" fill="#fde68a"/><g transform="translate(190 190)"><path d="M0 0 V46" stroke="#7c2d12" stroke-width="5"/><path d="M-52 4 Q0 -46 52 4 Z" fill="#e11d48"/><path d="M-18 -18 Q0 -34 18 -18 L20 4 H-20 Z" fill="#fff"/></g>${palm(82, 228, 1.2)}`) },
+      { title: "جبال الساحل", place: "", img: scene("#7dd3fc", "#f0f9ff",
+        `<path d="M0 170 L130 62 L230 148 L350 44 L480 156 L600 76 L800 168 V260 H0 Z" fill="#64748b"/><path d="M350 44 L322 70 L345 66 L362 80 L380 70 Z" fill="#f8fafc"/><path d="M0 190 Q160 120 330 188 T640 170 T800 186 V260 H0 Z" fill="#15803d"/><path d="M0 232 Q200 175 420 226 T800 214 V260 H0 Z" fill="#166534"/>${[70, 110, 150, 520, 565, 610, 700].map((x) => `<path d="M${x} 232 l16 -46 16 46 Z" fill="#052e16"/>`).join("")}`) },
+      { title: "ميناء اللاذقية", place: "", img: scene("#0f172a", "#1e40af",
+        `<circle cx="650" cy="56" r="24" fill="#f1f5f9"/>${[60, 150, 240, 420, 520, 740].map((x, i) => `<circle cx="${x}" cy="${30 + (i % 3) * 18}" r="2" fill="#fff"/>`).join("")}<path d="M0 150 V112 h40 v-22 h34 v36 h30 v-52 h38 v40 h46 v-28 h30 v44 h60 v20 Z" fill="#020617"/>${[52, 90, 122, 150, 196, 244].map((x) => `<rect x="${x}" y="126" width="7" height="8" fill="#fbbf24"/>`).join("")}${wave(150, "#1e3a8a")}${wave(196, "#172554")}${boat(330, 184, "#dc2626")}${boat(520, 204, "#0891b2")}${boat(690, 178, "#f59e0b")}`) }
+    ];
+
     let banners = [], promoKey = "", promoTimer = null, promoHold = 0;
     function promoSlides() {
       const ads = banners
         .map((b) => ({ img: String(b.image || "").startsWith("data:image/jpeg;base64,") ? b.image : safeUrl(b.image), title: String(b.title || ""), place: String(b.place_id || "") }))
         .filter((b) => b.img);
       if (ads.length) return ads;
-      // لا إعلانات بعد: نعرض صور المحلات المميزة
-      return allVenues
-        .filter((v) => !adExpired(v) && (isVenueVipActive(v) || v.featured_tier <= 3) && v.images[0] !== PLACEHOLDER)
-        .slice(0, 5)
-        .map((v) => ({ img: v.images[0], title: `${v.name} • ${v.area}`, place: v.id }));
+      // لا إعلانات بعد: مشاهد افتراضية من اللاذقية
+      return LATAKIA_SCENES;
     }
     function renderPromo() {
       const slides = promoSlides();
@@ -1919,7 +1963,7 @@ background: rgba(6, 11, 20, 0.76);
       $("promo").hidden = Boolean($("qInput").value.trim());
       if (key === promoKey && $("promoRail").children.length) return;
       promoKey = key;
-      const items = slides.length ? slides : [{ img: "", title: "اكتشف أماكن اللاذقية 🌊", place: "" }];
+      const items = slides;
       $("promoRail").innerHTML = items.map((x, i) => `<button class="promo-slide" type="button" data-i="${i}">${x.img ? `<img src="${esc(x.img)}" alt="" />` : ""}${x.title ? `<span>${esc(x.title)}</span>` : ""}</button>`).join("");
       $("promoDots").innerHTML = items.length > 1 ? items.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : "";
       $("promoRail").querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
@@ -1938,8 +1982,26 @@ background: rgba(6, 11, 20, 0.76);
       if (n < 2 || document.hidden || Date.now() < promoHold || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const next = rail.children[(promoIndex() + 1) % n];
       rail.scrollBy({ left: next.getBoundingClientRect().left - rail.getBoundingClientRect().left, behavior: "smooth" });
-    }, 4500);
+    }, 15000);
     $("qInput").addEventListener("input", () => { $("promo").hidden = Boolean($("qInput").value.trim()); });
+    // نمدّد شريط الصور بالمساحة الزائدة، فينتهي الصف الثاني عند الشريط السفلي تماماً
+    function fitTop() {
+      const rail = $("promoRail");
+      if (window.innerWidth > 640) { rail.style.height = ""; return; }
+      const cards = document.querySelectorAll(".grid > .card");
+      const nav = document.querySelector(".dock-nav");
+      if ($("promo").hidden || cards.length < 3 || !nav) return;
+      const bottom = cards[2].getBoundingClientRect().bottom + window.scrollY;
+      const height = rail.offsetHeight + (nav.getBoundingClientRect().top - 5) - bottom;
+      const next = `${Math.round(Math.max(72, Math.min(260, height)))}px`;
+      if (rail.style.height !== next) rail.style.height = next;
+    }
+    let fitFrame = 0;
+    const queueFit = () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitTop); };
+    new MutationObserver(queueFit).observe(document.querySelector("main"), { childList: true, subtree: true });
+    window.addEventListener("resize", queueFit);
+    document.fonts?.ready.then(queueFit);
+
     onSnapshot(doc(db, "site_settings", "banners"), (snap) => {
       banners = (snap.exists() && Array.isArray(snap.data().items)) ? snap.data().items : [];
       renderPromo();
@@ -1978,15 +2040,6 @@ background: rgba(6, 11, 20, 0.76);
 
     renderGrid(); renderPromo(); connectVipConfigFromFirestore(); connectPlacesFromFirestore();
     setInterval(renderGrid, 60000);
-  </script>
-    <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => {
-          console.log("SW error:", err);
-        });
-      });
-    }
   </script>
 
 </body>
