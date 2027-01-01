@@ -631,8 +631,7 @@
     @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; } }
     .grid > :not(.card) { grid-column: 1 / -1; }
     .card { min-width: 0; border-radius: 16px; background: var(--panel); border: 1px solid var(--edge); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
-    .card .card-img { aspect-ratio: auto; height: var(--card-img-h); border-bottom: 1px solid var(--edge); }
-    .card .no-img { font-size: 2.2rem; }
+    .card .card-img { aspect-ratio: auto; height: var(--card-h, var(--card-img-h)); border-bottom: 1px solid var(--edge); }    .card .no-img { font-size: 2.2rem; }
     .card .heart-btn { width: 30px; height: 30px; top: 6px; inset-inline-end: 6px; font-size: 0.9rem; }
     .card .card-badges { top: 6px; inset-inline-start: 6px; }
     .card .card-badges .glass-tag { font-size: 0.62rem; padding: 2px 7px; }
@@ -684,23 +683,22 @@
       .cat-tabs { margin: 6px 0 8px; }
       .cat-tab { min-height: 32px; }
       .grid { gap: 9px; }
-      .card .card-img { height: 78px; }
+.card .card-img { height: var(--card-img-h, 78px); }
       .card .card-body { padding: 3px 8px 4px; gap: 0; line-height: 1.42; }
       .dock-nav .dock-btn { padding: 1px 2px; gap: 0; }
     }
 
-    @media (max-width: 640px) {
-      header { position: relative; border: none; padding: 12px 0 34px; border-radius: 0 0 28px 28px; overflow: hidden; isolation: isolate;
-        background: linear-gradient(180deg, #0b2a4a 0%, #11527a 62%, #1b7fa0 100%); }
-      header::before { content: ""; position: absolute; z-index: -1; width: 120px; height: 120px; border-radius: 50%; left: 50%; top: -34px; transform: translateX(-50%);
-        background: radial-gradient(closest-side, rgba(251,191,36,.55), transparent); }
-      header::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 42px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 42' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q50 4 98 20 T195 20 T293 20 T390 20 V42 H0Z' fill='%23ffffff' opacity='.10'/%3E%3Cpath d='M0 30 Q50 16 98 30 T195 30 T293 30 T390 30 V42 H0Z' fill='%23ffffff' opacity='.14'/%3E%3C/svg%3E") center/100% 100%; }
+        @media (max-width: 640px) {
+      header { position: relative; border: none; padding: 12px 0 34px; border-radius: 0 0 28px 28px; background: linear-gradient(180deg, #0b2a4a 0%, #11527a 62%, #1b7fa0 100%); }
+      header::before { content: ""; position: absolute; z-index: 1; width: 120px; height: 120px; background: radial-gradient(closest-side, rgba(251,191,36,.55), transparent); }
+      header::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; }
       .brand .brand-txt p { color: #fde68a; }
-      header .ad-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+      header .ad-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
       .search-row { margin-top: -24px; position: relative; z-index: 36; padding: 0 6px; }
       .search-row input { height: 46px; border-radius: 999px; box-shadow: 0 8px 22px rgba(0,0,0,.5); border-color: rgba(56,189,248,.45); }
+      main.wrap { padding-bottom: 14px; }
     }
+
     @media (max-width: 640px) and (max-height: 700px) {
       header { padding: 6px 0 28px; border-radius: 0 0 22px 22px; }
       .search-row { margin-top: -19px; padding-top: 0; }
@@ -1568,6 +1566,11 @@
         return;
       }
       syncCards(list);
+          const g = $("venuesGrid");
+    if (g && (activeCat !== "all" || dockMode !== "all" || $("qInput").value.trim() || countActiveFilters())) {
+      g.style.maxHeight = "";
+      g.style.overflow = "";
+    }
       queueSaveLast();
       queueFit();
     }
@@ -2132,56 +2135,73 @@
     }, 15000);
     $("qInput").addEventListener("input", () => { $("promo").hidden = Boolean($("qInput").value.trim()); });
 
-            function fitTop() {
+              function fitTop() {
       const rail = $("promoRail");
-      const root = document.documentElement;
-      if (window.innerWidth > 640) {
-        rail.style.height = "";
-        root.style.removeProperty("--card-img-h");
-        root.style.removeProperty("--grid-gap");
+      const grid = $("venuesGrid");
+      const nav = document.querySelector(".dock-nav");
+      if (window.innerWidth > 640 || !rail || !grid || !nav) {
+        if (rail) rail.style.height = "";
+        if (grid) { grid.style.maxHeight = ""; grid.style.overflow = ""; }
+        document.documentElement.style.removeProperty("--card-img-h");
         return;
       }
 
-      const grid = document.querySelector(".grid");
-      const cards = [...document.querySelectorAll(".grid > .card")];
-      const nav = document.querySelector(".dock-nav");
-      const fab = $("pickForMeBtn");
-      if (!grid || cards.length < 2 || !nav) return;
+      const cards = [...grid.querySelectorAll(":scope > .card")];
+      if ($("promo").hidden || cards.length < 4) {
+        grid.style.maxHeight = "";
+        grid.style.overflow = "";
+        return;
+      }
 
-      const gap = 10;
-      root.style.setProperty("--grid-gap", `${gap}px`);
+      const navTop = nav.getBoundingClientRect().top;
+      const fabTop = $("pickForMeBtn")?.getBoundingClientRect().top ?? navTop;
+      const limit = Math.min(navTop, fabTop + 8) - 10;
 
-                  const navTop = nav.getBoundingClientRect().top;
-      const fabTop = fab ? fab.getBoundingClientRect().top : navTop;
-      const ceiling = Math.min(navTop, fabTop) - 4;
+      const row2Bottom = Math.max(
+        cards[2].getBoundingClientRect().bottom,
+        cards[3].getBoundingClientRect().bottom
+      );
+      const diff = limit - row2Bottom;
 
-      const gridTop = grid.getBoundingClientRect().top;
-      const available = ceiling - gridTop;
-      if (available <= 160) return;
+      // أولاً: تعديل ارتفاع شريط الصور ضمن مدى مريح
+      const nextRail = Math.round(Math.max(58, Math.min(245, rail.offsetHeight + diff)));
+      if (rail.style.height !== `${nextRail}px`) {
+        rail.style.height = `${nextRail}px`;
+      }
 
-      const topBodies = cards.slice(0, 4).map((c) => c.querySelector(".card-body")?.getBoundingClientRect().height || 48);
-      const row1Body = Math.max(topBodies[0] || 48, topBodies[1] || 48);
-      const row2Body = Math.max(topBodies[2] || row1Body, topBodies[3] || row1Body);
-      const avgBodyH = Math.ceil((row1Body + row2Body) / 2);
+      // ثانياً: موازنة ارتفاع صورة البطاقة لملء المساحة دون كسر الصف الثاني
+      const afterRailBottom = Math.max(
+        cards[2].getBoundingClientRect().bottom,
+        cards[3].getBoundingClientRect().bottom
+      );
+      const remaining = limit - afterRailBottom;
+      const curImg = cards[0].querySelector(".card-img")?.offsetHeight || 96;
+      const nextImg = Math.round(Math.max(72, Math.min(176, curImg + remaining / 2)));
+      document.documentElement.style.setProperty("--card-img-h", `${nextImg}px`);
 
-      const rawImgH = Math.floor((available - gap) / 2 - avgBodyH);
-      const clampedImgH = Math.max(96, Math.min(rawImgH, 195));
-      root.style.setProperty("--card-img-h", `${clampedImgH}px`);
+      // ثالثاً: قفل ارتفاع الشبكة في الحالة الابتدائية عند نهاية الصف الثاني حتى لا يطل الصف الثالث
+      requestAnimationFrame(() => {
+        const gridTop = grid.getBoundingClientRect().top;
+        const r2 = Math.max(
+          cards[2].getBoundingClientRect().bottom,
+          cards[3].getBoundingClientRect().bottom
+        );
+        const lockH = Math.max(180, Math.floor(r2 - gridTop + 2));
+        grid.style.maxHeight = `${lockH}px`;
+        grid.style.overflow = "hidden";
+      });
     }
     let fitFrame = 0;
-    const queueFit = () => {
-      cancelAnimationFrame(fitFrame);
-      fitFrame = requestAnimationFrame(() => {
-        fitTop();
-        requestAnimationFrame(fitTop);
-      });
-    };
+    const queueFit = () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitTop); };
     new MutationObserver(queueFit).observe(document.querySelector("main"), { childList: true, subtree: true });
-    if (typeof ResizeObserver !== "undefined") {
-      const gridRo = new ResizeObserver(queueFit);
-      gridRo.observe(document.querySelector(".grid"));
-    }
     window.addEventListener("resize", queueFit);
+        window.addEventListener("scroll", () => {
+      const grid = $("venuesGrid");
+      if (window.scrollY > 12 && grid) {
+        grid.style.maxHeight = "";
+        grid.style.overflow = "";
+      }
+    }, { passive: true });
     document.fonts?.ready.then(queueFit);
 
     onSnapshot(doc(db, "site_settings", "banners"), (snap) => {
