@@ -679,7 +679,8 @@
       .search-row { padding-top: 7px; }
       .search-row input { height: 36px; }
       .promo { margin-top: 7px; }
-      .promo-rail { height: 74px; }
+            .promo-rail { height: auto; aspect-ratio: 1200 / 450; max-height: 152px; }
+      .promo-rail img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
       .cat-tabs { margin: 6px 0 8px; }
       .cat-tab { min-height: 32px; }
       .grid { gap: 9px; }
@@ -2164,29 +2165,39 @@
       const diff = limit - row2Bottom;
 
       // أولاً: تعديل ارتفاع شريط الصور ضمن مدى مريح
-      const nextRail = Math.round(Math.max(58, Math.min(245, rail.offsetHeight + diff)));
-      if (rail.style.height !== `${nextRail}px`) {
-        rail.style.height = `${nextRail}px`;
+            const railH = Math.round(Math.min(152, Math.max(116, rail.getBoundingClientRect().width * (450 / 1200))));
+      if (rail.style.height !== `${railH}px`) {
+        rail.style.height = `${railH}px`;
       }
 
-      // ثانياً: موازنة ارتفاع صورة البطاقة لملء المساحة دون كسر الصف الثاني
       const afterRailBottom = Math.max(
         cards[2].getBoundingClientRect().bottom,
         cards[3].getBoundingClientRect().bottom
       );
       const remaining = limit - afterRailBottom;
       const curImg = cards[0].querySelector(".card-img")?.offsetHeight || 96;
-      const nextImg = Math.round(Math.max(72, Math.min(176, curImg + remaining / 2)));
+      const nextImg = Math.round(Math.max(82, Math.min(220, curImg + remaining / 2)));
       document.documentElement.style.setProperty("--card-img-h", `${nextImg}px`);
 
       // ثالثاً: قفل ارتفاع الشبكة في الحالة الابتدائية عند نهاية الصف الثاني حتى لا يطل الصف الثالث
-      requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
         const gridTop = grid.getBoundingClientRect().top;
-        const r2 = Math.max(
+        const c3 = cards[2].getBoundingClientRect();
+        const c4 = cards[3].getBoundingClientRect();
+        const r2Bottom = Math.max(c3.bottom, c4.bottom);
+
+        const overflow = r2Bottom - limit;
+        if (overflow > 1) {
+          const curH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-img-h")) || 110;
+          const fixedH = Math.max(68, Math.round(curH - overflow / 2 - 2));
+          document.documentElement.style.setProperty("--card-img-h", `${fixedH}px`);
+        }
+
+        const finalR2 = Math.max(
           cards[2].getBoundingClientRect().bottom,
           cards[3].getBoundingClientRect().bottom
         );
-        const lockH = Math.max(180, Math.floor(r2 - gridTop + 2));
+        const lockH = Math.max(180, Math.min(limit - gridTop, Math.ceil(finalR2 - gridTop + 4)));
         grid.style.maxHeight = `${lockH}px`;
         grid.style.overflow = "hidden";
       });
