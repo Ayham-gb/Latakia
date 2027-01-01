@@ -103,11 +103,10 @@
       .brand h1 .city-txt { display: none; }
     }
 
-    /* بوابة البحث والفلاتر بأسلوب دوبيزل */
     .filter-gate {
       margin: 14px 0 12px;
       display: grid; gap: 10px;
-      background: rgba(13, 22, 38, 0.84);      border: 1px solid var(--line); border-radius: 18px; padding: 11px;
+      background: rgba(13, 22, 38, 0.84); border: 1px solid var(--line); border-radius: 18px; padding: 11px;
     }
     .gate-top {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
@@ -176,10 +175,10 @@
     .offers-portal-banner h2 { font-size: 0.95rem; font-weight: 900; color: #fde68a; }
     .offers-portal-banner p { font-size: 0.76rem; color: #cbd5e1; }
 
-    /* لوحة الفلاتر المنبثقة (Bottom Sheet / Modal) */
     .sheet-backdrop {
       position: fixed; inset: 0; z-index: 65; display: none; align-items: flex-end; justify-content: center;
-      background: rgba(2, 6, 14, 0.76);    }
+      background: rgba(2, 6, 14, 0.76);
+    }
     .sheet-backdrop.open { display: flex; }
     .sheet-panel {
       width: 100%; max-width: 680px; max-height: 86vh; overflow-y: auto;
@@ -234,7 +233,6 @@
       display: flex; width: 100%; height: 100%;
       transform: translate3d(calc(var(--slide, 0) * 100%), 0, 0);
       transition: transform .34s cubic-bezier(0.22, 1, 0.36, 1);
-     
     }
     .cover-track.dragging { transition: none; }
     .cover-slide { flex: 0 0 100%; width: 100%; height: 100%; }
@@ -245,7 +243,7 @@
     }
     .cover-top { position: absolute; inset: 10px 10px auto 10px; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .glass-tag {
-background: rgba(6, 11, 20, 0.76);
+      background: rgba(6, 11, 20, 0.76);
       border: 1px solid rgba(255,255,255,0.18); color: #f8fafc;
       border-radius: 999px; padding: 3px 9px; font-size: 0.7rem; font-weight: 800;
       display: inline-flex; align-items: center; gap: 4px;
@@ -293,7 +291,8 @@ background: rgba(6, 11, 20, 0.76);
       position: fixed; inset: 0; z-index: 70;
       display: flex; visibility: hidden; pointer-events: none;
       align-items: center; justify-content: center;
-      padding: 16px; background: rgba(2, 6, 14, 0.92);      opacity: 0; transition: opacity .26s ease, visibility .26s ease;
+      padding: 16px; background: rgba(2, 6, 14, 0.92);
+      opacity: 0; transition: opacity .26s ease, visibility .26s ease;
     }
     .story-backdrop.open { visibility: visible; pointer-events: auto; opacity: 1; }
     .story-sheet {
@@ -331,7 +330,6 @@ background: rgba(6, 11, 20, 0.76);
       display: flex; width: 100%; height: 100%;
       transform: translate3d(calc(var(--slide, 0) * 100%), 0, 0);
       transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1);
-     
     }
     .story-track.dragging { transition: none; }
     .story-slide { flex: 0 0 100%; width: 100%; height: 100%; }
@@ -384,7 +382,6 @@ background: rgba(6, 11, 20, 0.76);
     #storyOfferBox { background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.08)); border: 1px solid rgba(245, 158, 11, 0.45); border-inline-start: 4px solid rgba(245, 158, 11, 0.95); }
     .price-tag { color: #e0f2fe; font-weight: 900; font-size: 0.78rem; white-space: nowrap; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); padding: 4px 10px; border-radius: 999px; }
 
-    /* مؤشر السعادة */
     .happiness-meter { height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
     .happiness-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint)); transition: width .35s ease; }
     .happiness-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
@@ -414,7 +411,7 @@ background: rgba(6, 11, 20, 0.76);
     .dock-nav {
       position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 45;
       display: flex; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
-      background: rgba(9, 15, 28, 0.94);border: 1px solid var(--line);
+      background: rgba(9, 15, 28, 0.94); border: 1px solid var(--line);
     }
     .dock-nav::-webkit-scrollbar { display: none; }
     .dock-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -551,7 +548,6 @@ background: rgba(6, 11, 20, 0.76);
     .card { transition: transform .12s ease, border-color .35s ease, box-shadow .35s ease; }
     .card.glow { border-color: rgba(56,189,248,0.55); box-shadow: 0 0 24px rgba(56,189,248,0.18); }
 
-    /* شاشة التخصيص */
     .sheet-body { gap: 0; padding: 4px 16px 18px; }
     .f-title { margin: 16px 4px 8px; font-size: 0.78rem; font-weight: 900; color: var(--muted); }
     .f-card { border-radius: 18px; background: #101b30; overflow: hidden; }
@@ -585,7 +581,6 @@ background: rgba(6, 11, 20, 0.76);
     .rail-arrow.next { left: 8px; }
     @media (hover: hover) and (pointer: fine) { .rail-arrow { display: block; } }
 
-    /* شاشة التخصيص */
     .sheet-panel .sheet-body { display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 16px 24px; }
     .sheet-head, .sheet-actions { flex: 0 0 auto; }
     .f-card { overflow: visible; }
@@ -597,8 +592,7 @@ background: rgba(6, 11, 20, 0.76);
     #reportOther[hidden] { display: none !important; }
     #reportNote { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #0b1226; color: var(--ink); font-size: 16px; padding: 10px; resize: vertical; }
 
-    /* ===== واجهة مرتبة: رأس واضح، حدود فاصلة، وأربعة محلات ===== */
-    :root { --edge: rgba(148, 163, 184, 0.30); --panel: #111c33; }
+    :root { --edge: rgba(148, 163, 184, 0.30); --panel: #111c33; --card-img-h: clamp(92px, calc(13.5vh + 14px), 156px); --grid-gap: 12px; }
 
     header { padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--edge); }
     .brand { gap: 10px; min-width: 0; }
@@ -633,12 +627,11 @@ background: rgba(6, 11, 20, 0.76);
     .cat-tab.on { background: var(--sky); color: #04101f; }
 
     .list-head { display: none; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); align-items: stretch; }
     @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; } }
     .grid > :not(.card) { grid-column: 1 / -1; }
     .card { min-width: 0; border-radius: 16px; background: var(--panel); border: 1px solid var(--edge); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
-    /* ارتفاع الصورة يُحسب من الشاشة ليظهر صفّان كاملان */
-    .card .card-img { aspect-ratio: auto; height: clamp(106px, calc(15vh + 20px), 170px); border-bottom: 1px solid var(--edge); }
+    .card .card-img { aspect-ratio: auto; height: var(--card-img-h); border-bottom: 1px solid var(--edge); }
     .card .no-img { font-size: 2.2rem; }
     .card .heart-btn { width: 30px; height: 30px; top: 6px; inset-inline-end: 6px; font-size: 0.9rem; }
     .card .card-badges { top: 6px; inset-inline-start: 6px; }
@@ -664,7 +657,6 @@ background: rgba(6, 11, 20, 0.76);
     .dock-nav .dock-btn { padding: 3px 2px; font-size: 0.66rem; }
     .dock-nav .dock-btn i { font-size: 1.05rem; }
 
-    /* الشعار في المنتصف، وزر على كل جانب */
     @media (max-width: 640px) {
       .head-row { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; align-items: center; gap: 8px; }
       .head-end { display: contents; }
@@ -675,7 +667,6 @@ background: rgba(6, 11, 20, 0.76);
       #adBtn { grid-column: 3; grid-row: 1; }
     }
 
-    /* حدود واضحة داخل صفحة المحل والتخصيص */
     .sec-block, .sec-block.zone-matches, .sec-block.menu-zone, .sec-block.reviews-zone { border: 1px solid var(--edge); border-radius: 16px; padding: 12px; background: var(--panel); }
     .f-card { background: none; border: none; display: grid; gap: 10px; }
     .f-row { border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); overflow: hidden; }
@@ -693,12 +684,11 @@ background: rgba(6, 11, 20, 0.76);
       .cat-tabs { margin: 7px 0 8px; }
       .cat-tab { min-height: 32px; }
       .grid { gap: 10px; }
-      .card .card-img { height: 90px; }
+      .card .card-img { height: 84px; }
       .card .card-body { padding: 3px 8px 4px; gap: 0; line-height: 1.45; }
       .dock-nav .dock-btn { padding: 1px 2px; gap: 0; }
     }
 
-    /* رأس بحر اللاذقية: شمس وأمواج، والبحث متداخل مع حافته */
     @media (max-width: 640px) {
       header { position: relative; border: none; padding: 12px 0 34px; border-radius: 0 0 28px 28px; overflow: hidden; isolation: isolate;
         background: linear-gradient(180deg, #0b2a4a 0%, #11527a 62%, #1b7fa0 100%); }
@@ -735,15 +725,32 @@ background: rgba(6, 11, 20, 0.76);
       border: none; border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: .8rem; cursor: pointer;
       background: #fbbf24; color: #1c1300; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
     .update-btn[hidden] { display: none; }
-    /* «اختر لي» طافٍ في منتصف الشريط */
+
+    /* «اختر لي» طافٍ في منتصف الشريط — خلفية مصمتة تحجب ما وراءه مع تنفس ضوئي في محيطه */
     .dock-nav { grid-template-columns: repeat(5, 1fr); overflow: visible; }
-    .pick-fab { width: 60px; height: 60px; justify-self: center; align-self: start; margin-top: -26px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
-      font-size: 1.6rem; border: 4px solid var(--bg); background: linear-gradient(135deg, #fbbf24, #f59e0b 40%, #38bdf8); animation: fab 2.6s ease-in-out infinite; }
+    .pick-fab {
+      width: 60px; height: 60px; justify-self: center; align-self: start; margin-top: -26px;
+      border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 1.6rem;
+      background: radial-gradient(circle at 35% 28%, #1a2d4d, #0a1120 75%);
+      color: var(--ink);
+      border: 2px solid rgba(56, 189, 248, 0.78);
+      box-shadow: 0 0 0 4px #0a1120, 0 0 18px rgba(56, 189, 248, 0.48), 0 0 34px rgba(245, 158, 11, 0.28);
+      animation: pickBreath 3.2s ease-in-out infinite;
+    }
     .pick-fab span { display: block; line-height: 1; }
     .pick-fab:active { transform: scale(.92); }
     .pick-fab.roll span { animation: roll .65s ease-in-out; }
     @keyframes roll { to { transform: rotate(720deg); } }
-    @keyframes fab { 0%, 100% { box-shadow: 0 8px 20px rgba(245,158,11,.4); } 50% { box-shadow: 0 8px 30px 5px rgba(56,189,248,.55); } }
+    @keyframes pickBreath {
+      0%, 100% {
+        border-color: rgba(56, 189, 248, 0.58);
+        box-shadow: 0 0 0 4px #0a1120, 0 0 12px rgba(56, 189, 248, 0.30), 0 0 22px rgba(245, 158, 11, 0.16);
+      }
+      50% {
+        border-color: rgba(251, 191, 36, 0.88);
+        box-shadow: 0 0 0 4px #0a1120, 0 0 24px rgba(56, 189, 248, 0.65), 0 0 42px rgba(245, 158, 11, 0.36);
+      }
+    }
     @media (prefers-reduced-motion: reduce) { .pick-fab, .pick-fab.roll span { animation: none; } }
     .cta-dock .cta-next { background: linear-gradient(135deg, #fbbf24, #f59e0b 40%, #38bdf8); color: #04101f; border: none; font-weight: 900; }
     .toast { bottom: calc(108px + env(safe-area-inset-bottom)); }
@@ -969,7 +976,6 @@ background: rgba(6, 11, 20, 0.76);
       measurementId: "G-H4QRG9T4P3"
     };
 
-    // اسم مستقل حتى لا يتأثر دخول المدير أو المالك في المتصفح نفسه
     const app = initializeApp(firebaseConfig, "visitor");
     const auth = getAuth(app);
     const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
@@ -987,7 +993,6 @@ background: rgba(6, 11, 20, 0.76);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
     const FAV_KEY = "latakia_favs_v1";
-    const FILTER_KEY = "latakia_filters_v3";
     function readFavs() {
       try {
         const parsed = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -1111,7 +1116,7 @@ background: rgba(6, 11, 20, 0.76);
       return e <= s ? (nowMin >= s || nowMin < e) : (nowMin >= s && nowMin < e);
     }
 
-    const SHOW_SAMPLE_MENU = true; // منيو للمعاينة أثناء التطوير. اجعلها false قبل الإطلاق
+    const SHOW_SAMPLE_MENU = true;
     const EVENT_TYPES = { party: "🎤 حفلة أو عزف", contest: "🎮 بطولة", deal: "🔥 عرض محدود", dish: "🍴 صنف جديد", family: "👨‍👩‍👧 نشاط عائلي", occasion: "🎉 مناسبة" };
     const todayKey = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ_LATAKIA }).format(new Date());
     const liveEvents = (list) => (Array.isArray(list) ? list : []).filter((e) => e && e.title && e.date && e.date >= todayKey()).sort((a, b) => `${a.date}${a.time || ""}`.localeCompare(`${b.date}${b.time || ""}`));
@@ -1127,7 +1132,6 @@ background: rgba(6, 11, 20, 0.76);
       supports_reservation: "حجز مسبق", seating_outdoor: "جلسات خارجية",
       family_friendly: "عائلات", wifi_available: "واي فاي", power_backup: "طاقة بديلة"
     };
-    // يقبل روابط http و https فقط (يمنع روابط javascript: الضارة)
     const safeUrl = (u) => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
     function waNumber(raw) {
       let n = String(raw || "").replace(/\D/g, "").replace(/^00/, "");
@@ -1137,7 +1141,6 @@ background: rgba(6, 11, 20, 0.76);
 
     const hasHours = (h) => /\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}/.test(String(h || ""));
 
-        // العدّادات في سجل صغير مستقل (place_stats) ويُضاف إليها القديم المحفوظ مع المحل
     let placeStats = new Map(), statsAsked = false;
     function applyStats(v) {
       const x = placeStats.get(v.id);
@@ -1226,7 +1229,6 @@ background: rgba(6, 11, 20, 0.76);
       };
     }
 
-
     function getVenueAllPerks(v) {
       const set = new Set((v.perks || []).map((p) => String(p).trim()).filter(Boolean));
       (v.extra_perks || []).forEach((p) => set.add(p));
@@ -1281,7 +1283,7 @@ background: rgba(6, 11, 20, 0.76);
     const isOpenNow = (v) => hasHours(v.hours) && isOpen(v.hours);
     const currentFilters = () => ({ cat: activeCat, mode: dockMode, area: activeArea, price: activePrice, sort: sortMode, open: openOnly, perks: selectedPerks });
 
-       function getList(f = currentFilters()) {
+    function getList(f = currentFilters()) {
       const q = ($("qInput").value || "").trim().toLowerCase();
       const priceRank = { "$": 1, "$$": 2, "$$$": 3 };
       const scoreQuery = (v) => {
@@ -1381,7 +1383,6 @@ background: rgba(6, 11, 20, 0.76);
           actions_24h: increment(1),
           last_interaction_at: serverTimestamp()
         };
-        // إن لم تُنشر القواعد الجديدة بعد نكتب بالطريقة القديمة
         await setDoc(doc(db, "place_stats", venueId), data, { merge: true })
           .catch(() => setDoc(doc(db, "places", venueId), data, { merge: true }));
       } catch (_) {}
@@ -1471,7 +1472,6 @@ background: rgba(6, 11, 20, 0.76);
       saveFavs(); renderGrid();
     }
 
-    // لا نمسح القائمة: نعدّل البطاقات التي تغيّرت فقط، وتبقى الصور في مكانها
     function syncCards(list) {
       const grid = $("venuesGrid");
       grid.querySelectorAll(":scope > :not(.card), :scope > .ghost").forEach((el) => el.remove());
@@ -1486,7 +1486,6 @@ background: rgba(6, 11, 20, 0.76);
           const oldMedia = el.querySelector(".card-media");
           el._html = html; el.innerHTML = html;
           const newMedia = el.querySelector(".card-media");
-          // إذا لم تتغير الصور نُبقي العنصر نفسه، فلا وميض ولا رجوع لأول صورة
           if (oldMedia && oldMedia.dataset.key === newMedia.dataset.key) newMedia.replaceWith(oldMedia);
           else bindRail(newMedia, v);
         }
@@ -1554,13 +1553,6 @@ background: rgba(6, 11, 20, 0.76);
       }, 1500);
     }
 
-    // ===== نافذة «على كيفك» =====
-    const SERVICE_GROUPS = [
-      ["🛋️ الراحة", ["كهرباء 24/7", "تدفئة", "تكييف", "واي فاي", "شحن"]],
-      ["✨ الأجواء", ["عائلات", "إطلالة بحر", "جلسات خارجية", "أراكيل", "لغير المدخنين", "غرف VIP", "مباريات"]],
-      ["🤝 التسهيلات", ["حجز مسبق", "دفع إلكتروني", "باركنغ"]]
-    ];
-
     let openSec = "";
     function row(id, icon, color, title, value, isSet, options) {
       const open = openSec === id;
@@ -1573,12 +1565,7 @@ background: rgba(6, 11, 20, 0.76);
         ${open ? `<div class="f-opts">${options}</div>` : ""}
       </div>`;
     }
-    function single(key, icon, color, title, options) {
-      const current = options.find((o) => o[0] === draft[key]) || options[0];
-      return row(key, icon, color, title, current[1], draft[key] !== options[0][0], options.map(([v, l]) => pill(key, v, esc(l), draft[key] === v)).join(""));
-    }
     const pill = (key, value, label, on) => `<button class="choice-pill ${on ? "on" : ""}" type="button" data-k="${key}" data-v="${esc(value)}">${label}</button>`;
-    const section = (title, rows) => rows ? `<div class="f-title">${title}</div><div class="f-card">${rows}</div>` : "";
 
     function paintSheet() {
       const areas = [...new Set(allVenues.map((v) => v.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
@@ -1788,7 +1775,6 @@ background: rgba(6, 11, 20, 0.76);
       overlayStack.push({ name, hide });
       history.pushState({ overlay: name }, "");
     }
-    // الإغلاق من داخل التطبيق يمر عبر سجل المتصفح ليبقى متطابقاً مع زر الرجوع
     function dismiss(name) {
       if (goingBack || overlayStack[overlayStack.length - 1]?.name !== name) return;
       goingBack = true;
@@ -1798,7 +1784,7 @@ background: rgba(6, 11, 20, 0.76);
     const openModal = (id) => { $(id).classList.add("open"); openOverlay(id, () => $(id).classList.remove("open")); };
     const hideZoom = () => { $("zoomBox").style.display = "none"; };
 
-        function openStory(v, start = 0, originEl = null, fromPickForMe = false) {
+    function openStory(v, start = 0, originEl = null, fromPickForMe = false) {
       if (!v) return;
       clearTimeout(storyCloseTimer);
       v = { ...v };
@@ -1842,8 +1828,6 @@ background: rgba(6, 11, 20, 0.76);
       $("secMatchesWrap").style.display = activeMatches.length ? "grid" : "none";
       $("secMatches").innerHTML = activeMatches.map((m) => `<div class="menu-card"><div><strong>${esc(m.team_a)} × ${esc(m.team_b)}</strong><div class="info-label">${esc(m.league || "")} ${m.note ? "• " + esc(m.note) : ""}</div></div><span class="price-tag">${esc(formatMatchSchedule(m))}</span></div>`).join("");
 
-      const menuList = Array.isArray(v.menu) ? v.menu : [];
-      const hasExplicitPopular = menuList.some((m) => Boolean(m?.popular || m?.is_popular || m?.top_pick || m?.best_seller));
       $("secMenu").innerHTML = "";
       const showSample = SHOW_SAMPLE_MENU && !v.menu_pages.length && !v.menu_url;
       renderMenuPages(showSample ? SAMPLE_MENU : [], showSample);
@@ -2016,7 +2000,7 @@ background: rgba(6, 11, 20, 0.76);
     $("reportClose").onclick = () => dismiss("reportModal");
     $("installClose").onclick = () => dismiss("installModal");
 
-        async function sendReport(venue, reason, note) {
+    async function sendReport(venue, reason, note) {
       dismiss("reportModal");
       const key = `latakia_report_${venue.id}_${todayKey()}`;
       try { if (Number(localStorage.getItem(key)) >= 3) return showToast("وصلنا بلاغك، شكراً"); } catch (_) {}
@@ -2048,7 +2032,6 @@ background: rgba(6, 11, 20, 0.76);
       openModal("reportModal");
     };
 
-    // ===== تثبيت التطبيق =====
     let installEvent = null;
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -2061,8 +2044,7 @@ background: rgba(6, 11, 20, 0.76);
       await installEvent.userChoice;
       installEvent = null; $("installBtn").hidden = true;
     };
-    // ===== شريط الصور والإعلانات =====
-    // ===== مشاهد اللاذقية الافتراضية (رسوم داخل التطبيق، تعمل دون إنترنت) =====
+
     const scene = (sky1, sky2, body) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="800" height="260" fill="url(#s)"/>${body}</svg>`);
     const wave = (y, color) => `<path d="M0 ${y} q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V260 H0 Z" fill="${color}"/>`;
     const palm = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="#0b1f1a" stroke-linecap="round" fill="none"><path d="M0 0 q6 -34 2 -70" stroke-width="7"/><path d="M2 -70 q-22 -16 -38 2 M2 -70 q22 -18 40 0 M2 -70 q-12 -26 -34 -20 M2 -70 q14 -28 34 -20 M2 -70 q0 -26 -4 -30" stroke-width="5"/></g>`;
@@ -2084,7 +2066,6 @@ background: rgba(6, 11, 20, 0.76);
         .map((b) => ({ img: String(b.image || "").startsWith("data:image/jpeg;base64,") ? b.image : safeUrl(b.image), title: String(b.title || ""), place: String(b.place_id || "") }))
         .filter((b) => b.img);
       if (ads.length) return ads;
-      // لا إعلانات بعد: مشاهد افتراضية من اللاذقية
       return LATAKIA_SCENES;
     }
     function renderPromo() {
@@ -2114,18 +2095,39 @@ background: rgba(6, 11, 20, 0.76);
       rail.scrollBy({ left: next.getBoundingClientRect().left - rail.getBoundingClientRect().left, behavior: "smooth" });
     }, 15000);
     $("qInput").addEventListener("input", () => { $("promo").hidden = Boolean($("qInput").value.trim()); });
-    // نمدّد شريط الصور بالمساحة الزائدة، فينتهي الصف الثاني عند الشريط السفلي تماماً
+
     function fitTop() {
       const rail = $("promoRail");
-      if (window.innerWidth > 640) { rail.style.height = ""; return; }
-      const cards = document.querySelectorAll(".grid > .card");
+      const root = document.documentElement;
+      if (window.innerWidth > 640) {
+        rail.style.height = "";
+        root.style.removeProperty("--card-img-h");
+        root.style.removeProperty("--grid-gap");
+        return;
+      }
+      const cards = [...document.querySelectorAll(".grid > .card")];
       const nav = document.querySelector(".dock-nav");
-      if ($("promo").hidden || cards.length < 3 || !nav) return;
-      const bottom = cards[2].getBoundingClientRect().bottom + window.scrollY;
-      const limit = Math.min(nav.getBoundingClientRect().top, $("pickForMeBtn").getBoundingClientRect().top + 4);
-      const height = rail.offsetHeight + (limit - 5) - bottom;
-      const next = `${Math.round(Math.max(58, Math.min(260, height)))}px`;
-      if (rail.style.height !== next) rail.style.height = next;
+      const fab = $("pickForMeBtn");
+      if ($("promo").hidden || cards.length < 2 || !nav) return;
+
+      const fabTop = fab ? fab.getBoundingClientRect().top : nav.getBoundingClientRect().top;
+      const ceiling = Math.min(nav.getBoundingClientRect().top, fabTop) - 10;
+      const secondRowCard = cards[Math.min(3, cards.length - 1)];
+      let overflow = secondRowCard.getBoundingClientRect().bottom - ceiling;
+
+      if (overflow > 0) {
+        const nextRail = Math.max(54, rail.offsetHeight - overflow);
+        rail.style.height = `${Math.round(nextRail)}px`;
+        overflow = secondRowCard.getBoundingClientRect().bottom - ceiling;
+      }
+
+      if (overflow > 0) {
+        const imgEl = secondRowCard.querySelector(".card-img");
+        const curH = imgEl ? imgEl.getBoundingClientRect().height : 110;
+        const nextH = Math.max(72, curH - (overflow / 2) - 2);
+        root.style.setProperty("--card-img-h", `${Math.round(nextH)}px`);
+        root.style.setProperty("--grid-gap", "8px");
+      }
     }
     let fitFrame = 0;
     const queueFit = () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitTop); };
