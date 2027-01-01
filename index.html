@@ -8,6 +8,11 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" href="icon-192.png" />
   <title>وين نروح؟ | تجربة اللاذقية التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -692,6 +697,57 @@ background: rgba(6, 11, 20, 0.76);
       .card .card-body { padding: 3px 8px 4px; gap: 0; line-height: 1.45; }
       .dock-nav .dock-btn { padding: 1px 2px; gap: 0; }
     }
+
+    /* رأس بحر اللاذقية: شمس وأمواج، والبحث متداخل مع حافته */
+    @media (max-width: 640px) {
+      header { position: relative; border: none; padding: 12px 0 34px; border-radius: 0 0 28px 28px; overflow: hidden; isolation: isolate;
+        background: linear-gradient(180deg, #0b2a4a 0%, #11527a 62%, #1b7fa0 100%); }
+      header::before { content: ""; position: absolute; z-index: -1; width: 120px; height: 120px; border-radius: 50%; left: 50%; top: -34px; transform: translateX(-50%);
+        background: radial-gradient(closest-side, rgba(251,191,36,.55), transparent); }
+      header::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 42px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 42' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q50 4 98 20 T195 20 T293 20 T390 20 V42 H0Z' fill='%23ffffff' opacity='.10'/%3E%3Cpath d='M0 30 Q50 16 98 30 T195 30 T293 30 T390 30 V42 H0Z' fill='%23ffffff' opacity='.14'/%3E%3C/svg%3E") center/100% 100%; }
+      .brand .brand-txt p { color: #fde68a; }
+      header .ad-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+      .search-row { margin-top: -24px; position: relative; z-index: 36; padding: 0 6px; }
+      .search-row input { height: 46px; border-radius: 999px; box-shadow: 0 8px 22px rgba(0,0,0,.5); border-color: rgba(56,189,248,.45); }
+    }
+    @media (max-width: 640px) and (max-height: 700px) {
+      header { padding: 6px 0 28px; border-radius: 0 0 22px 22px; }
+      .search-row { margin-top: -19px; padding-top: 0; }
+      .search-row input { height: 38px; }
+    }
+    .card-marks { position: absolute; top: 6px; inset-inline-start: 6px; z-index: 3; display: flex; gap: 4px; align-items: center; }
+    .beat, .mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(5,10,20,.72); color: #fff; font-size: .7rem; }
+    .mark .hookah-svg { width: 14px; height: 14px; }
+    .beat::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgb(var(--g)); animation: beat 2.4s ease-in-out infinite; }
+    .beat.open { --g: 34,197,94; }
+    .beat.closed { --g: 239,68,68; }
+    @keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--g), 0); } 50% { box-shadow: 0 0 9px 5px rgba(var(--g), .65); } }
+    @media (prefers-reduced-motion: reduce) { .beat::after { animation: none; } }
+    .card .is-closed .card-media { filter: grayscale(.55) brightness(.75); }
+    .card .card-badges { top: auto; bottom: 12px; inset-inline-start: 6px; }
+    .card .heart-btn.on { color: #fbbf24; border-color: #fbbf24; }
+    .card .heart-btn.on svg { fill: currentColor; }
+    .card .card-sub { color: var(--sky); font-weight: 700; font-size: .68rem; }
+    .cat-tab i, .dock-nav .dock-btn i { display: grid; place-items: center; }
+    .cta-dock .cta-next { order: 99; flex-basis: 100%; }
+    .update-btn { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); bottom: calc(82px + env(safe-area-inset-bottom)); white-space: nowrap;
+      border: none; border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: .8rem; cursor: pointer;
+      background: #fbbf24; color: #1c1300; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+    .update-btn[hidden] { display: none; }
+    /* «اختر لي» طافٍ في منتصف الشريط */
+    .dock-nav { grid-template-columns: repeat(5, 1fr); overflow: visible; }
+    .pick-fab { width: 60px; height: 60px; justify-self: center; align-self: start; margin-top: -26px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+      font-size: 1.6rem; border: 4px solid var(--bg); background: linear-gradient(135deg, #fbbf24, #f59e0b 40%, #38bdf8); animation: fab 2.6s ease-in-out infinite; }
+    .pick-fab span { display: block; line-height: 1; }
+    .pick-fab:active { transform: scale(.92); }
+    .pick-fab.roll span { animation: roll .65s ease-in-out; }
+    @keyframes roll { to { transform: rotate(720deg); } }
+    @keyframes fab { 0%, 100% { box-shadow: 0 8px 20px rgba(245,158,11,.4); } 50% { box-shadow: 0 8px 30px 5px rgba(56,189,248,.55); } }
+    @media (prefers-reduced-motion: reduce) { .pick-fab, .pick-fab.roll span { animation: none; } }
+    .cta-dock .cta-next { background: linear-gradient(135deg, #fbbf24, #f59e0b 40%, #38bdf8); color: #04101f; border: none; font-weight: 900; }
+    .toast { bottom: calc(108px + env(safe-area-inset-bottom)); }
+    .update-btn { bottom: calc(108px + env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body>
@@ -722,10 +778,10 @@ background: rgba(6, 11, 20, 0.76);
       <div class="promo-dots" id="promoDots"></div>
     </section>
     <nav class="cat-tabs" id="catTabs">
-      <button class="cat-tab on" type="button" data-cat="all"><i>✨</i>الكل</button>
-      <button class="cat-tab" type="button" data-cat="مطاعم"><i>🍴</i>مطاعم</button>
-      <button class="cat-tab" type="button" data-cat="كافيهات"><i>☕</i>كافيهات</button>
-      <button class="cat-tab" type="button" data-cat="صالات ألعاب"><i>🎮</i>صالات ألعاب</button>
+      <button class="cat-tab on" type="button" data-cat="all"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></i>الكل</button>
+      <button class="cat-tab" type="button" data-cat="مطاعم"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11M17 21V3c-2.5 1.5-3.5 4.5-3.5 8.5H17"/></svg></i>مطاعم</button>
+      <button class="cat-tab" type="button" data-cat="كافيهات"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.5a2.5 2.5 0 0 1 0 5h-2M8 3c-1.2 1.4 1.2 2.6 0 4M12.5 3c-1.2 1.4 1.2 2.6 0 4"/></svg></i>كافيهات</button>
+      <button class="cat-tab" type="button" data-cat="صالات ألعاب"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h8a6 6 0 0 1 5.8 7.5l-.6 2.3a2.4 2.4 0 0 1-4.1 1L15 15.5H9l-2.1 2.3a2.4 2.4 0 0 1-4.1-1l-.6-2.3A6 6 0 0 1 8 7zM8 10v3M6.5 11.5h3M15.5 10.5h.01M17.5 12.5h.01"/></svg></i>صالات ألعاب</button>
     </nav>
 
     <section class="results-bar" id="resultsBar">
@@ -839,10 +895,11 @@ background: rgba(6, 11, 20, 0.76);
   </div>
 
   <nav class="dock-nav">
-    <button class="dock-btn on" id="navHome" type="button"><i>🏠</i>الرئيسية</button>
+    <button class="dock-btn on" id="navHome" type="button"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></i>الرئيسية</button>
     <button class="dock-btn" id="openFilterSheetBtn" type="button"><i><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></i>تخصيص<span class="filter-badge" id="filterCountBadge">0</span></button>
-    <button class="dock-btn" id="pickForMeBtn" type="button"><i>🎲</i>اختر لي</button>
-    <button class="dock-btn" id="navSaved" type="button"><i>♥</i>المفضلة</button>
+    <button class="pick-fab" id="pickForMeBtn" type="button" aria-label="اختر لي" title="اختر لي"><span>🎲</span></button>
+    <button class="dock-btn" id="navSaved" type="button"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></i>المفضلة</button>
+    <button class="dock-btn" id="navMatches" type="button"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 8V3M15.8 10.8l4.8-1.6M14.3 15.2l3 4M9.7 15.2l-3 4M8.2 10.8 3.4 9.2"/></svg></i>المباريات</button>
   </nav>
 
   <div id="zoomBox" style="display:none; position:fixed; inset:0; z-index:95; overflow:auto; background:#02060e; padding:56px 0 20px;">
@@ -881,15 +938,22 @@ background: rgba(6, 11, 20, 0.76);
     </div>
   </div>
 
+  <button class="update-btn" id="updateBtn" type="button" hidden>يوجد تحديث — اضغط للتطبيق</button>
   <div class="toast" id="toast"></div>
 
   <script>
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    try { document.getElementById("venuesGrid").innerHTML = localStorage.getItem("latakia_last_v1") || ""; } catch (_) {}
+    if ("serviceWorker" in navigator) {
+      const sw = navigator.serviceWorker;
+      sw.addEventListener("message", (e) => { if (e.data === "updated") document.getElementById("updateBtn").hidden = false; });
+      sw.register("sw.js").then(() => sw.ready).then((reg) => reg.active && reg.active.postMessage("check")).catch(() => {});
+      document.getElementById("updateBtn").onclick = () => location.reload();
+    }
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, setDoc, getDocs, increment, where,
+      initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, setDoc, getDocs, getDocsFromCache, increment, where,
       onSnapshot, query, orderBy, limit, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -941,6 +1005,8 @@ background: rgba(6, 11, 20, 0.76);
     let draft = null;
     let pickForMeMode = false;
     const cardSlide = new Map();
+    const MARK_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>`;
+    const BALL_SVG = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 8V3M15.8 10.8l4.8-1.6M14.3 15.2l3 4M9.7 15.2l-3 4M8.2 10.8 3.4 9.2"/></svg>`;
     const CAT_ICONS = { "مطاعم": "🍴", "كافيهات": "☕", "صالات ألعاب": "🎮" };
     const cardUnlocked = new Set();
     let storyVenue = null, storyIdx = 0, storyPaused = false, storyProgress = 0, storyRaf = null, storyLastTick = 0, storyCloseTimer = null;
@@ -1071,7 +1137,28 @@ background: rgba(6, 11, 20, 0.76);
 
     const hasHours = (h) => /\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}/.test(String(h || ""));
 
-        function normalizeVenue(id, d) {
+        // العدّادات في سجل صغير مستقل (place_stats) ويُضاف إليها القديم المحفوظ مع المحل
+    let placeStats = new Map(), statsAsked = false;
+    function applyStats(v) {
+      const x = placeStats.get(v.id);
+      if (!x) return v;
+      v.engagement_score = v.base_score + (Number(x.engagement_score) || 0);
+      v.actions_24h = v.base_actions + (Number(x.actions_24h) || 0);
+      if (toEpochMs(x.last_interaction_at) > toEpochMs(v.last_interaction_at)) v.last_interaction_at = x.last_interaction_at;
+      return v;
+    }
+    async function loadStatsOnce() {
+      if (statsAsked) return;
+      statsAsked = true;
+      try {
+        const snap = await getDocs(collection(db, "place_stats"));
+        placeStats = new Map(snap.docs.map((d) => [d.id, d.data()]));
+        allVenues.forEach(applyStats);
+        renderGrid();
+      } catch (_) {}
+    }
+
+    function normalizeVenue(id, d) {
       const cat = normalizeCategory(d.category);
       const imgs = [...new Set([d.image_url, ...(Array.isArray(d.images) ? d.images : [])].filter(Boolean))];
       const rawMatches = Array.isArray(d.broadcast_matches) && d.broadcast_matches.length ? d.broadcast_matches : (Array.isArray(d.matches) ? d.matches : []);
@@ -1133,6 +1220,8 @@ background: rgba(6, 11, 20, 0.76);
         last_interaction_at: d.last_interaction_at || null,
         updated_at: d.updated_at || null,
         engagement_score: Number(d.engagement_score) || 0,
+        base_score: Number(d.engagement_score) || 0,
+        base_actions: Number(d.actions_24h) || 0,
         actions_24h: Number(d.actions_24h) || 0
       };
     }
@@ -1286,12 +1375,15 @@ background: rgba(6, 11, 20, 0.76);
     async function trackVenueEvent(venueId, eventType) {
       try {
         const stat = { open: "stat_views", call: "stat_calls", map: "stat_maps" }[eventType];
-        await setDoc(doc(db, "places", venueId), {
+        const data = {
           ...(stat ? { [stat]: increment(1) } : {}),
           engagement_score: increment(1),
           actions_24h: increment(1),
           last_interaction_at: serverTimestamp()
-        }, { merge: true });
+        };
+        // إن لم تُنشر القواعد الجديدة بعد نكتب بالطريقة القديمة
+        await setDoc(doc(db, "place_stats", venueId), data, { merge: true })
+          .catch(() => setDoc(doc(db, "places", venueId), data, { merge: true }));
       } catch (_) {}
     }
 
@@ -1321,7 +1413,7 @@ background: rgba(6, 11, 20, 0.76);
         try {
           const key = `${v.id}:${toEpochMs(v.updated_at)}`;
           if (!mediaCache.has(key)) {
-            const snap = await getDocs(collection(db, "places", v.id, "media"));
+            const snap = await mediaSnap(v);
             mediaCache.set(key, new Map(snap.docs.map((d) => [d.id, d.data().data])));
           }
           const map = mediaCache.get(key);
@@ -1351,21 +1443,24 @@ background: rgba(6, 11, 20, 0.76);
       const fav = favorites.has(v.id);
       const sponsored = vipConfig.show_badges && !adExpired(v) && (isVenueVipActive(v) || v.featured_tier <= 3);
       const img = v.images[0];
-      const status = hasHours(v.hours) ? `<span class="chip-st ${isOpen(v.hours) ? "open" : "closed"}"><i></i>${isOpen(v.hours) ? "مفتوح" : "مغلق"}</span>` : "";
-      const info = [
-        status,
-        v.matches.length || v.shows_matches_badge ? `<span class="chip-st">⚽ مباريات</span>` : "",
-        v.events.length ? `<span class="chip-st">🎉 فعالية</span>` : ""
+      const openNow = hasHours(v.hours) ? isOpen(v.hours) : null;
+      const perks = getVenueAllPerks(v);
+      const marks = [
+        openNow === null ? "" : `<span class="beat ${openNow ? "open" : "closed"}" role="img" aria-label="${openNow ? "مفتوح" : "مغلق"}" title="${openNow ? "مفتوح" : "مغلق"}"></span>`,
+        v.matches.length || v.shows_matches_badge ? `<span class="mark" title="مباريات">${BALL_SVG}</span>` : "",
+        perks.includes("أراكيل") ? `<span class="mark" title="أراكيل">${HOOKAH_SVG}</span>` : "",
+        v.events.length ? `<span class="mark" title="فعالية">🎉</span>` : ""
       ].join("");
       return `
-        <div class="card-img">
+        <div class="card-img${openNow === false ? " is-closed" : ""}">
           <div class="card-media" data-key="${esc(mediaKey(v))}">${img === PLACEHOLDER ? `<span class="no-img">${CAT_ICONS[v.category] || "📍"}</span>` : railHtml(v)}</div>
-          ${sponsored ? `<div class="card-badges"><span class="glass-tag sponsor-tag">★ مميز</span></div>` : v.offer_text ? `<div class="card-badges"><span class="glass-tag offer-tag">🔥 عرض</span></div>` : ""}
-          <button class="heart-btn ${fav ? "on" : ""}" type="button" aria-label="المفضلة">${fav ? "♥" : "♡"}</button>
+          <div class="card-marks">${marks}</div>
+          ${sponsored ? `<div class="card-badges"><span class="glass-tag sponsor-tag">★ مميز</span></div>` : ""}
+          <button class="heart-btn ${fav ? "on" : ""}" type="button" aria-label="المفضلة" aria-pressed="${fav}">${MARK_SVG}</button>
         </div>
         <div class="card-body">
-          <div class="card-name"><span>${esc(v.name)}</span>${v.is_verified ? VERIFIED_SVG : ""}<small class="card-area">${esc(v.area || v.category)}</small></div>
-          ${info ? `<div class="mini-status">${info}</div>` : ""}
+          <div class="card-name"><span>${esc(v.name)}</span>${v.is_verified ? VERIFIED_SVG : ""}</div>
+          <div class="card-sub">${esc(v.area || v.category)}</div>
         </div>`;
     }
 
@@ -1379,7 +1474,7 @@ background: rgba(6, 11, 20, 0.76);
     // لا نمسح القائمة: نعدّل البطاقات التي تغيّرت فقط، وتبقى الصور في مكانها
     function syncCards(list) {
       const grid = $("venuesGrid");
-      grid.querySelectorAll(":scope > :not(.card)").forEach((el) => el.remove());
+      grid.querySelectorAll(":scope > :not(.card), :scope > .ghost").forEach((el) => el.remove());
       const keep = new Set(list.map((v) => v.id));
       cardEls.forEach((el, id) => { if (!keep.has(id)) el.remove(); });
       list.forEach((v, i) => {
@@ -1423,21 +1518,40 @@ background: rgba(6, 11, 20, 0.76);
     }
 
     function renderGrid() {
-      $("navHome").classList.toggle("on", dockMode !== "saved");
+      $("navHome").classList.toggle("on", dockMode !== "saved" && dockMode !== "matches");
+      $("navMatches").classList.toggle("on", dockMode === "matches");
       $("navSaved").classList.toggle("on", dockMode === "saved");
       renderTop();
       renderResultsTrail();
       const grid = $("venuesGrid");
-      if (!loaded) { grid.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`; return; }
+      if (!loaded) { if (!grid.querySelector(".ghost")) grid.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`; return; }
       const list = getList();
       $("resultsTitle").textContent = dockMode === "saved" ? `المفضلة (${list.length})` : `${list.length} مكان`;
       if (!list.length) {
         cardEls.forEach((el) => el.remove());
-        grid.innerHTML = `<div class="empty"><div>${dockMode === "saved" ? "اضغط ♡ على أي مكان لتحفظه هنا." : "ما في أماكن مطابقة."}</div><button class="btn" type="button" id="emptyResetBtn">عرض كل الأماكن</button></div>`;
+        grid.innerHTML = `<div class="empty"><div>${dockMode === "saved" ? "اضغط علامة الحفظ على أي مكان لتحفظه هنا." : "ما في أماكن مطابقة."}</div><button class="btn" type="button" id="emptyResetBtn">عرض كل الأماكن</button></div>`;
         $("emptyResetBtn").onclick = resetAllFilters;
         return;
       }
       syncCards(list);
+      queueSaveLast();
+    }
+
+    let saveTimer = 0;
+    function queueSaveLast() {
+      if (dockMode !== "all" || activeCat !== "all" || $("qInput").value || countActiveFilters()) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const box = document.createElement("div");
+        [...$("venuesGrid").querySelectorAll(":scope > .card")].slice(0, 4).forEach((el) => {
+          const copy = el.cloneNode(true);
+          copy.classList.add("ghost");
+          copy.querySelectorAll(".card-marks, .cover-dots, .rail-arrow, .rail-img > div + div").forEach((x) => x.remove());
+          copy.querySelector(".is-closed")?.classList.remove("is-closed");
+          box.appendChild(copy);
+        });
+        try { localStorage.setItem("latakia_last_v1", box.innerHTML); } catch (_) {}
+      }, 1500);
     }
 
     // ===== نافذة «على كيفك» =====
@@ -1630,6 +1744,16 @@ background: rgba(6, 11, 20, 0.76);
     }
 
     const mediaCache = new Map();
+    async function mediaSnap(v) {
+      const ref = collection(db, "places", v.id, "media");
+      const need = [...(v.gallery || []), ...(v.menu_pages || [])].map(String).filter((e) => e.startsWith("media:")).map((e) => e.slice(6));
+      try {
+        const local = await getDocsFromCache(ref);
+        const have = new Set(local.docs.map((d) => d.id));
+        if (need.every((id) => have.has(id))) return local;
+      } catch (_) {}
+      return getDocs(ref);
+    }
     function renderMenuPages(pages, isSample) {
       $("secMenuPages").innerHTML = pages.map((src, i) => `<img src="${esc(src)}" alt="صفحة منيو ${i + 1}" data-page="${i}" style="width:100%;border-radius:12px;margin-bottom:8px;display:block;cursor:zoom-in;" loading="lazy" />`).join("")
         + (isSample ? `<div class="info-label">نموذج تجريبي للعرض فقط</div>` : "");
@@ -1643,7 +1767,7 @@ background: rgba(6, 11, 20, 0.76);
       const key = `${v.id}:${toEpochMs(v.updated_at)}`;
       try {
         if (!mediaCache.has(key)) {
-          const snap = await getDocs(collection(db, "places", v.id, "media"));
+          const snap = await mediaSnap(v);
           mediaCache.set(key, new Map(snap.docs.map((d) => [d.id, d.data().data])));
         }
       } catch (_) { showToast("تعذر تحميل الصور"); return; }
@@ -1742,7 +1866,7 @@ background: rgba(6, 11, 20, 0.76);
         ${v.whatsapp ? `<a class="cta-call" data-track="whatsapp" href="https://wa.me/${esc(v.whatsapp)}" target="_blank" rel="noopener">واتساب</a>` : ""}
         ${v.menu_url ? `<a class="cta-sub" data-track="menu" href="${esc(v.menu_url)}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);">ملف المنيو</a>` : ""}
         ${pickForMeMode ? `<button class="cta-next" id="ctaPickAnotherBtn" type="button">↻ اختيار مكان آخر</button>` : ""}
-        <button class="cta-sub" id="ctaFavBtn" type="button">${isFav ? "♥ محفوظ" : "♡ حفظ"}</button>
+        <button class="cta-sub" id="ctaFavBtn" type="button">${isFav ? "✓ محفوظ" : "حفظ"}</button>
         <button class="cta-sub" id="ctaCloseBtn" type="button">إغلاق</button>`;
       $("storyCta").querySelectorAll("[data-track]").forEach((el) => {
         el.addEventListener("click", () => trackVenueEvent(v.id, el.dataset.track));
@@ -1755,7 +1879,7 @@ background: rgba(6, 11, 20, 0.76);
         if (favorites.has(v.id)) { favorites.delete(v.id); showToast("أُزيل من المفضلة"); }
         else { favorites.add(v.id); showToast("أُضيف إلى المفضلة"); trackVenueEvent(v.id, "favorite"); }
         saveFavs();
-        $("ctaFavBtn").textContent = favorites.has(v.id) ? "♥ محفوظ" : "♡ حفظ";
+        $("ctaFavBtn").textContent = favorites.has(v.id) ? "✓ محفوظ" : "حفظ";
         renderGrid();
       });
       $("ctaCloseBtn")?.addEventListener("click", closeStory);
@@ -1872,12 +1996,18 @@ background: rgba(6, 11, 20, 0.76);
     });
     $("navSaved").onclick = () => { clearState(); dockMode = "saved"; renderGrid(); window.scrollTo(0, 0); };
     $("navHome").onclick = resetAllFilters;
+    $("navMatches").onclick = () => { clearState(); dockMode = "matches"; renderGrid(); window.scrollTo(0, 0); };
     $("brandHome").onclick = resetAllFilters;
     $("qInput").oninput = renderGrid;
+    let rolling = false;
     $("pickForMeBtn").onclick = () => {
+      if (rolling) return;
       const chosen = pickRandomVenue(null);
-      if (chosen) openStory(chosen, 0, $("pickForMeBtn"), true);
-      else showToast("ما في أماكن للاختيار حالياً");
+      if (!chosen) return showToast("ما في أماكن للاختيار حالياً");
+      const btn = $("pickForMeBtn");
+      rolling = true;
+      btn.classList.add("roll");
+      setTimeout(() => { rolling = false; btn.classList.remove("roll"); openStory(chosen, 0, btn, true); }, 650);
     };
 
     $("adBtn").onclick = () => openModal("adModal");
@@ -1992,8 +2122,9 @@ background: rgba(6, 11, 20, 0.76);
       const nav = document.querySelector(".dock-nav");
       if ($("promo").hidden || cards.length < 3 || !nav) return;
       const bottom = cards[2].getBoundingClientRect().bottom + window.scrollY;
-      const height = rail.offsetHeight + (nav.getBoundingClientRect().top - 5) - bottom;
-      const next = `${Math.round(Math.max(72, Math.min(260, height)))}px`;
+      const limit = Math.min(nav.getBoundingClientRect().top, $("pickForMeBtn").getBoundingClientRect().top + 4);
+      const height = rail.offsetHeight + (limit - 5) - bottom;
+      const next = `${Math.round(Math.max(58, Math.min(260, height)))}px`;
       if (rail.style.height !== next) rail.style.height = next;
     }
     let fitFrame = 0;
@@ -2030,7 +2161,8 @@ background: rgba(6, 11, 20, 0.76);
           const r = d.data() || {};
           return !(r.is_hidden === true || ["hidden", "suspended", "paused", "closed_temp"].includes(r.status) || r.approval_status === "hidden" || r.approval_status === "pending");
         });
-        allVenues = docs.map((d) => normalizeVenue(d.id, d.data()));
+        allVenues = docs.map((d) => applyStats(normalizeVenue(d.id, d.data())));
+        loadStatsOnce();
         loaded = true; renderGrid(); renderPromo(); maybeOpenPlaceFromUrl();
       }, () => {
         loaded = true; renderGrid();
